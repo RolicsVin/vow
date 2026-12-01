@@ -1,6 +1,6 @@
 ## Имитирует этапы загрузки, плавно заполняет HSlider и обновляет необязательный Label
 ## 
-class_name FakeLoading extends Node
+class_name FakeLoading extends Control
 
 ## Вызывается один раз после завершения загрузки
 signal loading_finished
@@ -27,6 +27,8 @@ signal loading_finished
 ## Текст, отображаемый после завершения загрузки
 @export var completion_text: String = 'Загрузка завершена'
 
+@export var start_ready: bool = false ## Включает запуск загрузки при старте сцены
+
 ## Прошедшее время с момента начала имитации
 var _elapsed_time: float = 0.0
 
@@ -35,6 +37,11 @@ var _current_text_index: int = -1
 
 ## Флаг активности загрузки
 var _is_loading: bool = false
+
+
+func _ready() -> void:
+	if start_ready:
+		start_loading()
 
 
 ## Запускает имитацию загрузки с нулевого прогресса

@@ -1,15 +1,80 @@
 [gd_scene format=3 uid="uid://cfrunyyn51m1w"]
 
 [ext_resource type="Script" uid="uid://cr403vjswedbn" path="res://entry_point.gd" id="1_h8jua"]
+[ext_resource type="Script" uid="uid://cpsqcnxlbbk31" path="res://core/classes/ui/paralax.gd" id="2_4vqsf"]
 [ext_resource type="Texture2D" uid="uid://r6fq3spdynvq" path="res://assets/icons/2a41c6f0-9a35-48f2-8830-2c241bb1d9f3.png" id="2_68nkf"]
+[ext_resource type="Texture2D" uid="uid://cmjnotbpdtsmc" path="res://assets/icons/logo.png" id="2_evbpa"]
 [ext_resource type="Texture2D" uid="uid://clo758y0bl2d2" path="res://assets/icons/made in godot.png" id="2_ny5dk"]
+[ext_resource type="FontFile" uid="uid://ciwa77kfjl6la" path="res://assets/fonts/Constantine.ttf" id="3_3go2g"]
+[ext_resource type="Shader" uid="uid://dwrswlyp3216l" path="res://assets/shaders/gause_smooth.gdshader" id="3_nf1rm"]
 [ext_resource type="Shader" uid="uid://c38esbjplmhjs" path="res://assets/shaders/alpha_gradient.gdshader" id="4_o4ryc"]
+[ext_resource type="AudioStream" uid="uid://dx227324f1dtq" path="res://assets/vfx/kick/kick1.ogg" id="9_2lhgn"]
+[ext_resource type="Script" uid="uid://u074dakd77d2" path="res://core/classes/ui/fake_loading.gd" id="10_4vqsf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nf1rm"]
+shader = ExtResource("3_nf1rm")
+shader_parameter/blur_radius = 64.0
+shader_parameter/quality = 12
+shader_parameter/falloff = 3.0
+shader_parameter/blur_amount = 1.0
+shader_parameter/tint_color = Color(1, 1, 1, 1)
+shader_parameter/brightness = 1.0
+shader_parameter/opacity = 1.0
+shader_parameter/clamp_edges = false
+
+[sub_resource type="LabelSettings" id="LabelSettings_nf1rm"]
+font = ExtResource("3_3go2g")
+font_size = 76
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2lhgn"]
+shader = ExtResource("3_nf1rm")
+shader_parameter/blur_radius = 38.30000057071596
+shader_parameter/quality = 12
+shader_parameter/falloff = 3.0
+shader_parameter/blur_amount = 1.0
+shader_parameter/tint_color = Color(1, 1, 1, 1)
+shader_parameter/brightness = 1.0
+shader_parameter/opacity = 1.0
+shader_parameter/clamp_edges = false
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_o4ryc"]
 shader = ExtResource("4_o4ryc")
 shader_parameter/direction = 2
 shader_parameter/gradient_start = 0.0
 shader_parameter/gradient_end = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f1bom"]
+shader = ExtResource("3_nf1rm")
+shader_parameter/blur_radius = 26.20000039041144
+shader_parameter/quality = 6
+shader_parameter/falloff = 3.0
+shader_parameter/blur_amount = 1.0
+shader_parameter/tint_color = Color(1, 1, 1, 1)
+shader_parameter/brightness = 1.0
+shader_parameter/opacity = 1.0
+shader_parameter/clamp_edges = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4vqsf"]
+shader = ExtResource("3_nf1rm")
+shader_parameter/blur_radius = 23.60000035166832
+shader_parameter/quality = 12
+shader_parameter/falloff = 3.0
+shader_parameter/blur_amount = 1.0
+shader_parameter/tint_color = Color(1, 1, 1, 1)
+shader_parameter/brightness = 1.0
+shader_parameter/opacity = 1.0
+shader_parameter/clamp_edges = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_isbrn"]
+shader = ExtResource("3_nf1rm")
+shader_parameter/blur_radius = 20.10000029951412
+shader_parameter/quality = 6
+shader_parameter/falloff = 3.0
+shader_parameter/blur_amount = 1.0
+shader_parameter/tint_color = Color(1, 1, 1, 1)
+shader_parameter/brightness = 1.0
+shader_parameter/opacity = 1.0
+shader_parameter/clamp_edges = false
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hf7dp"]
 shader = ExtResource("4_o4ryc")
@@ -19,15 +84,15 @@ shader_parameter/gradient_end = 0.66400003154
 
 [sub_resource type="Animation" id="Animation_h8jua"]
 resource_name = "ready"
-length = 10.0
+length = 17.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("GameLogo:visible")
+tracks/0/path = NodePath("GameLogo/GameLogo:visible")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.4, 5.5, 5.5666666, 6.5666666, 8.733334, 9.893333, 9.933333),
+"times": PackedFloat32Array(0.8666667, 12.166667, 12.233334, 13.233334, 15.4, 16.56, 16.6),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [false, false, true, true, true, true, false]
@@ -35,11 +100,11 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("GameLogo:modulate")
+tracks/1/path = NodePath("GameLogo/GameLogo:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.4, 5.5666666, 6.5666666, 8.733334, 9.933333),
+"times": PackedFloat32Array(0.8666667, 12.233334, 13.233334, 15.4, 16.6),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
@@ -47,11 +112,11 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("GodotLogo:modulate")
+tracks/2/path = NodePath("GodotLogo/GodotLogo:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.4, 1.4, 3.7, 4.7333336),
+"times": PackedFloat32Array(0.8666667, 1.8666667, 4.1666665, 5.2000003),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
@@ -59,11 +124,11 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("GodotLogo:visible")
+tracks/3/path = NodePath("GodotLogo/GodotLogo:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.4, 1.4, 3.7, 4.6533337, 4.7333336),
+"times": PackedFloat32Array(0.8666667, 1.8666667, 4.1666665, 5.1200004, 5.2000003),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
 "values": [true, true, true, true, false]
@@ -71,14 +136,74 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("GameLogo:position")
+tracks/4/path = NodePath("GameLogo/GameLogo:position")
 tracks/4/interp = 2
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(5.633333, 5.9),
+"times": PackedFloat32Array(12.3, 12.566668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(835, 473), Vector2(835, 415)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("GodotLogo/GodotLogo2:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.8666667, 1.7266667, 3.88, 4.95),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.03137255, 0.03137255, 0.03137255, 0), Color(0.029506557, 0.029506557, 0.029506557, 1), Color(0.029506557, 0.029506557, 0.029506557, 1), Color(0.03137255, 0.03137255, 0.03137255, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("AudioStreamPlayer:playing")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("GameLogo/GameLogo3:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 12.566667, 13.556666, 15.05, 16),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.101960786, 0.101960786, 0.101960786, 0), Color(0.101960786, 0.101960786, 0.101960786, 0), Color(0.103743516, 0.10374353, 0.103743516, 1), Color(0.103743516, 0.10374353, 0.103743516, 1), Color(0.101960786, 0.101960786, 0.101960786, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("IrisLogo/Logo2:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(6.733333, 7.7000003, 9.4, 10.366667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.08627451, 0.08627451, 0.08627451, 0), Color(0.08468998, 0.08468992, 0.08468989, 1), Color(0.08468998, 0.08468992, 0.08468989, 1), Color(0.08627451, 0.08627451, 0.08627451, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("IrisLogo/Control:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(6.0833335, 7.2000003, 10.033333, 11.033333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ny5dk"]
@@ -95,47 +220,110 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_h8jua")
 
-[node name="GameLogo" type="TextureRect" parent="." unique_id=2099225715]
-visible = false
+[node name="IrisLogo" type="Control" parent="." unique_id=50165168]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_4vqsf")
+smoothness = 16.0
+metadata/_custom_type_script = "uid://cpsqcnxlbbk31"
+
+[node name="Logo2" type="TextureRect" parent="IrisLogo" unique_id=860624829]
+modulate = Color(0.08627451, 0.08627451, 0.08627451, 0)
+material = SubResource("ShaderMaterial_nf1rm")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -919.0
+offset_top = -503.0
+offset_right = 205.04956
+offset_bottom = 572.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_evbpa")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Control" type="Control" parent="IrisLogo" unique_id=968862677]
 modulate = Color(1, 1, 1, 0)
-custom_minimum_size = Vector2(250, 250)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -125.0
-offset_top = -67.0
-offset_right = 125.0
-offset_bottom = 183.00049
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_68nkf")
-expand_mode = 1
-stretch_mode = 5
 
-[node name="GameLogo2" type="TextureRect" parent="GameLogo" unique_id=164817968]
-modulate = Color(0.18359044, 0.18359044, 0.18359044, 1)
-custom_minimum_size = Vector2(250, 250)
+[node name="Logo" type="TextureRect" parent="IrisLogo/Control" unique_id=20968690]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -125.0
-offset_top = 76.0
-offset_right = 125.0
-offset_bottom = 326.00003
+offset_left = -332.0
+offset_top = -173.0
+offset_right = 29.78711
+offset_bottom = 173.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_evbpa")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="IrisLogo/Control" unique_id=195994672]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13.0
+offset_top = -65.0
+offset_right = 399.0
+offset_bottom = 65.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Iris"
+label_settings = SubResource("LabelSettings_nf1rm")
+vertical_alignment = 1
+
+[node name="GameLogo" type="Control" parent="." unique_id=438838939]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_4vqsf")
+metadata/_custom_type_script = "uid://cpsqcnxlbbk31"
+
+[node name="GameLogo3" type="TextureRect" parent="GameLogo" unique_id=2144892795]
+modulate = Color(0.103743516, 0.10374353, 0.103743516, 1)
+material = SubResource("ShaderMaterial_2lhgn")
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_68nkf")
 expand_mode = 1
 stretch_mode = 5
-flip_v = true
 
-[node name="ColorRect" type="ColorRect" parent="GameLogo/GameLogo2" unique_id=1461633525]
+[node name="ColorRect" type="ColorRect" parent="GameLogo/GameLogo3" unique_id=2122273162]
 material = SubResource("ShaderMaterial_o4ryc")
 layout_mode = 1
 anchors_preset = 15
@@ -145,7 +333,84 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="GodotLogo" type="TextureRect" parent="." unique_id=1397123580]
+[node name="GameLogo" type="TextureRect" parent="GameLogo" unique_id=2099225715]
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -125.0
+offset_right = 125.0
+offset_bottom = 125.00012
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_68nkf")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GameLogo2" type="TextureRect" parent="GameLogo/GameLogo" unique_id=164817968]
+modulate = Color(0.25929403, 0.25929353, 0.25929376, 1)
+material = SubResource("ShaderMaterial_f1bom")
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = 76.99988
+offset_right = 125.0
+offset_bottom = 327.00012
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_68nkf")
+expand_mode = 1
+stretch_mode = 5
+flip_v = true
+
+[node name="ColorRect" type="ColorRect" parent="GameLogo/GameLogo/GameLogo2" unique_id=1461633525]
+material = SubResource("ShaderMaterial_o4ryc")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="GodotLogo" type="Control" parent="." unique_id=436954636]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_4vqsf")
+smoothness = 16.0
+metadata/_custom_type_script = "uid://cpsqcnxlbbk31"
+
+[node name="GodotLogo2" type="TextureRect" parent="GodotLogo" unique_id=55728396]
+modulate = Color(0.03137255, 0.03137255, 0.03137255, 0)
+material = SubResource("ShaderMaterial_4vqsf")
+custom_minimum_size = Vector2(1000, 1000)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -97.035
+offset_bottom = -97.035034
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_ny5dk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GodotLogo" type="TextureRect" parent="GodotLogo" unique_id=1397123580]
+visible = false
 modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(1000, 1000)
 layout_mode = 1
@@ -154,14 +419,19 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -500.0
+offset_right = 500.0
+offset_bottom = 500.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_ny5dk")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="GodotLogo" type="TextureRect" parent="GodotLogo" unique_id=950731468]
-modulate = Color(0.021434639, 0.021434631, 0.021434652, 1)
+[node name="GodotLogo" type="TextureRect" parent="GodotLogo/GodotLogo" unique_id=950731468]
+modulate = Color(0.080783345, 0.080783345, 0.0807833, 1)
+material = SubResource("ShaderMaterial_isbrn")
 custom_minimum_size = Vector2(1000, 1000)
 layout_mode = 1
 anchors_preset = 8
@@ -180,7 +450,7 @@ expand_mode = 1
 stretch_mode = 5
 flip_v = true
 
-[node name="ColorRect" type="ColorRect" parent="GodotLogo/GodotLogo" unique_id=1186139015]
+[node name="ColorRect" type="ColorRect" parent="GodotLogo/GodotLogo/GodotLogo" unique_id=1186139015]
 material = SubResource("ShaderMaterial_hf7dp")
 layout_mode = 1
 anchors_preset = 15
@@ -190,6 +460,46 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
+[node name="FakeLoading" type="Control" parent="." unique_id=314756073 node_paths=PackedStringArray("progress_slider", "status_label")]
+physics_interpolation_mode = 0
+custom_minimum_size = Vector2(400, 50)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.5, 0.5)
+pivot_offset = Vector2(200, 50)
+script = ExtResource("10_4vqsf")
+progress_slider = NodePath("VBoxContainer/HSlider")
+status_label = NodePath("VBoxContainer/Label")
+loading_duration = 17.0
+loading_texts = Array[String](["Инициализация ядра...", "Сверка хешей...", "Подготовка ресурсов...", "Загрузка игровых данных...", "Загрузка RunTimeProtector...", "Загрузка PythonPridge...", "Компиляция шейдеров...", "Инициализация текстур...", "Почти готово..."])
+start_ready = true
+metadata/_custom_type_script = "uid://u074dakd77d2"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="FakeLoading" unique_id=548245761]
+modulate = Color(0.16565639, 0.16565642, 0.16565639, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="FakeLoading/VBoxContainer" unique_id=1049445291]
+layout_mode = 2
+
+[node name="HSlider" type="HSlider" parent="FakeLoading/VBoxContainer" unique_id=1327750910]
+layout_mode = 2
+editable = false
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1172173244]
 libraries/ = SubResource("AnimationLibrary_ny5dk")
 autoplay = &"ready"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=453983051]
+stream = ExtResource("9_2lhgn")

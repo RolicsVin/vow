@@ -1,0 +1,11 @@
+Хэш
+certutil -hashfile vow.exe SHA256
+certutil -hashfile vow.pck SHA256
+certutil -hashfile libruntimeprotector.windows.template_debug.x86_64.dll SHA256
+
+Шифрование
+python pck_encryptor.py vow.pck -o game.data
+python obfuscate_key.py pck.key
+
+Сборка бинарника
+pyinstaller --onefile --noconsole --name "Game" --icon=game.ico launcher.py

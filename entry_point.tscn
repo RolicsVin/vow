@@ -478,7 +478,7 @@ script = ExtResource("10_4vqsf")
 progress_slider = NodePath("VBoxContainer/HSlider")
 status_label = NodePath("VBoxContainer/Label")
 loading_duration = 17.0
-loading_texts = Array[String](["Инициализация ядра...", "Сверка хешей...", "Подготовка ресурсов...", "Загрузка игровых данных...", "Загрузка RunTimeProtector...", "Загрузка PythonPridge...", "Компиляция шейдеров...", "Инициализация текстур...", "Почти готово..."])
+loading_texts = Array[String](["Инициализация ядра...", "Загрузка RunTimeProtector...", "Проверка подписей...", "Сверка хешей...", "Подготовка ресурсов...", "Загрузка игровых данных...", "Загрузка PythonPridge...", "Компиляция шейдеров...", "Почти готово..."])
 start_ready = true
 metadata/_custom_type_script = "uid://u074dakd77d2"
 

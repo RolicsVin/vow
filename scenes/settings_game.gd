@@ -5,24 +5,30 @@ func _ready() -> void:
 	$Control4/LinearVisible.linear_show()
 
 
+## Обновляет параметр постобработки и сохраняет его в Data
+func _update_post_processing_parameter(parameter_name: String, value: float) -> void:
+	Data.post_processing_parameters[parameter_name] = value / 100.0
+	$PortProcessing.update_parameters(Data.post_processing_parameters)
+
+
+## Изменяет яркость изображения
 func _on_h_slider_value_changed(value: float) -> void:
-	#GodoTools._get_buffer()['brightness'] = value / 100
-	$PortProcessing._ready()
+	_update_post_processing_parameter('brightness', value)
 
 
+## Изменяет интенсивность шума
 func _on_h_slider_noise_value_changed(value: float) -> void:
-	#GodoTools._get_buffer()['noise_intensity'] = value / 100
-	$PortProcessing._ready()
+	_update_post_processing_parameter('noise_intensity', value)
 
 
+## Изменяет насыщенность изображения
 func _on_nasy_value_changed(value: float) -> void:
-	#GodoTools._get_buffer()['saturation'] = value / 100
-	$PortProcessing._ready()
+	_update_post_processing_parameter('saturation', value)
 
 
+## Изменяет контраст изображения
 func _on_contrast_value_changed(value: float) -> void:
-	#GodoTools._get_buffer()['contrast'] = value / 100
-	$PortProcessing._ready()
+	_update_post_processing_parameter('contrast', value)
 
 
 func _on_ru_pressed() -> void:
@@ -58,7 +64,7 @@ func _on_gt_button_pressed() -> void:
 func _on_settings_pressed() -> void:
 	$Control3/LinearVisible.linear_hide()
 	await get_tree().create_timer(1).timeout
-	get_tree().change_scene_to_file("res://scenes/chapter_1/chapter1.tscn")
+	get_tree().change_scene_to_file('res://scenes/chapter_1/chapter1.tscn')
 
 
 func _process(_delta: float) -> void:

@@ -84,6 +84,11 @@ func _pressed() -> void:
 	
 	if _play_animation(&"pressed", 0.5):
 		await animation.animation_finished
+	
+	if exit_button: # Либо выход из игры либо смена сцены. Два действия не могут быть выполены одновременно
+		get_tree().quit()
+	elif scene:
+		get_tree().change_scene_to_file(scene)
 
 
 func _play_animation(animation_name: StringName, custom_blend: float = -1.0) -> bool:

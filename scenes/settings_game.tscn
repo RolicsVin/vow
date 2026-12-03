@@ -11,7 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://cxbgkfflwtvmf" path="res://assets/images/boat_on_short.png" id="8_hrumn"]
 [ext_resource type="Texture2D" uid="uid://oiq2lotjk2fq" path="res://assets/ui/ramka2.png" id="9_qtnkm"]
 [ext_resource type="PackedScene" uid="uid://baek1lyp2auop" path="res://assets/scripts/visible_scene.tscn" id="10_vs30b"]
-[ext_resource type="AudioStream" uid="uid://drfbvtfvs0g8u" path="res://assets/ui/new_quest.ogg" id="13_sbjbs"]
+[ext_resource type="AudioStream" uid="uid://dx227324f1dtq" path="res://assets/vfx/kick/kick1.ogg" id="12_7tws6"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qtnkm"]
 shader = ExtResource("4_srloy")
@@ -524,6 +524,7 @@ script = ExtResource("8_1xejx")
 metadata/_custom_type_script = "uid://srejthmud1dp"
 
 [node name="Control3" type="Control" parent="." unique_id=1948573508]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -701,8 +702,9 @@ visible = false
 layout_mode = 1
 
 [node name="GTSound" type="AudioStreamPlayer" parent="." unique_id=49217160]
-stream = ExtResource("13_sbjbs")
+stream = ExtResource("12_7tws6")
 autoplay = true
+bus = &"SFX"
 
 [connection signal="pressed" from="Control4/En" to="." method="_on_en_pressed"]
 [connection signal="pressed" from="Control4/Ru" to="." method="_on_ru_pressed"]

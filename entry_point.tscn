@@ -14,7 +14,7 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nf1rm"]
 shader = ExtResource("3_nf1rm")
 shader_parameter/blur_radius = 64.0
-shader_parameter/quality = 12
+shader_parameter/quality = 6
 shader_parameter/falloff = 3.0
 shader_parameter/blur_amount = 1.0
 shader_parameter/tint_color = Color(1, 1, 1, 1)
@@ -29,7 +29,7 @@ font_size = 76
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2lhgn"]
 shader = ExtResource("3_nf1rm")
 shader_parameter/blur_radius = 38.30000057071596
-shader_parameter/quality = 12
+shader_parameter/quality = 6
 shader_parameter/falloff = 3.0
 shader_parameter/blur_amount = 1.0
 shader_parameter/tint_color = Color(1, 1, 1, 1)
@@ -57,7 +57,7 @@ shader_parameter/clamp_edges = false
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4vqsf"]
 shader = ExtResource("3_nf1rm")
 shader_parameter/blur_radius = 23.60000035166832
-shader_parameter/quality = 12
+shader_parameter/quality = 6
 shader_parameter/falloff = 3.0
 shader_parameter/blur_amount = 1.0
 shader_parameter/tint_color = Color(1, 1, 1, 1)
@@ -310,7 +310,7 @@ script = ExtResource("2_4vqsf")
 metadata/_custom_type_script = "uid://cpsqcnxlbbk31"
 
 [node name="GameLogo3" type="TextureRect" parent="GameLogo" unique_id=2144892795]
-modulate = Color(0.101960786, 0.101960786, 0.101960786, 0)
+modulate = Color(0.15487596, 0.154876, 0.15487596, 1)
 material = SubResource("ShaderMaterial_2lhgn")
 custom_minimum_size = Vector2(250, 250)
 layout_mode = 1
@@ -334,8 +334,6 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="GameLogo" type="TextureRect" parent="GameLogo" unique_id=2099225715]
-visible = false
-modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(250, 250)
 layout_mode = 1
 anchors_preset = 8
@@ -344,9 +342,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -125.0
-offset_top = -67.0
+offset_top = -125.0
 offset_right = 125.0
-offset_bottom = 183.00012
+offset_bottom = 125.00012
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_68nkf")
@@ -412,6 +410,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="GodotLogo" type="TextureRect" parent="GodotLogo" unique_id=1397123580]
+visible = false
 modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(1000, 1000)
 layout_mode = 1

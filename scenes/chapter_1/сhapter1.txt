@@ -74,7 +74,9 @@ speaker Нет
 background BG_Chapter1_Window_View
 sound SFX_Rain_Light
 action;start;effects Rain on
-action;start;music Music/Chapter1_Mountain_Storm
+action;start;music Chapter1_Mountain_Storm
+action;start;sound SFX_Fireplace_Crackling_Compressed off
+action;start;sound SFX_Fireplace_Crackling off
 
 Там виднелась гора Баустхен.
 speaker Нет
@@ -98,6 +100,7 @@ speaker Нет
 // Асмунд прибывает.
 Над вершиной опять собираются тучи. Молнии... И ветер поднялся.
 speaker Нет
+action;start;music Chapter1_ColdMorning off
 
 Наверное Асмунд гневается...
 speaker Нет
@@ -123,7 +126,7 @@ sound SFX_Wind_Rising
 На дорогу приземлился мужчина...
 background BG_Chapter1_Asmund_Landing
 sound SFX_God_Landing
-action;start;music Music/Chapter1_Asmund_Theme
+action;start;music Chapter1_Asmund_Theme
 
 На дорогу приземлился мужчина... Я сразу узнал его...
 reset_text_buffer false
@@ -216,7 +219,7 @@ emotion Злостно
 
 Они ничего не могут ему сделать...
 sound SFX_Fight_Village
-action;start;music Music/Chapter1_Violence
+action;start;music Chapter1_Violence
 
 Асмунд просто побил всех...
 
@@ -288,7 +291,8 @@ reset_text_buffer false
 
 Я не смог произнести ни слова.
 background BG_Chapter1_Father_Wounded
-action;start;music Music/Chapter1_Tragedy
+action;start;music Chapter1_Asmund_Theme off
+action;start;music Chapter1_Tragedy
 
 Он закричал.
 

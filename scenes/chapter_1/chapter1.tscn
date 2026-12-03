@@ -35,8 +35,12 @@
 [ext_resource type="Texture2D" uid="uid://8rdhacvhtykm" path="res://scenes/chapter_1/bg_chapter1_father_dying.png" id="30_a8sjj"]
 [ext_resource type="Texture2D" uid="uid://b1xidfrsehf4g" path="res://scenes/chapter_1/bg_chapter1_father_wounded.png" id="31_03kte"]
 [ext_resource type="AudioStream" uid="uid://cmseso6e3ax30" path="res://assets/atmosphere/rain-sounds.ogg" id="32_03kte"]
+[ext_resource type="AudioStream" uid="uid://jo06sffwto4v" path="res://assets/music/scott-buckley-i-walk-with-ghosts(chosic.com) (2).mp3" id="32_jqfe7"]
 [ext_resource type="AudioStream" uid="uid://dnoeftvsp2ud7" path="res://assets/sounds/animals/chernozobaja-gagara2.ogg" id="33_f1a5g"]
+[ext_resource type="AudioStream" uid="uid://bqly6d7e2n37t" path="res://assets/music/Ilan Eshkeri - On the Run [audiovk.com].mp3" id="33_jqfe7"]
+[ext_resource type="Script" uid="uid://dlreye3jsma6y" path="res://core/classes/sounds/linear_sound.gd" id="33_v5ybm"]
 [ext_resource type="AudioStream" uid="uid://c1o14ts3ybv7q" path="res://assets/sounds/fire/fireplace.mp3" id="34_6wk5c"]
+[ext_resource type="AudioStream" uid="uid://brkwgmpo3bt7e" path="res://assets/music/Secession Studios - Persecution [audiovk.com].mp3" id="34_et6fd"]
 [ext_resource type="AudioStream" uid="uid://dhaqia3iklbqw" path="res://assets/sounds/trees/hitting_tree2.ogg" id="35_drfyj"]
 [ext_resource type="Script" uid="uid://xmqqnhum5okf" path="res://scenes/chapter_1/custom_script.gd" id="39_m2dn7"]
 
@@ -713,6 +717,30 @@ metadata/_custom_type_script = "uid://lo32ofqbi1ag"
 script = ExtResource("3_sunk7")
 metadata/_custom_type_script = "uid://srejthmud1dp"
 
+[node name="Chapter1_ColdMorning" type="AudioStreamPlayer" parent="Music" parent_id_path=PackedInt32Array(441022584) index="0" unique_id=1195795061]
+stream = ExtResource("32_jqfe7")
+bus = &"Music"
+
+[node name="LinearSound" type="Node" parent="Music/Chapter1_ColdMorning" index="0" unique_id=47038363]
+script = ExtResource("33_v5ybm")
+metadata/_custom_type_script = "uid://dlreye3jsma6y"
+
+[node name="Chapter1_Asmund_Theme" type="AudioStreamPlayer" parent="Music" parent_id_path=PackedInt32Array(441022584) index="1" unique_id=252578646]
+stream = ExtResource("33_jqfe7")
+bus = &"Music"
+
+[node name="LinearSound" type="Node" parent="Music/Chapter1_Asmund_Theme" index="0" unique_id=377103154]
+script = ExtResource("33_v5ybm")
+metadata/_custom_type_script = "uid://dlreye3jsma6y"
+
+[node name="Chapter1_Tragedy" type="AudioStreamPlayer" parent="Music" parent_id_path=PackedInt32Array(441022584) index="2" unique_id=136715057]
+stream = ExtResource("34_et6fd")
+bus = &"Music"
+
+[node name="LinearSound" type="Node" parent="Music/Chapter1_Tragedy" index="0" unique_id=217551778]
+script = ExtResource("33_v5ybm")
+metadata/_custom_type_script = "uid://dlreye3jsma6y"
+
 [node name="Rain" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="0" unique_id=2125692927]
 stream = ExtResource("32_03kte")
 bus = &"Ambient"
@@ -752,6 +780,9 @@ nodes = {
 NodePath("../../../../Menu"): true
 }
 
+[node name="Rain" parent="EffectsShaders" parent_id_path=PackedInt32Array(1403411988) index="0" unique_id=936819688]
+visible = true
+
 [node name="Back" parent="History" parent_id_path=PackedInt32Array(525592460) index="4" unique_id=2146543999 node_paths=PackedStringArray("nodes")]
 nodes = {
 NodePath(".."): false
@@ -773,9 +804,6 @@ NodePath("../../SettingsMenu"): true
 nodes = {
 NodePath("../Ready"): true
 }
-
-[node name="Rain" parent="EffectsShaders" parent_id_path=PackedInt32Array(1403411988) index="0" unique_id=936819688]
-visible = true
 
 [node name="Node" parent="." index="16" unique_id=2102971820]
 script = ExtResource("39_m2dn7")

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bqly6d7e2n37t"
+path="res://.godot/imported/Ilan Eshkeri - On the Run [audiovk.com].mp3-25b43a546cc305aff1a0abb60fecb11b.mp3str"
+
+[deps]
+
+source_file="res://assets/music/Ilan Eshkeri - On the Run [audiovk.com].mp3"
+dest_files=["res://.godot/imported/Ilan Eshkeri - On the Run [audiovk.com].mp3-25b43a546cc305aff1a0abb60fecb11b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

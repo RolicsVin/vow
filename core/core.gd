@@ -93,7 +93,7 @@ func _ready() -> void:
 ## Загружает общий и игровой манифесты, затем включает сверку хешей
 func _fetch_expected_hashes() -> void:
 	## Прямой URL общего манифеста
-	var general_manifest_url: String = await _resolve_manifest_url(GENERAL_MANIFEST_URL)
+	var general_manifest_url: String = _resolve_manifest_url(GENERAL_MANIFEST_URL)
 	if general_manifest_url.is_empty():
 		push_warning('[Core] Не удалось разрешить URL общего манифеста. Удалённая сверка пропущена.')
 		_start_protection_without_remote()
@@ -128,7 +128,7 @@ func _fetch_expected_hashes() -> void:
 		return
 	
 	## Прямой URL манифеста игры
-	var game_manifest_url: String = await _resolve_manifest_url(game_manifest_reference)
+	var game_manifest_url: String = _resolve_manifest_url(game_manifest_reference)
 	if game_manifest_url.is_empty():
 		_reject_remote_manifest('[Core] Ссылка на манифест игры в общем манифесте некорректна.')
 		return

@@ -1,0 +1,575 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+NVAPI: Init OK!
+NVAPI: Disabled OpenGL threaded optimization successfully
+NVAPI: Disabled G-SYNC for windowed mode successfully
+SDL: Init OK!
+Using "winink" pen tablet driver...
+Shader 'CanvasSdfShaderGLES3' SHA256: 1534440630877906894d889f647809c36f172949313f773ed4079d5bc0c1b4b8
+Shader 'SkeletonShaderGLES3' SHA256: b75ccfd17de6abcc52d6d6e7155f7422dc5c147b7807d56c5098804fec4ff2f5
+Shader 'ParticlesShaderGLES3' SHA256: 69b30f7cfc78ed39f89103d40a16c2d42751a4ce3eb28586f45dd7fb8bbfa5a5
+Shader 'ParticlesCopyShaderGLES3' SHA256: 4705c71e1c4f2c88380a40c2279755a86948e84e20b751e3350fa066cbdb834b
+Shader 'CopyShaderGLES3' SHA256: 94dc388fafab2fb1c3460c71a1263ac26a481bc565ce8460733ad6a239e0e6ed
+Shader 'CubemapFilterShaderGLES3' SHA256: d2020fcedca1ded938fc18d4b315a8e5942c1bf360df439426a048c7680b93c2
+Shader 'GlowShaderGLES3' SHA256: f7c07b282588197883c0c97394066de9369cf7967d1b2d81562d375a8e7bcc9c
+Shader 'PostShaderGLES3' SHA256: df9a6f36432b3141170db120b39dd6f4f4d0bb9ce1b7a046fe8089982cb54039
+Shader 'FeedShaderGLES3' SHA256: c391cd5aeef2ce88fe416bd68d305d0e1bbb2ea205a8f11f209e76a458d82dc6
+Shader 'CanvasShaderGLES3' SHA256: 5e85222ddac25af2d073801c34177d7e87a7fc47aa802c84cfff346fa80a5301
+Shader 'CanvasOcclusionShaderGLES3' SHA256: 0bba5c220126b45cc81f0ad574e9b83a8210f1916723b554a49d692095626d0f
+Shader 'SceneShaderGLES3' SHA256: 4afcdf92426c1ebe2b069c46199bb872eb177780acdc857fc34d3d4ec732b4c0
+Shader 'SkyShaderGLES3' SHA256: d434bd24a68705ffb4003765219e9f5f0e1ed43f782af81f360d0650ede7d13e
+Shader 'TexBlitShaderGLES3' SHA256: d386ca821d131405a84c32c95d82e94920cc5896618f5608648ee4b283a1e9b8
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 4060
+WASAPI: Activated output_device using IAudioClient3 interface
+WASAPI: wFormatTag = 65534
+WASAPI: nChannels = 2
+WASAPI: nSamplesPerSec = 48000
+WASAPI: nAvgBytesPerSec = 384000
+WASAPI: nBlockAlign = 8
+WASAPI: wBitsPerSample = 32
+WASAPI: cbSize = 22
+WASAPI: mix_rate = 48000
+WASAPI: fundamental_period_frames = 480
+WASAPI: min_period_frames = 480
+WASAPI: max_period_frames = 480
+WASAPI: selected a period frame size of 480
+WASAPI: detected 2 channels
+WASAPI: audio buffer frames: 480 calculated latency: 10ms
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+Loading resource: res://.godot/exported/133200997/export-f04a9dc75beeefa2da39e5213fa570aa-default_bus_layout.res remapped: res://.godot/exported/133200997/export-f04a9dc75beeefa2da39e5213fa570aa-default_bus_layout.res
+Completed load for: 'res://core/default_bus_layout.tres' remapped 'res://.godot/exported/133200997/export-f04a9dc75beeefa2da39e5213fa570aa-default_bus_layout.res' at thread -1
+CORE API HASH: 3998044206
+EDITOR API HASH: 3612401625
+SceneTreeFTI: traversal method DEFAULT
+Loading resource: res://addons/python_bridge/python_bridge.gd remapped: res://addons/python_bridge/python_bridge.gd
+Completed load for: 'res://addons/python_bridge/python_bridge.gd' remapped 'res://addons/python_bridge/python_bridge.gd' at thread -1
+Loading resource: res://core/core.gd remapped: res://core/core.gd
+Completed load for: 'res://core/core.gd' remapped 'res://core/core.gd' at thread -1
+Loading resource: res://godo_visual_novel/data/gvn_data.gd remapped: res://godo_visual_novel/data/gvn_data.gd
+Loading resource: res://godo_visual_novel/data/character_types.tres remapped: res://godo_visual_novel/data/character_types.tres
+Loading resource: res://godo_visual_novel/core/classes/character_types.gd remapped: res://godo_visual_novel/core/classes/character_types.gd
+Completed load for: 'res://godo_visual_novel/core/classes/character_types.gd' remapped 'res://godo_visual_novel/core/classes/character_types.gd' at thread -1
+Completed load for: 'res://godo_visual_novel/data/character_types.tres' remapped 'res://godo_visual_novel/data/character_types.tres' at thread -1
+Loading resource: res://godo_visual_novel/data/character_emotions.tres remapped: res://godo_visual_novel/data/character_emotions.tres
+Loading resource: res://godo_visual_novel/core/classes/character_emotions.gd remapped: res://godo_visual_novel/core/classes/character_emotions.gd
+Completed load for: 'res://godo_visual_novel/core/classes/character_emotions.gd' remapped 'res://godo_visual_novel/core/classes/character_emotions.gd' at thread -1
+Completed load for: 'res://godo_visual_novel/data/character_emotions.tres' remapped 'res://godo_visual_novel/data/character_emotions.tres' at thread -1
+Completed load for: 'res://godo_visual_novel/data/gvn_data.gd' remapped 'res://godo_visual_novel/data/gvn_data.gd' at thread -1
+Loading resource: res://godo_combat/data/gc_data.gd remapped: res://godo_combat/data/gc_data.gd
+Completed load for: 'res://godo_combat/data/gc_data.gd' remapped 'res://godo_combat/data/gc_data.gd' at thread -1
+Loading resource: res://.godot/exported/133200997/export-80ec06809ae72571e81b8b2890cdde11-player.res remapped: res://.godot/exported/133200997/export-80ec06809ae72571e81b8b2890cdde11-player.res
+Completed load for: 'res://assets/entities/player/player.tres' remapped 'res://.godot/exported/133200997/export-80ec06809ae72571e81b8b2890cdde11-player.res' at thread -1
+Loaded system CA certificates
+Loading resource: res://entry_point.tscn remapped: res://entry_point.tscn
+Loading resource: res://entry_point.gd remapped: res://entry_point.gd
+Completed load for: 'res://entry_point.gd' remapped 'res://entry_point.gd' at thread -1
+Loading resource: res://core/classes/ui/paralax.gd remapped: res://core/classes/ui/paralax.gd
+Completed load for: 'res://core/classes/ui/paralax.gd' remapped 'res://core/classes/ui/paralax.gd' at thread -1
+Loading resource: res://assets/icons/2a41c6f0-9a35-48f2-8830-2c241bb1d9f3.png remapped: res://assets/icons/2a41c6f0-9a35-48f2-8830-2c241bb1d9f3.png
+Loading resource: res://.godot/imported/2a41c6f0-9a35-48f2-8830-2c241bb1d9f3.png-ff65a700f50e8db73448ec2a22a206ce.ctex remapped: res://.godot/imported/2a41c6f0-9a35-48f2-8830-2c241bb1d9f3.png-ff65a700f50e8db73448ec2a22a206ce.ctex
+Completed load for: 'res://assets/icons/2a41c6f0-9a35-48f2-8830-2c241bb1d9f3.png' remapped 'res://assets/icons/2a41c6f0-9a35-48f2-8830-2c241bb1d9f3.png' at thread -1
+Loading resource: res://assets/icons/logo.png remapped: res://assets/icons/logo.png
+Loading resource: res://.godot/imported/logo.png-7a0fc559fcb721e289a661b90789984f.ctex remapped: res://.godot/imported/logo.png-7a0fc559fcb721e289a661b90789984f.ctex
+Completed load for: 'res://assets/icons/logo.png' remapped 'res://assets/icons/logo.png' at thread -1
+Loading resource: res://assets/icons/made in godot.png remapped: res://assets/icons/made in godot.png
+Loading resource: res://.godot/imported/made in godot.png-d0d0c65c62536ba66e0bba84aeb73af8.ctex remapped: res://.godot/imported/made in godot.png-d0d0c65c62536ba66e0bba84aeb73af8.ctex
+Completed load for: 'res://assets/icons/made in godot.png' remapped 'res://assets/icons/made in godot.png' at thread -1
+Loading resource: res://assets/fonts/Constantine.ttf remapped: res://assets/fonts/Constantine.ttf
+Loading resource: res://.godot/imported/Constantine.ttf-3ac4e6e6c8ddda1c2e2e08266ed626ba.fontdata remapped: res://.godot/imported/Constantine.ttf-3ac4e6e6c8ddda1c2e2e08266ed626ba.fontdata
+Completed load for: 'res://assets/fonts/Constantine.ttf' remapped 'res://assets/fonts/Constantine.ttf' at thread -1
+Loading resource: res://assets/shaders/gause_smooth.gdshader remapped: res://assets/shaders/gause_smooth.gdshader
+Completed load for: 'res://assets/shaders/gause_smooth.gdshader' remapped 'res://assets/shaders/gause_smooth.gdshader' at thread -1
+Loading resource: res://assets/shaders/alpha_gradient.gdshader remapped: res://assets/shaders/alpha_gradient.gdshader
+Completed load for: 'res://assets/shaders/alpha_gradient.gdshader' remapped 'res://assets/shaders/alpha_gradient.gdshader' at thread -1
+Loading resource: res://assets/vfx/kick/kick1.ogg remapped: res://assets/vfx/kick/kick1.ogg
+Loading resource: res://.godot/imported/kick1.ogg-ad71f2f197b26deb40c6420d644e5563.oggvorbisstr remapped: res://.godot/imported/kick1.ogg-ad71f2f197b26deb40c6420d644e5563.oggvorbisstr
+Completed load for: 'res://assets/vfx/kick/kick1.ogg' remapped 'res://assets/vfx/kick/kick1.ogg' at thread -1
+Loading resource: res://core/classes/ui/fake_loading.gd remapped: res://core/classes/ui/fake_loading.gd
+Completed load for: 'res://core/classes/ui/fake_loading.gd' remapped 'res://core/classes/ui/fake_loading.gd' at thread -1
+Completed load for: 'res://entry_point.tscn' remapped 'res://entry_point.tscn' at thread -1
+Печатает центральное ядро игры. (core.gd)-------------------------------------------------
+Стартовало ядро игры
+Создание протектора...
+Протектор создан.
+Протектор настроен.
+------------------------------------------------------------------------------------------
+
+lib hash: 
+runtime dir hash: 092e8438e3dae80ce037b2800d235b863d9277463065b66ec50ede14c9fae7d0
+Сохранений не обнаружено
+Loading resource: res://scenes/settings_game.tscn remapped: res://scenes/settings_game.tscn
+Loading resource: res://assets/ui/color_correct2.png remapped: res://assets/ui/color_correct2.png
+Loading resource: res://.godot/imported/color_correct2.png-b1a4eddfe8934ee8e94c59b3225a0271.ctex remapped: res://.godot/imported/color_correct2.png-b1a4eddfe8934ee8e94c59b3225a0271.ctex
+Completed load for: 'res://assets/ui/color_correct2.png' remapped 'res://assets/ui/color_correct2.png' at thread -1
+Loading resource: res://scenes/settings_game.gd remapped: res://scenes/settings_game.gd
+Completed load for: 'res://scenes/settings_game.gd' remapped 'res://scenes/settings_game.gd' at thread -1
+Loading resource: res://assets/fonts/FoglihtenNo06_076.otf remapped: res://assets/fonts/FoglihtenNo06_076.otf
+Loading resource: res://.godot/imported/FoglihtenNo06_076.otf-ca4ed6278e8d57d67fde4c01193ac438.fontdata remapped: res://.godot/imported/FoglihtenNo06_076.otf-ca4ed6278e8d57d67fde4c01193ac438.fontdata
+Completed load for: 'res://assets/fonts/FoglihtenNo06_076.otf' remapped 'res://assets/fonts/FoglihtenNo06_076.otf' at thread -1
+Loading resource: res://.godot/exported/133200997/export-cb0adf93245696ac7881765dcdd0372f-post_processing.scn remapped: res://.godot/exported/133200997/export-cb0adf93245696ac7881765dcdd0372f-post_processing.scn
+Loading resource: res://assets/shaders/screen_post_processing.gdshader remapped: res://assets/shaders/screen_post_processing.gdshader
+Completed load for: 'res://assets/shaders/screen_post_processing.gdshader' remapped 'res://assets/shaders/screen_post_processing.gdshader' at thread -1
+Loading resource: res://assets/scripts/post_processing.gd remapped: res://assets/scripts/post_processing.gd
+Completed load for: 'res://assets/scripts/post_processing.gd' remapped 'res://assets/scripts/post_processing.gd' at thread -1
+Completed load for: 'res://assets/scripts/post_processing.tscn' remapped 'res://.godot/exported/133200997/export-cb0adf93245696ac7881765dcdd0372f-post_processing.scn' at thread -1
+Loading resource: res://core/classes/ui/gt_button.gd remapped: res://core/classes/ui/gt_button.gd
+Completed load for: 'res://core/classes/ui/gt_button.gd' remapped 'res://core/classes/ui/gt_button.gd' at thread -1
+Loading resource: res://assets/shaders/bloom_like_directional_streaks.gdshader remapped: res://assets/shaders/bloom_like_directional_streaks.gdshader
+Completed load for: 'res://assets/shaders/bloom_like_directional_streaks.gdshader' remapped 'res://assets/shaders/bloom_like_directional_streaks.gdshader' at thread -1
+Loading resource: res://assets/ui/hover.ogg remapped: res://assets/ui/hover.ogg
+Loading resource: res://.godot/imported/hover.ogg-2c4e98d8fb185be2136aa62284765054.oggvorbisstr remapped: res://.godot/imported/hover.ogg-2c4e98d8fb185be2136aa62284765054.oggvorbisstr
+Completed load for: 'res://assets/ui/hover.ogg' remapped 'res://assets/ui/hover.ogg' at thread -1
+Loading resource: res://assets/images/boat_on_short.png remapped: res://assets/images/boat_on_short.png
+Loading resource: res://.godot/imported/boat_on_short.png-3347491a446db9133d8af003fbbaae0a.ctex remapped: res://.godot/imported/boat_on_short.png-3347491a446db9133d8af003fbbaae0a.ctex
+Completed load for: 'res://assets/images/boat_on_short.png' remapped 'res://assets/images/boat_on_short.png' at thread -1
+Loading resource: res://assets/ui/ramka2.png remapped: res://assets/ui/ramka2.png
+Loading resource: res://.godot/imported/ramka2.png-c1b80a9e7637370c3b893d7863486696.ctex remapped: res://.godot/imported/ramka2.png-c1b80a9e7637370c3b893d7863486696.ctex
+Completed load for: 'res://assets/ui/ramka2.png' remapped 'res://assets/ui/ramka2.png' at thread -1
+Loading resource: res://assets/scripts/visible_scene.tscn remapped: res://assets/scripts/visible_scene.tscn
+Loading resource: res://assets/scripts/visible_scene.gd remapped: res://assets/scripts/visible_scene.gd
+Completed load for: 'res://assets/scripts/visible_scene.gd' remapped 'res://assets/scripts/visible_scene.gd' at thread -1
+Completed load for: 'res://assets/scripts/visible_scene.tscn' remapped 'res://assets/scripts/visible_scene.tscn' at thread -1
+Completed load for: 'res://scenes/settings_game.tscn' remapped 'res://scenes/settings_game.tscn' at thread -1
+
+… Тут произошло переключение на сцену setting_game
+
+SCRIPT ERROR: Invalid access to property or key '_g_9c8c1b71' on a base object of type 'AudioStreamPlayer'.
+   at: GTButton._ready (res://core/classes/ui/gt_button.gd:36)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://core/classes/ui/gt_button.gd:36)
+SCRIPT ERROR: Invalid access to property or key '_g_9c8c1b71' on a base object of type 'AudioStreamPlayer'.
+   at: GTButton._ready (res://core/classes/ui/gt_button.gd:36)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://core/classes/ui/gt_button.gd:36)
+SCRIPT ERROR: Invalid access to property or key '_g_9c8c1b71' on a base object of type 'AudioStreamPlayer'.
+   at: GTButton._ready (res://core/classes/ui/gt_button.gd:36)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://core/classes/ui/gt_button.gd:36)
+SCRIPT ERROR: Invalid access to property or key '_g_9c8c1b71' on a base object of type 'AudioStreamPlayer'.
+   at: GTButton._ready (res://core/classes/ui/gt_button.gd:36)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://core/classes/ui/gt_button.gd:36)
+SCRIPT ERROR: Invalid access to property or key '_g_9c8c1b71' on a base object of type 'AudioStreamPlayer'.
+   at: GTButton._ready (res://core/classes/ui/gt_button.gd:36)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://core/classes/ui/gt_button.gd:36)
+SCRIPT ERROR: Invalid call. Nonexistent function '_g_9c8c1b71' in base 'AnimationPlayer'.
+   at: GTButton._g_9b376bc2 (res://core/classes/ui/gt_button.gd:101)
+   GDScript backtrace (most recent call first):
+       [0] _g_9b376bc2 (res://core/classes/ui/gt_button.gd:101)
+       [1] _process (res://core/classes/ui/gt_button.gd:74)
+SCRIPT ERROR: Invalid call. Nonexistent function '_g_9c8c1b71' in base 'AnimationPlayer'.
+   at: GTButton._g_9b376bc2 (res://core/classes/ui/gt_button.gd:101)
+   GDScript backtrace (most recent call first):
+       [0] _g_9b376bc2 (res://core/classes/ui/gt_button.gd:101)
+       [1] _process (res://core/classes/ui/gt_button.gd:72)
+SCRIPT ERROR: Invalid call. Nonexistent function '_g_9c8c1b71' in base 'AnimationPlayer'.
+   at: GTButton._g_9b376bc2 (res://core/classes/ui/gt_button.gd:101)
+   GDScript backtrace (most recent call first):
+       [0] _g_9b376bc2 (res://core/classes/ui/gt_button.gd:101)
+       [1] _process (res://core/classes/ui/gt_button.gd:74)
+SCRIPT ERROR: Invalid call. Nonexistent function '_g_9c8c1b71' in base 'AnimationPlayer'.
+   at: GTButton._g_9b376bc2 (res://core/classes/ui/gt_button.gd:101)
+   GDScript backtrace (most recent call first):
+       [0] _g_9b376bc2 (res://core/classes/ui/gt_button.gd:101)
+       [1] _process (res://core/classes/ui/gt_button.gd:72)
+SCRIPT ERROR: Invalid call. Nonexistent function '_g_9c8c1b71' in base 'AnimationPlayer'.
+   at: GTButton._g_9b376bc2 (res://core/classes/ui/gt_button.gd:101)
+   GDScript backtrace (most recent call first):
+       [0] _g_9b376bc2 (res://core/classes/ui/gt_button.gd:101)
+       [1] _process (res://core/classes/ui/gt_button.gd:74)
+SCRIPT ERROR: Invalid call. Nonexistent function '_g_9c8c1b71' in base 'AnimationPlayer'.
+   at: GTButton._g_9b376bc2 (res://core/classes/ui/gt_button.gd:101)
+   GDScript backtrace (most recent call first):
+       [0] _g_9b376bc2 (res://core/classes/ui/gt_button.gd:101)
+       [1] _process (res://core/classes/ui/gt_button.gd:72)
+SCRIPT ERROR: Invalid call. Nonexistent function '_g_9c8c1b71' in base 'AnimationPlayer'.
+   at: GTButton._g_9b376bc2 (res://core/classes/ui/gt_button.gd:101)
+   GDScript backtrace (most recent call first):
+       [0] _g_9b376bc2 (res://core/classes/ui/gt_button.gd:101)
+       [1] _process (res://core/classes/ui/gt_button.gd:74)
+SCRIPT ERROR: Invalid call. Nonexistent function '_g_9c8c1b71' in base 'AnimationPlayer'.
+   at: GTButton._g_9b376bc2 (res://core/classes/ui/gt_button.gd:101)
+   GDScript backtrace (most recent call first):
+       [0] _g_9b376bc2 (res://core/classes/ui/gt_button.gd:101)
+       [1] _process (res://core/classes/ui/gt_button.gd:72)
+SCRIPT ERROR: Invalid call. Nonexistent function '_g_9c8c1b71' in base 'AnimationPlayer'.
+   at: GTButton._g_9b376bc2 (res://core/classes/ui/gt_button.gd:101)
+   GDScript backtrace (most recent call first):
+       [0] _g_9b376bc2 (res://core/classes/ui/gt_button.gd:101)
+       [1] _process (res://core/classes/ui/gt_button.gd:74)
+… и дальше там их пиздец как много одинаковых SCRIPT ERROR
+
+
+Loading resource: res://scenes/chapter_1/chapter1.tscn remapped: res://scenes/chapter_1/chapter1.tscn
+Loading resource: res://scenes/scene.tscn remapped: res://scenes/scene.tscn
+Loading resource: res://scenes/scene.gd remapped: res://scenes/scene.gd
+Completed load for: 'res://scenes/scene.gd' remapped 'res://scenes/scene.gd' at thread -1
+Loading resource: res://assets/fonts/Constantine.ttf remapped: res://assets/fonts/Constantine.ttf
+Loading resource: res://.godot/imported/Constantine.ttf-3ac4e6e6c8ddda1c2e2e08266ed626ba.fontdata remapped: res://.godot/imported/Constantine.ttf-3ac4e6e6c8ddda1c2e2e08266ed626ba.fontdata
+Completed load for: 'res://assets/fonts/Constantine.ttf' remapped 'res://assets/fonts/Constantine.ttf' at thread -1
+Loading resource: res://assets/scripts/visible_scene.tscn remapped: res://assets/scripts/visible_scene.tscn
+Completed load for: 'res://assets/scripts/visible_scene.tscn' remapped 'res://assets/scripts/visible_scene.tscn' at thread -1
+Loading resource: res://.godot/exported/133200997/export-cb0adf93245696ac7881765dcdd0372f-post_processing.scn remapped: res://.godot/exported/133200997/export-cb0adf93245696ac7881765dcdd0372f-post_processing.scn
+Completed load for: 'res://assets/scripts/post_processing.tscn' remapped 'res://.godot/exported/133200997/export-cb0adf93245696ac7881765dcdd0372f-post_processing.scn' at thread -1
+Loading resource: res://scenes/history.gd remapped: res://scenes/history.gd
+Completed load for: 'res://scenes/history.gd' remapped 'res://scenes/history.gd' at thread -1
+Loading resource: res://assets/shaders/alpha_gradient.gdshader remapped: res://assets/shaders/alpha_gradient.gdshader
+Completed load for: 'res://assets/shaders/alpha_gradient.gdshader' remapped 'res://assets/shaders/alpha_gradient.gdshader' at thread -1
+Loading resource: res://assets/ui/new_quest.ogg remapped: res://assets/ui/new_quest.ogg
+Loading resource: res://.godot/imported/new_quest.ogg-93f4198d3a5a96dfa2331f3cb8300b58.oggvorbisstr remapped: res://.godot/imported/new_quest.ogg-93f4198d3a5a96dfa2331f3cb8300b58.oggvorbisstr
+Completed load for: 'res://assets/ui/new_quest.ogg' remapped 'res://assets/ui/new_quest.ogg' at thread -1
+Loading resource: res://scenes/settings_menu.tscn remapped: res://scenes/settings_menu.tscn
+Loading resource: res://scenes/settings_menu.gd remapped: res://scenes/settings_menu.gd
+Completed load for: 'res://scenes/settings_menu.gd' remapped 'res://scenes/settings_menu.gd' at thread -1
+Loading resource: res://.godot/exported/133200997/export-c17fcd5ac2dca319eb913deb65c2993a-standart_text.res remapped: res://.godot/exported/133200997/export-c17fcd5ac2dca319eb913deb65c2993a-standart_text.res
+Completed load for: 'res://assets/label_settings/standart_text.tres' remapped 'res://.godot/exported/133200997/export-c17fcd5ac2dca319eb913deb65c2993a-standart_text.res' at thread -1
+Loading resource: res://assets/vfx/particle_red.png remapped: res://assets/vfx/particle_red.png
+Loading resource: res://.godot/imported/particle_red.png-ab037578bca6590baa451f8868e4374e.ctex remapped: res://.godot/imported/particle_red.png-ab037578bca6590baa451f8868e4374e.ctex
+Completed load for: 'res://assets/vfx/particle_red.png' remapped 'res://assets/vfx/particle_red.png' at thread -1
+Completed load for: 'res://scenes/settings_menu.tscn' remapped 'res://scenes/settings_menu.tscn' at thread -1
+Loading resource: res://assets/vfx/rain/rain.gdshader remapped: res://assets/vfx/rain/rain.gdshader
+Completed load for: 'res://assets/vfx/rain/rain.gdshader' remapped 'res://assets/vfx/rain/rain.gdshader' at thread -1
+Loading resource: res://core/classes/gameplay/rain_overlay.gd remapped: res://core/classes/gameplay/rain_overlay.gd
+Completed load for: 'res://core/classes/gameplay/rain_overlay.gd' remapped 'res://core/classes/gameplay/rain_overlay.gd' at thread -1
+Completed load for: 'res://scenes/scene.tscn' remapped 'res://scenes/scene.tscn' at thread -1
+Loading resource: res://godo_visual_novel/core/classes/bg.gd remapped: res://godo_visual_novel/core/classes/bg.gd
+Completed load for: 'res://godo_visual_novel/core/classes/bg.gd' remapped 'res://godo_visual_novel/core/classes/bg.gd' at thread -1
+Loading resource: res://godo_visual_novel/core/classes/txt_linear_dialog.gd remapped: res://godo_visual_novel/core/classes/txt_linear_dialog.gd
+Completed load for: 'res://godo_visual_novel/core/classes/txt_linear_dialog.gd' remapped 'res://godo_visual_novel/core/classes/txt_linear_dialog.gd' at thread -1
+Loading resource: res://scenes/chapter_1/bg_chapter1_forest.png remapped: res://scenes/chapter_1/bg_chapter1_forest.png
+Loading resource: res://.godot/imported/bg_chapter1_forest.png-bac4c9564194669e01d2d80620b1dea4.ctex remapped: res://.godot/imported/bg_chapter1_forest.png-bac4c9564194669e01d2d80620b1dea4.ctex
+Completed load for: 'res://scenes/chapter_1/bg_chapter1_forest.png' remapped 'res://scenes/chapter_1/bg_chapter1_forest.png' at thread -1
+Loading resource: res://scenes/chapter_1/bg_chapter1_woodcutter_shed.png remapped: res://scenes/chapter_1/bg_chapter1_woodcutter_shed.png
+Loading resource: res://.godot/imported/bg_chapter1_woodcutter_shed.png-8be1a3d0b8a0b1d585749fd116bb6964.ctex remapped: res://.godot/imported/bg_chapter1_woodcutter_shed.png-8be1a3d0b8a0b1d585749fd116bb6964.ctex
+Completed load for: 'res://scenes/chapter_1/bg_chapter1_woodcutter_shed.png' remapped 'res://scenes/chapter_1/bg_chapter1_woodcutter_shed.png' at thread -1
+Loading resource: res://scenes/chapter_1/father.png remapped: res://scenes/chapter_1/father.png
+Loading resource: res://.godot/imported/father.png-86dbc266bc02dca9a870f9c945766c07.ctex remapped: res://.godot/imported/father.png-86dbc266bc02dca9a870f9c945766c07.ctex
+Completed load for: 'res://scenes/chapter_1/father.png' remapped 'res://scenes/chapter_1/father.png' at thread -1
+Loading resource: res://scenes/chapter_1/bg_chapter1_shed_logs.png remapped: res://scenes/chapter_1/bg_chapter1_shed_logs.png
+Loading resource: res://.godot/imported/bg_chapter1_shed_logs.png-8f29bc0a25a633b83699e6fda3afe93f.ctex remapped: res://.godot/imported/bg_chapter1_shed_logs.png-8f29bc0a25a633b83699e6fda3afe93f.ctex
+Completed load for: 'res://scenes/chapter_1/bg_chapter1_shed_logs.png' remapped 'res://scenes/chapter_1/bg_chapter1_shed_logs.png' at thread -1
+Loading resource: res://scenes/chapter_1/saving_everything_you_have.png remapped: res://scenes/chapter_1/saving_everything_you_have.png
+Loading resource: res://.godot/imported/saving_everything_you_have.png-7d32eed016411043a62e0fbf11345c51.ctex remapped: res://.godot/imported/saving_everything_you_have.png-7d32eed016411043a62e0fbf11345c51.ctex
+Completed load for: 'res://scenes/chapter_1/saving_everything_you_have.png' remapped 'res://scenes/chapter_1/saving_everything_you_have.png' at thread -1
+Loading resource: res://scenes/chapter_1/bg_chapter1_house_interior.png remapped: res://scenes/chapter_1/bg_chapter1_house_interior.png
+Loading resource: res://.godot/imported/bg_chapter1_house_interior.png-f8b079a43ded21d2a403cf1e8b6b96a1.ctex remapped: res://.godot/imported/bg_chapter1_house_interior.png-f8b079a43ded21d2a403cf1e8b6b96a1.ctex
+Completed load for: 'res://scenes/chapter_1/bg_chapter1_house_interior.png' remapped 'res://scenes/chapter_1/bg_chapter1_house_interior.png' at thread -1
+Loading resource: res://scenes/chapter_1/bg_chapter1_cutting_chicken.png remapped: res://scenes/chapter_1/bg_chapter1_cutting_chicken.png
+Loading resource: res://.godot/imported/bg_chapter1_cutting_chicken.png-d22049a80d5c6c3348d6167f4391f531.ctex remapped: res://.godot/imported/bg_chapter1_cutting_chicken.png-d22049a80d5c6c3348d6167f4391f531.ctex
+Completed load for: 'res://scenes/chapter_1/bg_chapter1_cutting_chicken.png' remapped 'res://scenes/chapter_1/bg_chapter1_cutting_chicken.png' at thread -1
+Loading resource: res://scenes/chapter_1/bg_chapter1_fireplace.png remapped: res://scenes/chapter_1/bg_chapter1_fireplace.png
+Loading resource: res://.godot/imported/bg_chapter1_fireplace.png-995cb0c37905a1a07917f783346bf6d0.ctex remapped: res://.godot/imported/bg_chapter1_fireplace.png-995cb0c37905a1a07917f783346bf6d0.ctex
+Completed load for: 'res://scenes/chapter_1/bg_chapter1_fireplace.png' remapped 'res://scenes/chapter_1/bg_chapter1_fireplace.png' at thread -1
+Loading resource: res://scenes/chapter_1/bg_chapter1_window_view.png remapped: res://scenes/chapter_1/bg_chapter1_window_view.png
+Loading resource: res://.godot/imported/bg_chapter1_window_view.png-9042c780a62487d1b87f7b290fc44ed6.ctex remapped: res://.godot/imported/bg_chapter1_window_view.png-9042c780a62487d1b87f7b290fc44ed6.ctex
+Completed load for: 'res://scenes/chapter_1/bg_chapter1_window_view.png' remapped 'res://scenes/chapter_1/bg_chapter1_window_view.png' at thread -1
+Loading resource: res://scenes/chapter_1/bg_chapter1_road_deer.png remapped: res://scenes/chapter_1/bg_chapter1_road_deer.png
+Loading resource: res://.godot/imported/bg_chapter1_road_deer.png-3c4b6bfab2fa8d44b12f9bcf9294b6db.ctex remapped: res://.godot/imported/bg_chapter1_road_deer.png-3c4b6bfab2fa8d44b12f9bcf9294b6db.ctex
+Completed load for: 'res://scenes/chapter_1/bg_chapter1_road_deer.png' remapped 'res://scenes/chapter_1/bg_chapter1_road_deer.png' at thread -1
+Loading resource: res://scenes/chapter_1/bg_chapter1_distant_mountain.png remapped: res://scenes/chapter_1/bg_chapter1_distant_mountain.png
+Loading resource: res://.godot/imported/bg_chapter1_distant_mountain.png-37ac6897e5b3c6c0f48f195fc4b60718.ctex remapped: res://.godot/imported/bg_chapter1_distant_mountain.png-37ac6897e5b3c6c0f48f195fc4b60718.ctex
+Completed load for: 'res://scenes/chapter_1/bg_chapter1_distant_mountain.png' remapped 'res://scenes/chapter_1/bg_chapter1_distant_mountain.png' at thread -1
+Loading resource: res://scenes/chapter_1/bg_chapter1_asmund_landing.png remapped: res://scenes/chapter_1/bg_chapter1_asmund_landing.png
+Loading resource: res://.godot/imported/bg_chapter1_asmund_landing.png-51599efed3894bf1c5053ff6026cc24f.ctex remapped: res://.godot/imported/bg_chapter1_asmund_landing.png-51599efed3894bf1c5053ff6026cc24f.ctex
+Completed load for: 'res://scenes/chapter_1/bg_chapter1_asmund_landing.png' remapped 'res://scenes/chapter_1/bg_chapter1_asmund_landing.png' at thread -1
+Loading resource: res://scenes/chapter_1/bg_chapter1_hiddeng_objects.png remapped: res://scenes/chapter_1/bg_chapter1_hiddeng_objects.png
+Loading resource: res://.godot/imported/bg_chapter1_hiddeng_objects.png-aeb261e2685d244c9d0b47ae12d9d30a.ctex remapped: res://.godot/imported/bg_chapter1_hiddeng_objects.png-aeb261e2685d244c9d0b47ae12d9d30a.ctex
+Completed load for: 'res://scenes/chapter_1/bg_chapter1_hiddeng_objects.png' remapped 'res://scenes/chapter_1/bg_chapter1_hiddeng_objects.png' at thread -1
+Loading resource: res://scenes/chapter_1/bg_chapter1_village_fence.png remapped: res://scenes/chapter_1/bg_chapter1_village_fence.png
+Loading resource: res://.godot/imported/bg_chapter1_village_fence.png-848101068944d94b9dd7a14085d95cc0.ctex remapped: res://.godot/imported/bg_chapter1_village_fence.png-848101068944d94b9dd7a14085d95cc0.ctex
+Completed load for: 'res://scenes/chapter_1/bg_chapter1_village_fence.png' remapped 'res://scenes/chapter_1/bg_chapter1_village_fence.png' at thread -1
+Loading resource: res://scenes/chapter_1/asmund.png remapped: res://scenes/chapter_1/asmund.png
+Loading resource: res://.godot/imported/asmund.png-378c5f9057daac4dc536cd41c51c2bca.ctex remapped: res://.godot/imported/asmund.png-378c5f9057daac4dc536cd41c51c2bca.ctex
+Completed load for: 'res://scenes/chapter_1/asmund.png' remapped 'res://scenes/chapter_1/asmund.png' at thread -1
+Loading resource: res://scenes/chapter_1/sosed.png remapped: res://scenes/chapter_1/sosed.png
+Loading resource: res://.godot/imported/sosed.png-c4b386096f359446ff7be02f62268243.ctex remapped: res://.godot/imported/sosed.png-c4b386096f359446ff7be02f62268243.ctex
+Completed load for: 'res://scenes/chapter_1/sosed.png' remapped 'res://scenes/chapter_1/sosed.png' at thread -1
+Loading resource: res://scenes/chapter_1/forest3.png remapped: res://scenes/chapter_1/forest3.png
+Loading resource: res://.godot/imported/forest3.png-87111e474a971499b5de8b7e67037b39.ctex remapped: res://.godot/imported/forest3.png-87111e474a971499b5de8b7e67037b39.ctex
+Completed load for: 'res://scenes/chapter_1/forest3.png' remapped 'res://scenes/chapter_1/forest3.png' at thread -1
+Loading resource: res://scenes/chapter_1/bg_chapter1_village_aftermath.png remapped: res://scenes/chapter_1/bg_chapter1_village_aftermath.png
+Loading resource: res://.godot/imported/bg_chapter1_village_aftermath.png-dde3c573edf53e3bf8833e6c92b8b85c.ctex remapped: res://.godot/imported/bg_chapter1_village_aftermath.png-dde3c573edf53e3bf8833e6c92b8b85c.ctex
+Completed load for: 'res://scenes/chapter_1/bg_chapter1_village_aftermath.png' remapped 'res://scenes/chapter_1/bg_chapter1_village_aftermath.png' at thread -1
+Loading resource: res://scenes/chapter_1/bg_chapter1_village_road.png remapped: res://scenes/chapter_1/bg_chapter1_village_road.png
+Loading resource: res://.godot/imported/bg_chapter1_village_road.png-6fc718ad4546f60e1d66d85a6221f2c4.ctex remapped: res://.godot/imported/bg_chapter1_village_road.png-6fc718ad4546f60e1d66d85a6221f2c4.ctex
+Completed load for: 'res://scenes/chapter_1/bg_chapter1_village_road.png' remapped 'res://scenes/chapter_1/bg_chapter1_village_road.png' at thread -1
+Loading resource: res://scenes/chapter_1/bg_chapter1_girl_returning.png.png remapped: res://scenes/chapter_1/bg_chapter1_girl_returning.png.png
+Loading resource: res://.godot/imported/bg_chapter1_girl_returning.png.png-924a57c3ccf985a5c72342290bcc1104.ctex remapped: res://.godot/imported/bg_chapter1_girl_returning.png.png-924a57c3ccf985a5c72342290bcc1104.ctex
+Completed load for: 'res://scenes/chapter_1/bg_chapter1_girl_returning.png.png' remapped 'res://scenes/chapter_1/bg_chapter1_girl_returning.png.png' at thread -1
+Loading resource: res://scenes/chapter_1/bg_chapter1_father_blood.png remapped: res://scenes/chapter_1/bg_chapter1_father_blood.png
+Loading resource: res://.godot/imported/bg_chapter1_father_blood.png-a0e0803092563ecaf1cf7a0300caf785.ctex remapped: res://.godot/imported/bg_chapter1_father_blood.png-a0e0803092563ecaf1cf7a0300caf785.ctex
+Completed load for: 'res://scenes/chapter_1/bg_chapter1_father_blood.png' remapped 'res://scenes/chapter_1/bg_chapter1_father_blood.png' at thread -1
+Loading resource: res://scenes/chapter_1/bg_chapter1_village_mourners.png remapped: res://scenes/chapter_1/bg_chapter1_village_mourners.png
+Loading resource: res://.godot/imported/bg_chapter1_village_mourners.png-cfc928f21277f1ef1c4981d2f80419d4.ctex remapped: res://.godot/imported/bg_chapter1_village_mourners.png-cfc928f21277f1ef1c4981d2f80419d4.ctex
+Completed load for: 'res://scenes/chapter_1/bg_chapter1_village_mourners.png' remapped 'res://scenes/chapter_1/bg_chapter1_village_mourners.png' at thread -1
+Loading resource: res://scenes/chapter_1/bg_chapter1_vow.png remapped: res://scenes/chapter_1/bg_chapter1_vow.png
+Loading resource: res://.godot/imported/bg_chapter1_vow.png-f5bf6ab939cf6604e9e6aef3eff9c7b7.ctex remapped: res://.godot/imported/bg_chapter1_vow.png-f5bf6ab939cf6604e9e6aef3eff9c7b7.ctex
+Completed load for: 'res://scenes/chapter_1/bg_chapter1_vow.png' remapped 'res://scenes/chapter_1/bg_chapter1_vow.png' at thread -1
+Loading resource: res://scenes/chapter_1/bg_chapter1_mud_fall.png remapped: res://scenes/chapter_1/bg_chapter1_mud_fall.png
+Loading resource: res://.godot/imported/bg_chapter1_mud_fall.png-26ce1affe64af9dc693edfcc17ee6ac1.ctex remapped: res://.godot/imported/bg_chapter1_mud_fall.png-26ce1affe64af9dc693edfcc17ee6ac1.ctex
+Completed load for: 'res://scenes/chapter_1/bg_chapter1_mud_fall.png' remapped 'res://scenes/chapter_1/bg_chapter1_mud_fall.png' at thread -1
+Loading resource: res://scenes/chapter_1/mother.png remapped: res://scenes/chapter_1/mother.png
+Loading resource: res://.godot/imported/mother.png-e031a2ff46d4d4c9bda0db67f6d73b9d.ctex remapped: res://.godot/imported/mother.png-e031a2ff46d4d4c9bda0db67f6d73b9d.ctex
+Completed load for: 'res://scenes/chapter_1/mother.png' remapped 'res://scenes/chapter_1/mother.png' at thread -1
+Loading resource: res://scenes/chapter_1/bg_chapter1_mountain_path.png remapped: res://scenes/chapter_1/bg_chapter1_mountain_path.png
+Loading resource: res://.godot/imported/bg_chapter1_mountain_path.png-113de9f4e9b7bb9b0e81fd3a7301f623.ctex remapped: res://.godot/imported/bg_chapter1_mountain_path.png-113de9f4e9b7bb9b0e81fd3a7301f623.ctex
+Completed load for: 'res://scenes/chapter_1/bg_chapter1_mountain_path.png' remapped 'res://scenes/chapter_1/bg_chapter1_mountain_path.png' at thread -1
+Loading resource: res://scenes/chapter_1/bg_chapter1_father_dying.png remapped: res://scenes/chapter_1/bg_chapter1_father_dying.png
+Loading resource: res://.godot/imported/bg_chapter1_father_dying.png-ebfbc3dfb728f4e94d8c152951389222.ctex remapped: res://.godot/imported/bg_chapter1_father_dying.png-ebfbc3dfb728f4e94d8c152951389222.ctex
+Completed load for: 'res://scenes/chapter_1/bg_chapter1_father_dying.png' remapped 'res://scenes/chapter_1/bg_chapter1_father_dying.png' at thread -1
+Loading resource: res://scenes/chapter_1/bg_chapter1_father_wounded.png remapped: res://scenes/chapter_1/bg_chapter1_father_wounded.png
+Loading resource: res://.godot/imported/bg_chapter1_father_wounded.png-f5290368cc2c5bf223727785fdb6f9a9.ctex remapped: res://.godot/imported/bg_chapter1_father_wounded.png-f5290368cc2c5bf223727785fdb6f9a9.ctex
+Completed load for: 'res://scenes/chapter_1/bg_chapter1_father_wounded.png' remapped 'res://scenes/chapter_1/bg_chapter1_father_wounded.png' at thread -1
+Loading resource: res://assets/atmosphere/rain-sounds.ogg remapped: res://assets/atmosphere/rain-sounds.ogg
+Loading resource: res://.godot/imported/rain-sounds.ogg-6715146f67c094edadcb26756a686ad3.oggvorbisstr remapped: res://.godot/imported/rain-sounds.ogg-6715146f67c094edadcb26756a686ad3.oggvorbisstr
+Completed load for: 'res://assets/atmosphere/rain-sounds.ogg' remapped 'res://assets/atmosphere/rain-sounds.ogg' at thread -1
+Loading resource: res://assets/music/scott-buckley-i-walk-with-ghosts(chosic.com) (2).mp3 remapped: res://assets/music/scott-buckley-i-walk-with-ghosts(chosic.com) (2).mp3
+Loading resource: res://.godot/imported/scott-buckley-i-walk-with-ghosts(chosic.com) (2).mp3-a45e3bf3052eb0832618d4b3e8a304f0.mp3str remapped: res://.godot/imported/scott-buckley-i-walk-with-ghosts(chosic.com) (2).mp3-a45e3bf3052eb0832618d4b3e8a304f0.mp3str
+Completed load for: 'res://assets/music/scott-buckley-i-walk-with-ghosts(chosic.com) (2).mp3' remapped 'res://assets/music/scott-buckley-i-walk-with-ghosts(chosic.com) (2).mp3' at thread -1
+Loading resource: res://assets/sounds/animals/chernozobaja-gagara2.ogg remapped: res://assets/sounds/animals/chernozobaja-gagara2.ogg
+Loading resource: res://.godot/imported/chernozobaja-gagara2.ogg-f24157b5416a0d2eac5cb5def9c108bc.oggvorbisstr remapped: res://.godot/imported/chernozobaja-gagara2.ogg-f24157b5416a0d2eac5cb5def9c108bc.oggvorbisstr
+Completed load for: 'res://assets/sounds/animals/chernozobaja-gagara2.ogg' remapped 'res://assets/sounds/animals/chernozobaja-gagara2.ogg' at thread -1
+Loading resource: res://assets/music/Ilan Eshkeri - On the Run [audiovk.com].mp3 remapped: res://assets/music/Ilan Eshkeri - On the Run [audiovk.com].mp3
+Loading resource: res://.godot/imported/Ilan Eshkeri - On the Run [audiovk.com].mp3-25b43a546cc305aff1a0abb60fecb11b.mp3str remapped: res://.godot/imported/Ilan Eshkeri - On the Run [audiovk.com].mp3-25b43a546cc305aff1a0abb60fecb11b.mp3str
+Completed load for: 'res://assets/music/Ilan Eshkeri - On the Run [audiovk.com].mp3' remapped 'res://assets/music/Ilan Eshkeri - On the Run [audiovk.com].mp3' at thread -1
+Loading resource: res://assets/sounds/fire/fireplace.mp3 remapped: res://assets/sounds/fire/fireplace.mp3
+Loading resource: res://.godot/imported/fireplace.mp3-c1df7af07ea1283a276fa09733464ea6.mp3str remapped: res://.godot/imported/fireplace.mp3-c1df7af07ea1283a276fa09733464ea6.mp3str
+Completed load for: 'res://assets/sounds/fire/fireplace.mp3' remapped 'res://assets/sounds/fire/fireplace.mp3' at thread -1
+Loading resource: res://assets/music/Secession Studios - Persecution [audiovk.com].mp3 remapped: res://assets/music/Secession Studios - Persecution [audiovk.com].mp3
+Loading resource: res://.godot/imported/Secession Studios - Persecution [audiovk.com].mp3-a6801aa037a869ef8f500c0af597f7df.mp3str remapped: res://.godot/imported/Secession Studios - Persecution [audiovk.com].mp3-a6801aa037a869ef8f500c0af597f7df.mp3str
+Completed load for: 'res://assets/music/Secession Studios - Persecution [audiovk.com].mp3' remapped 'res://assets/music/Secession Studios - Persecution [audiovk.com].mp3' at thread -1
+Loading resource: res://assets/sounds/trees/hitting_tree2.ogg remapped: res://assets/sounds/trees/hitting_tree2.ogg
+Loading resource: res://.godot/imported/hitting_tree2.ogg-325f3ef8c1d091aaf406910442a2d043.oggvorbisstr remapped: res://.godot/imported/hitting_tree2.ogg-325f3ef8c1d091aaf406910442a2d043.oggvorbisstr
+Completed load for: 'res://assets/sounds/trees/hitting_tree2.ogg' remapped 'res://assets/sounds/trees/hitting_tree2.ogg' at thread -1
+Loading resource: res://scenes/chapter_1/custom_script.gd remapped: res://scenes/chapter_1/custom_script.gd
+Completed load for: 'res://scenes/chapter_1/custom_script.gd' remapped 'res://scenes/chapter_1/custom_script.gd' at thread -1
+ERROR: res://scenes/chapter_1/сhapter1.txt:12: тип действия «sound» не найден (visible / sound / music / effects)
+   at: VariantUtilityFunctions::push_error (core\variant\variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _g_cd989578 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:374)
+       [1] _g_37572d87 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:260)
+       [2] _g_1bfcf970 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:242)
+       [3] _g_95fcc5e8 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:145)
+       [4] _g_7bf9010d (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:119)
+       [5] _g_16d64950 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:82)
+       [6] @_g_e6173702_setter (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:58)
+       [7] _g_92de259b (res://scenes/settings_game.gd:67)
+ERROR: res://scenes/chapter_1/сhapter1.txt:18: тип действия «music» не найден (visible / sound / music / effects)
+   at: VariantUtilityFunctions::push_error (core\variant\variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _g_cd989578 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:374)
+       [1] _g_37572d87 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:260)
+       [2] _g_1bfcf970 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:242)
+       [3] _g_95fcc5e8 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:145)
+       [4] _g_7bf9010d (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:119)
+       [5] _g_16d64950 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:82)
+       [6] @_g_e6173702_setter (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:58)
+       [7] _g_92de259b (res://scenes/settings_game.gd:67)
+ERROR: res://scenes/chapter_1/сhapter1.txt:52: тип действия «effects» не найден (visible / sound / music / effects)
+   at: VariantUtilityFunctions::push_error (core\variant\variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _g_cd989578 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:374)
+       [1] _g_37572d87 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:260)
+       [2] _g_1bfcf970 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:242)
+       [3] _g_95fcc5e8 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:145)
+       [4] _g_7bf9010d (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:119)
+       [5] _g_16d64950 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:82)
+       [6] @_g_e6173702_setter (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:58)
+       [7] _g_92de259b (res://scenes/settings_game.gd:67)
+ERROR: res://scenes/chapter_1/сhapter1.txt:61: тип действия «sound» не найден (visible / sound / music / effects)
+   at: VariantUtilityFunctions::push_error (core\variant\variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _g_cd989578 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:374)
+       [1] _g_37572d87 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:260)
+       [2] _g_1bfcf970 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:242)
+       [3] _g_95fcc5e8 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:145)
+       [4] _g_7bf9010d (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:119)
+       [5] _g_16d64950 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:82)
+       [6] @_g_e6173702_setter (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:58)
+       [7] _g_92de259b (res://scenes/settings_game.gd:67)
+ERROR: res://scenes/chapter_1/сhapter1.txt:76: тип действия «effects» не найден (visible / sound / music / effects)
+   at: VariantUtilityFunctions::push_error (core\variant\variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _g_cd989578 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:374)
+       [1] _g_37572d87 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:260)
+       [2] _g_1bfcf970 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:242)
+       [3] _g_95fcc5e8 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:145)
+       [4] _g_7bf9010d (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:119)
+       [5] _g_16d64950 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:82)
+       [6] @_g_e6173702_setter (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:58)
+       [7] _g_92de259b (res://scenes/settings_game.gd:67)
+ERROR: res://scenes/chapter_1/сhapter1.txt:77: тип действия «music» не найден (visible / sound / music / effects)
+   at: VariantUtilityFunctions::push_error (core\variant\variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _g_cd989578 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:374)
+       [1] _g_37572d87 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:260)
+       [2] _g_1bfcf970 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:242)
+       [3] _g_95fcc5e8 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:145)
+       [4] _g_7bf9010d (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:119)
+       [5] _g_16d64950 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:82)
+       [6] @_g_e6173702_setter (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:58)
+       [7] _g_92de259b (res://scenes/settings_game.gd:67)
+ERROR: res://scenes/chapter_1/сhapter1.txt:78: тип действия «sound» не найден (visible / sound / music / effects)
+   at: VariantUtilityFunctions::push_error (core\variant\variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _g_cd989578 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:374)
+       [1] _g_37572d87 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:260)
+       [2] _g_1bfcf970 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:242)
+       [3] _g_95fcc5e8 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:145)
+       [4] _g_7bf9010d (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:119)
+       [5] _g_16d64950 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:82)
+       [6] @_g_e6173702_setter (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:58)
+       [7] _g_92de259b (res://scenes/settings_game.gd:67)
+ERROR: res://scenes/chapter_1/сhapter1.txt:79: тип действия «sound» не найден (visible / sound / music / effects)
+   at: VariantUtilityFunctions::push_error (core\variant\variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _g_cd989578 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:374)
+       [1] _g_37572d87 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:260)
+       [2] _g_1bfcf970 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:242)
+       [3] _g_95fcc5e8 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:145)
+       [4] _g_7bf9010d (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:119)
+       [5] _g_16d64950 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:82)
+       [6] @_g_e6173702_setter (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:58)
+       [7] _g_92de259b (res://scenes/settings_game.gd:67)
+ERROR: res://scenes/chapter_1/сhapter1.txt:103: тип действия «music» не найден (visible / sound / music / effects)
+   at: VariantUtilityFunctions::push_error (core\variant\variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _g_cd989578 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:374)
+       [1] _g_37572d87 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:260)
+       [2] _g_1bfcf970 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:242)
+       [3] _g_95fcc5e8 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:145)
+       [4] _g_7bf9010d (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:119)
+       [5] _g_16d64950 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:82)
+       [6] @_g_e6173702_setter (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:58)
+       [7] _g_92de259b (res://scenes/settings_game.gd:67)
+ERROR: res://scenes/chapter_1/сhapter1.txt:129: тип действия «music» не найден (visible / sound / music / effects)
+   at: VariantUtilityFunctions::push_error (core\variant\variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _g_cd989578 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:374)
+       [1] _g_37572d87 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:260)
+       [2] _g_1bfcf970 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:242)
+       [3] _g_95fcc5e8 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:145)
+       [4] _g_7bf9010d (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:119)
+       [5] _g_16d64950 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:82)
+       [6] @_g_e6173702_setter (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:58)
+       [7] _g_92de259b (res://scenes/settings_game.gd:67)
+ERROR: res://scenes/chapter_1/сhapter1.txt:148: тип действия «effects» не найден (visible / sound / music / effects)
+   at: VariantUtilityFunctions::push_error (core\variant\variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _g_cd989578 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:374)
+       [1] _g_37572d87 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:260)
+       [2] _g_1bfcf970 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:242)
+       [3] _g_95fcc5e8 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:145)
+       [4] _g_7bf9010d (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:119)
+       [5] _g_16d64950 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:82)
+       [6] @_g_e6173702_setter (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:58)
+       [7] _g_92de259b (res://scenes/settings_game.gd:67)
+ERROR: res://scenes/chapter_1/сhapter1.txt:159: тип действия «effects» не найден (visible / sound / music / effects)
+   at: VariantUtilityFunctions::push_error (core\variant\variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _g_cd989578 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:374)
+       [1] _g_37572d87 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:260)
+       [2] _g_1bfcf970 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:242)
+       [3] _g_95fcc5e8 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:145)
+       [4] _g_7bf9010d (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:119)
+       [5] _g_16d64950 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:82)
+       [6] @_g_e6173702_setter (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:58)
+       [7] _g_92de259b (res://scenes/settings_game.gd:67)
+ERROR: res://scenes/chapter_1/сhapter1.txt:167: тип действия «music» не найден (visible / sound / music / effects)
+   at: VariantUtilityFunctions::push_error (core\variant\variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _g_cd989578 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:374)
+       [1] _g_37572d87 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:260)
+       [2] _g_1bfcf970 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:242)
+       [3] _g_95fcc5e8 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:145)
+       [4] _g_7bf9010d (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:119)
+       [5] _g_16d64950 (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:82)
+       [6] @_g_e6173702_setter (res://godo_visual_novel/core/classes/txt_linear_dialog.gd:58)
+       [7] _g_92de259b (res://scenes/settings_game.gd:67)
+
+… тоже много однообразных ошибок. Но некоторых music и других действительно небыло, так как музыку я в проекте ещё не написал и её <Физически> нет. Я не уверен, но эти ошибки вроде безобидны
+
+Completed load for: 'res://scenes/chapter_1/chapter1.tscn' remapped 'res://scenes/chapter_1/chapter1.tscn' at thread -1
+ERROR: Unable to convert key from "NodePath" to "Object".
+   at: Dictionary::assign (core\variant\dictionary.cpp:469)
+   GDScript backtrace (most recent call first):
+       [0] _g_92de259b (res://scenes/settings_game.gd:67)
+ERROR: Unable to convert key from "NodePath" to "Object".
+   at: Dictionary::assign (core\variant\dictionary.cpp:469)
+   GDScript backtrace (most recent call first):
+       [0] _g_92de259b (res://scenes/settings_game.gd:67)
+ERROR: Unable to convert key from "NodePath" to "Object".
+   at: Dictionary::assign (core\variant\dictionary.cpp:469)
+   GDScript backtrace (most recent call first):
+       [0] _g_92de259b (res://scenes/settings_game.gd:67)
+ERROR: Unable to convert key from "NodePath" to "Object".
+   at: Dictionary::assign (core\variant\dictionary.cpp:469)
+   GDScript backtrace (most recent call first):
+       [0] _g_92de259b (res://scenes/settings_game.gd:67)
+ERROR: Unable to convert key from "NodePath" to "Object".
+   at: Dictionary::assign (core\variant\dictionary.cpp:469)
+   GDScript backtrace (most recent call first):
+       [0] _g_92de259b (res://scenes/settings_game.gd:67)
+ERROR: Unable to convert key from "NodePath" to "Object".
+   at: Dictionary::assign (core\variant\dictionary.cpp:469)
+   GDScript backtrace (most recent call first):
+       [0] _g_92de259b (res://scenes/settings_game.gd:67)
+ERROR: Unable to convert key from "NodePath" to "Object".
+   at: Dictionary::assign (core\variant\dictionary.cpp:469)
+   GDScript backtrace (most recent call first):
+       [0] _g_92de259b (res://scenes/settings_game.gd:67)
+ERROR: Unable to convert key from "NodePath" to "Object".
+   at: Dictionary::assign (core\variant\dictionary.cpp:469)
+   GDScript backtrace (most recent call first):
+       [0] _g_92de259b (res://scenes/settings_game.gd:67)
+ERROR: Unable to convert key from "NodePath" to "Object".
+   at: Dictionary::assign (core\variant\dictionary.cpp:469)
+   GDScript backtrace (most recent call first):
+       [0] _g_92de259b (res://scenes/settings_game.gd:67)
+ERROR: Unable to convert key from "NodePath" to "Object".
+   at: Dictionary::assign (core\variant\dictionary.cpp:469)
+   GDScript backtrace (most recent call first):
+       [0] _g_92de259b (res://scenes/settings_game.gd:67)
+ERROR: Failed to get property 'nodes' from node 'History'.
+   at: SceneState::instantiate (scene\resources\packed_scene.cpp:619)
+   GDScript backtrace (most recent call first):
+       [0] _g_92de259b (res://scenes/settings_game.gd:67)
+ERROR: Failed to get property 'nodes' from node 'Menu'.
+   at: SceneState::instantiate (scene\resources\packed_scene.cpp:619)
+   GDScript backtrace (most recent call first):
+       [0] _g_92de259b (res://scenes/settings_game.gd:67)
+ERROR: Failed to get property 'nodes' from node 'Back'.
+   at: SceneState::instantiate (scene\resources\packed_scene.cpp:619)
+   GDScript backtrace (most recent call first):
+       [0] _g_92de259b (res://scenes/settings_game.gd:67)
+ERROR: Failed to get property 'nodes' from node 'Continio'.
+   at: SceneState::instantiate (scene\resources\packed_scene.cpp:619)
+   GDScript backtrace (most recent call first):
+       [0] _g_92de259b (res://scenes/settings_game.gd:67)
+ERROR: Failed to get property 'nodes' from node 'Settings'.
+   at: SceneState::instantiate (scene\resources\packed_scene.cpp:619)
+   GDScript backtrace (most recent call first):
+       [0] _g_92de259b (res://scenes/settings_game.gd:67)
+ERROR: Failed to get property 'nodes' from node 'MainMenu'.
+   at: SceneState::instantiate (scene\resources\packed_scene.cpp:619)
+   GDScript backtrace (most recent call first):
+       [0] _g_92de259b (res://scenes/settings_game.gd:67)
+WARNING: [Backgrounds] Стартовый фон start_bg не назначен
+   at: VariantUtilityFunctions::push_warning (core\variant\variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://godo_visual_novel/core/classes/backrounds.gd:29)
+WARNING: [Chat] Не назначен таймер автоматического переключения реплик
+   at: VariantUtilityFunctions::push_warning (core\variant\variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://godo_visual_novel/core/classes/chat.gd:63)
+WARNING: [Chat] Не назначен компонент Behind
+   at: VariantUtilityFunctions::push_warning (core\variant\variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://godo_visual_novel/core/classes/chat.gd:69)
+WARNING: [Chat] Не назначен таймер отображения текста
+   at: VariantUtilityFunctions::push_warning (core\variant\variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://godo_visual_novel/core/classes/chat.gd:78)

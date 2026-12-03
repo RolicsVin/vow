@@ -57,32 +57,33 @@ func _ready() -> void:
 	
 	# Настраиваем узел до add_child(), поскольку _ready() C++-расширения
 	# вызывается непосредственно при добавлении узла в дерево
-	protector.debugger_detected.connect(_on_debugger_detected)
-	protector.hook_detected.connect(_on_hook_detected)
-	protector.tampering_detected.connect(_on_tampering_detected)
-	protector.check_interval_ms = 2000
-	protector.enable_anti_debug = true
-	protector.enable_anti_hook = true
-	protector.enable_anti_tamper = false
-	protector.reaction_mode = RuntimeProtector.REACTION_CRASH
+	#protector.debugger_detected.connect(_on_debugger_detected)
+	#protector.hook_detected.connect(_on_hook_detected)
+	#protector.tampering_detected.connect(_on_tampering_detected)
+	#protector.check_interval_ms = 2000
+	#protector.enable_anti_debug = true
+	#protector.enable_anti_hook = true
+	#protector.enable_anti_tamper = false
+	#protector.reaction_mode = RuntimeProtector.REACTION_CRASH
 	
-	if OS.has_feature('template'):
-		protector.pck_path = OS.get_executable_path().get_base_dir().path_join('vow.pck')
+	#if OS.has_feature('template'):
+		#protector.pck_path = OS.get_executable_path().get_base_dir().path_join('vow.pck')
 	
-	if not protector.self_test_sha256():
-		await push_fatal_error(
-			'RuntimeProtector: SHA-256 self-test failed — hash checks cannot be trusted'
-		)
-		return
+	#if not protector.self_test_sha256():
+		#await push_fatal_error(
+			#'RuntimeProtector: SHA-256 self-test failed — hash checks cannot be trusted'
+		#)
+		#return
 	
 	add_child(protector)
 	print('Протектор создан.')
 	
 	# Запускаем Anti-debug и Anti-hook до загрузки удалённых хешей
-	protector.start_protection()
+	#protector.start_protection()
 	
 	if OS.has_feature('template'):
-		await _fetch_expected_hashes()
+		pass
+		#await _fetch_expected_hashes()
 	else:
 		print('Обнаружена работа в редакторе: удалённая проверка отключена')
 	

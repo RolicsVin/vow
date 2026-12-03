@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cw2e8p7y0lhg5"]
 
+[ext_resource type="Texture2D" uid="uid://cxbgkfflwtvmf" path="res://assets/images/boat_on_short.png" id="1_hstxw"]
 [ext_resource type="Shader" uid="uid://dl5cu3mv7iot6" path="res://assets/shaders/bloom_like_directional_streaks.gdshader" id="2_bqqt6"]
 [ext_resource type="Script" uid="uid://bcfvkrvnfiito" path="res://scenes/saving_buttons.gd" id="3_5dd4i"]
 [ext_resource type="Script" uid="uid://dbvhkyheli2yv" path="res://scenes/start.gd" id="3_lgwnu"]
@@ -611,6 +612,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("1_hstxw")
 expand_mode = 1
 stretch_mode = 6
 
@@ -904,5 +906,17 @@ pitch_scale = 0.9
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1177869945]
 libraries/ = SubResource("AnimationLibrary_wu84c")
 autoplay = &"logo"
+
+[node name="Label" type="Label" parent="." unique_id=539114718]
+modulate = Color(0.85316265, 0, 0.13459611, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Главное меню не готово!"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="pressed" from="Continio" to="ScrollContainer" method="start"]

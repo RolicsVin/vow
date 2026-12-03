@@ -179,6 +179,7 @@ grow_vertical = 2
 script = ExtResource("1_7tws6")
 
 [node name="Control4" type="Control" parent="." unique_id=56143987]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -523,7 +524,6 @@ script = ExtResource("8_1xejx")
 metadata/_custom_type_script = "uid://srejthmud1dp"
 
 [node name="Control3" type="Control" parent="." unique_id=1948573508]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -560,6 +560,7 @@ offset_right = 527.0
 offset_bottom = 82.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("8_hrumn")
 expand_mode = 1
 stretch_mode = 5
 
@@ -702,7 +703,6 @@ layout_mode = 1
 [node name="GTSound" type="AudioStreamPlayer" parent="." unique_id=49217160]
 stream = ExtResource("13_sbjbs")
 autoplay = true
-metadata/_custom_type_script = "uid://bvc438jdgpr3y"
 
 [connection signal="pressed" from="Control4/En" to="." method="_on_en_pressed"]
 [connection signal="pressed" from="Control4/Ru" to="." method="_on_ru_pressed"]

@@ -30,6 +30,7 @@ var _mode: String = "safe"
 var _full_map_path: String = ""
 var _full_map_ready: bool = false
 var _full_mode_exclude_prefixes: PackedStringArray = PackedStringArray()
+var _engine_reserved_path: String = ''
 
 
 func _get_name() -> String:
@@ -145,6 +146,10 @@ func _export_end() -> void:
 		if FileAccess.file_exists(_full_map_path):
 			DirAccess.remove_absolute(absolute_map)
 
+	if not _engine_reserved_path.is_empty() and FileAccess.file_exists(_engine_reserved_path):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(_engine_reserved_path))
+
+	_engine_reserved_path = ''
 	_python_executable = ""
 	_python_available = false
 	_mode = "safe"
@@ -296,6 +301,25 @@ func _run_file_transform(
 	return result
 
 
+## Собирает имена методов, свойств и сигналов встроенных классов Godot
+## для защиты от глобального переименования
+func _collect_engine_reserved_names() -> PackedStringArray:
+	var reserved_names: Dictionary = {}
+
+	for engine_class_name in ClassDB.get_class_list():
+		reserved_names[engine_class_name] = true
+		for method_info in ClassDB.class_get_method_list(engine_class_name, true):
+			reserved_names[method_info.name] = true
+		for property_info in ClassDB.class_get_property_list(engine_class_name, true):
+			reserved_names[property_info.name] = true
+		for signal_info in ClassDB.class_get_signal_list(engine_class_name, true):
+			reserved_names[signal_info.name] = true
+
+	var result: PackedStringArray = PackedStringArray(reserved_names.keys())
+	result.sort()
+	return result
+
+
 ## Запускает единоразовое сканирование проекта и строит общую карту
 ## переименований функций/переменных/сигналов для полного режима.
 func _build_full_mode_map(map_path: String) -> bool:
@@ -307,12 +331,23 @@ func _build_full_mode_map(map_path: String) -> bool:
 	)
 	var absolute_map_path: String = ProjectSettings.globalize_path(map_path)
 
+	_engine_reserved_path = TEMP_DIRECTORY.path_join(
+		"engine_reserved_%s.json" % str(Time.get_ticks_usec())
+	)
+	var reserve_file: FileAccess = FileAccess.open(_engine_reserved_path, FileAccess.WRITE)
+	if reserve_file == null:
+		push_warning("[ExportToObfuscate] Не удалось сохранить список API Godot")
+		return false
+	reserve_file.store_string(JSON.stringify(_collect_engine_reserved_names()))
+	reserve_file.close()
+
 	var scan_args: PackedStringArray = PackedStringArray([
 		"-B",
 		ProjectSettings.globalize_path(OBFUSCATOR_PATH),
 		"--mode", "scan",
 		"--project-root", ProjectSettings.globalize_path("res://"),
 		"--map-output", absolute_map_path,
+		"--reserve-file", ProjectSettings.globalize_path(_engine_reserved_path),
 	])
 
 	for exclude_dir in exclude_dirs:

@@ -4,12 +4,15 @@ extends EditorExportPlugin
 ##
 ## Безопасный режим ("safe") переименовывает только локальные идентификаторы
 ## внутри функций (параметры, var/const, переменные циклов) — это в точности
-## прежнее поведение аддона.
+## прежнее поведение аддона. Это касается и обычных .gd файлов, и встроенных
+## (built-in) скриптов, хранящихся прямо внутри .tscn/.tres.
 ##
 ## Полный режим ("full") дополнительно переименовывает имена функций,
 ## переменные класса (в том числе публичные и @export) и сигналы по всему
-## проекту согласованно, и обновляет ссылки на них в .tscn/.tres файлах
-## (свойства узлов и секции [connection]), чтобы сцены продолжали работать.
+## проекту согласованно — и во внешних .gd файлах, и во встроенных скриптах
+## внутри .tscn/.tres — и обновляет ссылки на них в самих .tscn/.tres
+## (свойства узлов/ресурсов и секции [connection]), чтобы сцены продолжали
+## работать.
 
 const OBFUSCATOR_PATH: String = "res://addons/export_to_obfuscate/py/obfuscate.py"
 const TEMP_DIRECTORY: String = "user://export_to_obfuscate"
@@ -104,11 +107,21 @@ func _export_file(path: String, type: String, _features: PackedStringArray) -> v
 
 	if type == "GDScript" and path.ends_with(".gd"):
 		_export_script(path)
-	elif _mode == MODE_FULL and _full_map_ready and _is_scene_or_resource(path):
-		# Сцены/ресурсы из исключённых папок не обрабатываем вовсе — для них
-		# нет "безопасного" эквивалента точечной локальной обфускации
-		if not _is_excluded_from_full_mode(path):
-			_export_scene(path)
+		return
+
+	if not _is_scene_or_resource(path):
+		return
+
+	# Встроенные (built-in) GDScript-скрипты хранятся прямо текстом внутри
+	# .tscn/.tres (а не отдельным файлом с type == "GDScript"), поэтому
+	# единственный способ их обфусцировать — обработать сам файл сцены.
+	# В полном режиме (вне исключённых папок) заодно переименовываются
+	# свойства узлов и [connection]; во всех остальных случаях — только
+	# локальные идентификаторы внутри встроенных скриптов (как в safe mode).
+	if _mode == MODE_FULL and _full_map_ready and not _is_excluded_from_full_mode(path):
+		_export_scene(path)
+	else:
+		_export_scene_locals(path)
 
 
 ## "res://addons" -> "res://addons/" (чтобы не задеть "res://addons_other")
@@ -194,9 +207,35 @@ func _export_scene(path: String) -> void:
 	var scene_args: PackedStringArray = PackedStringArray([
 		"--mode", "scene",
 		"--map", ProjectSettings.globalize_path(_full_map_path),
+		"--scene-path", path,
 	])
 
 	var updated_text: String = _run_file_transform(original_text, path, "scene", scene_args)
+	if updated_text.is_empty() or updated_text == original_text:
+		return
+
+	skip()
+	add_file(path, updated_text.to_utf8_buffer(), false)
+
+
+## Безопасная обработка .tscn/.tres: обфусцирует только локальные
+## идентификаторы ВНУТРИ встроенных (built-in) GDScript-скриптов, не трогая
+## свойства узлов и [connection]. Используется в безопасном режиме, а также
+## как запасной вариант в полном режиме для исключённых папок и если карта
+## переименований не была построена.
+func _export_scene_locals(path: String) -> void:
+	var original_text: String = FileAccess.get_file_as_string(path)
+	if original_text.is_empty():
+		return
+
+	# Без "script/source" в файле точно нет встроенного скрипта — не тратим
+	# время на запуск Python ради файла, который всё равно не изменится.
+	if not original_text.contains("script/source"):
+		return
+
+	var updated_text: String = _run_file_transform(
+		original_text, path, "scene_locals", PackedStringArray(["--mode", "scene-locals"])
+	)
 	if updated_text.is_empty() or updated_text == original_text:
 		return
 

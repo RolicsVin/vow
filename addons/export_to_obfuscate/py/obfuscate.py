@@ -347,6 +347,130 @@ def _iter_gd_files(project_root: Path, excludes: list[Path]):
         yield path
 
 
+def _iter_scene_files(project_root: Path, excludes: list[Path]):
+    """Перебирает .tscn/.tres файлы проекта, пропуская исключённые директории."""
+    paths: list[Path] = []
+    for pattern in ("*.tscn", "*.tres"):
+        paths.extend(project_root.rglob(pattern))
+    for path in sorted(paths):
+        if any(_is_relative_to(path, excluded) for excluded in excludes):
+            continue
+        yield path
+
+
+# ---------------------------------------------------------------------------
+# Встроенные (built-in) GDScript-скрипты внутри .tscn/.tres
+# ---------------------------------------------------------------------------
+#
+# Когда скрипт не сохранён отдельным .gd файлом, а прикреплён к узлу прямо в
+# редакторе ("Extend Script" -> "Built-in Script"), его исходный код хранится
+# текстом внутри самого .tscn/.tres как свойство `script/source = "..."`
+# ресурса [sub_resource type="GDScript" ...]. Формат .tscn экранирует внутри
+# такой строки только `\` и `"` — реальные переводы строк и табуляция
+# остаются буквальными, поэтому значение может занимать много строк файла.
+
+_SCRIPT_SOURCE_KEY_RE = re.compile(r'(script/source[ \t]*=[ \t]*)"')
+_SUB_RESOURCE_HEADER_RE = re.compile(r"^\[sub_resource\b(?P<attrs>.*)\]\s*$", re.MULTILINE)
+_ANY_SECTION_START_RE = re.compile(r"^\[", re.MULTILINE)
+
+
+def _find_string_literal_end(text: str, quote_start: int) -> int:
+    """Находит индекс закрывающей неэкранированной кавычки строки .tscn.
+
+    quote_start указывает на первый символ ПОСЛЕ открывающей кавычки.
+    Возвращает -1, если строка не закрыта (повреждённый файл).
+    """
+    index: int = quote_start
+    length: int = len(text)
+    while index < length:
+        char: str = text[index]
+        if char == "\\":
+            index += 2
+            continue
+        if char == '"':
+            return index
+        index += 1
+    return -1
+
+
+def _unescape_tscn_string(raw: str) -> str:
+    """Разэкранирует строку формата .tscn (только \\\\ и \\")."""
+    result: list[str] = []
+    index: int = 0
+    length: int = len(raw)
+    while index < length:
+        char: str = raw[index]
+        if char == "\\" and index + 1 < length and raw[index + 1] in ('"', "\\"):
+            result.append(raw[index + 1])
+            index += 2
+            continue
+        result.append(char)
+        index += 1
+    return "".join(result)
+
+
+def _escape_tscn_string(text: str) -> str:
+    """Экранирует текст для вставки обратно в строку формата .tscn."""
+    return text.replace("\\", "\\\\").replace('"', '\\"')
+
+
+def _find_embedded_gdscripts(text: str) -> list[tuple[str, int, int, str]]:
+    """Находит встроенные GDScript-подресурсы в тексте .tscn/.tres.
+
+    Возвращает список (sub_resource_id, начало_строки, конец_строки,
+    исходный_код_без_экранирования) — индексы указывают на содержимое
+    между кавычками `script/source = "..."` в ИСХОДНОМ тексте.
+    """
+    results: list[tuple[str, int, int, str]] = []
+
+    for header_match in _SUB_RESOURCE_HEADER_RE.finditer(text):
+        attrs: dict[str, str] = _parse_attrs(header_match.group("attrs"))
+        if attrs.get("type") != "GDScript" or "id" not in attrs:
+            continue
+
+        sub_resource_id: str = attrs["id"]
+        block_start: int = header_match.end()
+        next_section = _ANY_SECTION_START_RE.search(text, block_start)
+        block_end: int = next_section.start() if next_section else len(text)
+        block_text: str = text[block_start:block_end]
+
+        source_match = _SCRIPT_SOURCE_KEY_RE.search(block_text)
+        if not source_match:
+            continue
+
+        local_quote_start: int = source_match.end()
+        local_quote_end: int = _find_string_literal_end(block_text, local_quote_start)
+        if local_quote_end < 0:
+            continue
+
+        quote_start: int = block_start + local_quote_start
+        quote_end: int = block_start + local_quote_end
+        source_code: str = _unescape_tscn_string(text[quote_start:quote_end])
+        results.append((sub_resource_id, quote_start, quote_end, source_code))
+
+    return results
+
+
+def _rewrite_embedded_scripts(text: str, transform) -> str:
+    """Применяет transform(исходный_код) ко всем встроенным GDScript-скриптам
+    (`script/source = "..."`) и возвращает текст .tscn/.tres с обновлёнными
+    встроенными скриптами. Остальной текст не меняется.
+    """
+    embedded: list[tuple[str, int, int, str]] = _find_embedded_gdscripts(text)
+    if not embedded:
+        return text
+
+    output: list[str] = []
+    cursor: int = 0
+    for _sub_id, quote_start, quote_end, source_code in embedded:
+        output.append(text[cursor:quote_start])
+        output.append(_escape_tscn_string(transform(source_code)))
+        cursor = quote_end
+
+    output.append(text[cursor:])
+    return "".join(output)
+
+
 def _class_level_declarations(text: str) -> tuple[set[str], list[str]]:
     """Находит объявления функций/сигналов/переменных верхнего уровня файла.
 
@@ -419,6 +543,27 @@ def scan_project(
             project_root.resolve()
         ).as_posix()
         file_vars[relative_path] = file_var_names
+
+    for scene_path in _iter_scene_files(project_root, excludes):
+        try:
+            scene_text: str = scene_path.read_text(encoding="utf-8")
+        except (OSError, UnicodeError):
+            continue
+
+        scene_relative_path = "res://" + scene_path.resolve().relative_to(
+            project_root.resolve()
+        ).as_posix()
+
+        for sub_resource_id, _start, _end, source_code in _find_embedded_gdscripts(scene_text):
+            used_names.update(
+                match.group(0) for match in re.finditer(r"[A-Za-z_][A-Za-z0-9_]*", source_code)
+            )
+            embedded_names, embedded_var_names = _class_level_declarations(source_code)
+            declared_names.update(embedded_names)
+            # Встроенный скрипт не имеет собственного res://пути, поэтому ключ
+            # для сопоставления его переменных со свойствами узла строится из
+            # пути сцены и id подресурса (уникален внутри одного файла).
+            file_vars[f"{scene_relative_path}#{sub_resource_id}"] = embedded_var_names
 
     symbol_map: dict[str, str] = _build_rename_map(declared_names, used_names, reserved)
     risky: list[str] = sorted(name for name in symbol_map if name in _COMMON_ENGINE_MEMBERS)
@@ -594,9 +739,17 @@ def apply_full(code: str, rename_map: dict) -> str:
 # ---------------------------------------------------------------------------
 
 _EXT_RESOURCE_RE = re.compile(r"^\[ext_resource\b(?P<attrs>.*)\]\s*$")
-_SCRIPTABLE_SECTION_RE = re.compile(r"^\[(?:node|resource|sub_resource)\b")
+# "[node ...]" и голая "[resource]" (корень .tres) — это места, где могут
+# быть свойства экспортированных переменных ПРИКРЕПЛЁННОГО скрипта.
+# "[sub_resource ...]" обрабатывается отдельно (см. ниже) — ей может быть и
+# сам встроенный скрипт (GDScript), и чужой Resource со своим script=....
+_NODE_OR_RESOURCE_SECTION_RE = re.compile(r"^\[(?:node|resource)\b")
+_SUB_RESOURCE_SECTION_RE = re.compile(r"^\[sub_resource\b(?P<attrs>.*)\]\s*$")
 _SECTION_RE = re.compile(r"^\[[A-Za-z_]+\b")
-_SCRIPT_PROPERTY_RE = re.compile(r'^script\s*=\s*ExtResource\(\s*"([^"]+)"\s*\)')
+_SCRIPT_PROPERTY_RE = re.compile(r'^script[ \t]*=[ \t]*ExtResource\(\s*"([^"]+)"\s*\)')
+_SUB_RESOURCE_SCRIPT_PROPERTY_RE = re.compile(
+    r'^script[ \t]*=[ \t]*SubResource\(\s*"([^"]+)"\s*\)'
+)
 _PROPERTY_KEY_RE = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*)([ \t]*=[ \t]*)(.*)$")
 _CONNECTION_RE = re.compile(r"^\[connection\b.*\]\s*$")
 _ATTR_RE = re.compile(r'(\w+)="([^"]*)"')
@@ -618,12 +771,29 @@ def _rename_connection_line(line: str, symbol_map: dict[str, str]) -> str:
     return _ATTR_RE.sub(_replace, line)
 
 
-def apply_scene(text: str, rename_map: dict) -> str:
-    """Полный режим для .tscn/.tres: обновляет свойства узлов и [connection].
+def obfuscate_scene_locals(text: str) -> str:
+    """Безопасный режим для .tscn/.tres: обфусцирует ТОЛЬКО локальные
+    идентификаторы внутри встроенных (built-in) GDScript-скриптов — так же,
+    как обычный .gd файл в безопасном режиме. Свойства узлов, [connection] и
+    остальной текст сцены не трогаются.
+    """
+    return _rewrite_embedded_scripts(text, obfuscate)
 
-    Свойства узлов переименовываются только если известно, что к узлу
-    подключён скрипт, который действительно объявляет такую переменную
-    (чтобы не задеть встроенные свойства Node с совпадающим именем).
+
+def apply_scene(text: str, rename_map: dict, scene_path: str = "") -> str:
+    """Полный режим для .tscn/.tres: обновляет встроенные скрипты, свойства
+    узлов и [connection].
+
+    Встроенные (built-in) GDScript-скрипты обфусцируются так же, как обычные
+    .gd файлы (общая карта + локальный проход).
+
+    Свойства узлов/ресурсов переименовываются только если известно, что к
+    ним подключён скрипт (внешний через ExtResource или встроенный через
+    SubResource), который действительно объявляет такую переменную — чтобы
+    не задеть встроенные свойства Node с совпадающим именем. scene_path
+    (res:// путь этого файла) нужен, чтобы сопоставить SubResource со
+    встроенным скриптом по ключу "<путь сцены>#<id>" из scan.
+
     Имена в [connection] переименовываются по общей карте проекта — это
     безопасно, так как частые встроенные сигналы заранее исключены из карты
     (см. _COMMON_ENGINE_MEMBERS).
@@ -634,6 +804,14 @@ def apply_scene(text: str, rename_map: dict) -> str:
     if not symbol_map:
         return text
 
+    # Шаг 1: переименовываем идентификаторы ВНУТРИ встроенных скриптов.
+    # Делаем это первым отдельным проходом по всему тексту, чтобы содержимое
+    # скрипта (которое может включать что угодно, в том числе строки вида
+    # "identifier = value" в многострочных литералах) не могло быть по
+    # ошибке принято построчным разбором ниже за свойство узла.
+    text = _rewrite_embedded_scripts(text, lambda code: apply_full(code, rename_map))
+
+    # Шаг 2: свойства узлов/ресурсов и [connection]
     lines: list[str] = text.splitlines(keepends=True)
     ext_resources: dict[str, str] = {}
     output: list[str] = []
@@ -657,7 +835,22 @@ def apply_scene(text: str, rename_map: dict) -> str:
             output.append(_rename_connection_line(stripped, symbol_map) + line_ending)
             continue
 
-        if _SCRIPTABLE_SECTION_RE.match(stripped):
+        sub_resource_match = _SUB_RESOURCE_SECTION_RE.match(stripped)
+        if sub_resource_match:
+            sub_attrs = _parse_attrs(sub_resource_match.group("attrs"))
+            if sub_attrs.get("type") == "GDScript":
+                # Это сам встроенный скрипт (его текст уже обработан на шаге 1,
+                # а свойств для переименования у него нет).
+                in_scriptable_section = False
+            else:
+                # Произвольный Resource/подресурс, который тоже может нести
+                # собственный script = ExtResource(...)/SubResource(...).
+                in_scriptable_section = True
+                current_script_vars = set()
+            output.append(line)
+            continue
+
+        if _NODE_OR_RESOURCE_SECTION_RE.match(stripped):
             in_scriptable_section = True
             current_script_vars = set()
             output.append(line)
@@ -674,6 +867,13 @@ def apply_scene(text: str, rename_map: dict) -> str:
             if script_match:
                 script_path = ext_resources.get(script_match.group(1), "")
                 current_script_vars = set(file_vars.get(script_path, []))
+                output.append(line)
+                continue
+
+            sub_script_match = _SUB_RESOURCE_SCRIPT_PROPERTY_RE.match(stripped)
+            if sub_script_match:
+                embedded_key = f"{scene_path}#{sub_script_match.group(1)}"
+                current_script_vars = set(file_vars.get(embedded_key, []))
                 output.append(line)
                 continue
 
@@ -704,13 +904,18 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="GDScript identifier obfuscator")
     parser.add_argument(
         "--mode",
-        choices=["locals", "scan", "apply", "scene"],
+        choices=["locals", "scan", "apply", "scene", "scene-locals"],
         default="locals",
         help="locals — безопасный режим (по умолчанию, как раньше)",
     )
-    parser.add_argument("--input", help="Путь к исходному файлу (locals/apply/scene)")
-    parser.add_argument("--output", help="Путь к обработанному файлу (locals/apply/scene)")
+    parser.add_argument("--input", help="Путь к исходному файлу (locals/apply/scene*)")
+    parser.add_argument("--output", help="Путь к обработанному файлу (locals/apply/scene*)")
     parser.add_argument("--map", help="Путь к JSON карте переименований (apply/scene)")
+    parser.add_argument(
+        "--scene-path",
+        default="",
+        help="res:// путь текущего .tscn/.tres (scene) — нужен для SubResource-скриптов",
+    )
     parser.add_argument("--project-root", help="Корень проекта res:// (scan)")
     parser.add_argument("--map-output", help="Куда сохранить JSON карту (scan)")
     parser.add_argument("--exclude", action="append", default=[], help="Исключаемая папка (scan)")
@@ -740,7 +945,14 @@ def main() -> int:
             rename_map = _load_map(Path(arguments.map))
             source_text = Path(arguments.input).read_text(encoding="utf-8")
             Path(arguments.output).write_text(
-                apply_scene(source_text, rename_map), encoding="utf-8", newline="\n"
+                apply_scene(source_text, rename_map, arguments.scene_path),
+                encoding="utf-8",
+                newline="\n",
+            )
+        elif arguments.mode == "scene-locals":
+            source_text = Path(arguments.input).read_text(encoding="utf-8")
+            Path(arguments.output).write_text(
+                obfuscate_scene_locals(source_text), encoding="utf-8", newline="\n"
             )
     except (OSError, UnicodeError, ValueError, TypeError, KeyError) as error:
         parser.exit(1, f"obfuscate: {error}\n")

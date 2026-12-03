@@ -84,6 +84,9 @@ func _pressed() -> void:
 	
 	if _play_animation(&"pressed", 0.5):
 		await animation.animation_finished
+	
+	if exit_button:
+		get_tree().quit()
 
 
 func _play_animation(animation_name: StringName, custom_blend: float = -1.0) -> bool:

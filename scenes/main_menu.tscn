@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://d4mf43gmlyrjl" path="res://assets/ui/continio-Photoroom.png" id="5_tbmy8"]
 [ext_resource type="Script" uid="uid://srejthmud1dp" path="res://core/classes/ui/linear_visible.gd" id="6_jk1qb"]
 [ext_resource type="AudioStream" uid="uid://bn7mdssthgkv2" path="res://assets/ui/hover.ogg" id="7_5dd4i"]
+[ext_resource type="Script" uid="uid://dqquy1ejfgbvm" path="res://core/classes/ui/gt_button.gd" id="7_a8gd2"]
 [ext_resource type="Shader" uid="uid://c38esbjplmhjs" path="res://assets/shaders/alpha_gradient.gdshader" id="9_jk1qb"]
 [ext_resource type="Texture2D" uid="uid://fnwy1ciunyub" path="res://assets/ui/new_game.png" id="12_j7ex8"]
 [ext_resource type="PackedScene" uid="uid://baek1lyp2auop" path="res://assets/scripts/visible_scene.tscn" id="12_rcqid"]
@@ -117,61 +118,6 @@ shader_parameter/angle = 90.000004275
 shader_parameter/samples = 20
 shader_parameter/alpha = -1.0
 shader_parameter/use_alpha_corrector = true
-
-[sub_resource type="GDScript" id="GDScript_rcqid"]
-resource_name = "continio"
-script/source = "extends GTButton
-
-@export var strength: float = 10.0
-@export var smoothness: float = 8.0
-
-var start_position: Vector2
-var target_position: Vector2
-
-var pressed_: bool = false
-
-
-func _ready() -> void:
-	super._ready()
-	
-	pressed.connect(press)
-	
-	start_position = position
-	target_position = position
-
-
-func press():
-	pressed_ = true
-
-
-func _process(delta: float) -> void:
-	super._process(delta)
-	
-	var viewport_size := get_viewport_rect().size
-	var mouse_position := get_viewport().get_mouse_position()
-	
-	# Переводим положение мыши в диапазон от -1 до 1
-	var mouse_offset := (mouse_position / viewport_size) * 2.0 - Vector2.ONE
-	
-	# Целевая позиция объекта
-	target_position = start_position + mouse_offset * strength
-	
-	# Плавное движение
-	position = position.lerp(target_position, smoothness * delta)
-	
-	if pressed_:
-		return
-	
-	if is_hovered():
-		$AnimationPlayer.play(\"hovered\", 0.5)
-	else:
-		$AnimationPlayer.play(\"state\", 0.5)
-
-
-func _pressed() -> void:
-	super._pressed()
-	hide()
-"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5pajh"]
 shader = ExtResource("2_bqqt6")
@@ -710,7 +656,7 @@ expand_mode = 1
 stretch_mode = 6
 script = ExtResource("4_wu84c")
 
-[node name="NewGame" type="TextureButton" parent="." unique_id=443365314 node_paths=PackedStringArray("animation", "sound")]
+[node name="NewGame" type="TextureButton" parent="." unique_id=481014233]
 material = SubResource("ShaderMaterial_flqon")
 layout_mode = 1
 anchors_preset = 1
@@ -726,10 +672,7 @@ texture_pressed = ExtResource("12_j7ex8")
 texture_hover = ExtResource("12_j7ex8")
 ignore_texture_size = true
 stretch_mode = 5
-script = SubResource("GDScript_rcqid")
-scene = "res://settings_game.tscn"
-animation = NodePath("AnimationPlayer")
-sound = NodePath("GTSound")
+script = ExtResource("7_a8gd2")
 metadata/_custom_type_script = "uid://dqquy1ejfgbvm"
 
 [node name="TextureRect2" type="TextureRect" parent="NewGame" unique_id=864275634]
@@ -756,7 +699,7 @@ metadata/_custom_type_script = "uid://srejthmud1dp"
 stream = ExtResource("7_5dd4i")
 metadata/_custom_type_script = "uid://bvc438jdgpr3y"
 
-[node name="Continio" type="TextureButton" parent="." unique_id=1566941655 node_paths=PackedStringArray("animation", "sound")]
+[node name="Continio" type="TextureButton" parent="." unique_id=1566941655]
 material = SubResource("ShaderMaterial_8egab")
 layout_mode = 1
 anchors_preset = 1
@@ -772,9 +715,7 @@ texture_pressed = ExtResource("5_tbmy8")
 texture_hover = ExtResource("5_tbmy8")
 ignore_texture_size = true
 stretch_mode = 5
-script = SubResource("GDScript_rcqid")
-animation = NodePath("AnimationPlayer")
-sound = NodePath("GTSound")
+script = ExtResource("7_a8gd2")
 metadata/_custom_type_script = "uid://dqquy1ejfgbvm"
 
 [node name="TextureRect2" type="TextureRect" parent="Continio" unique_id=2127598428]
@@ -801,7 +742,7 @@ metadata/_custom_type_script = "uid://srejthmud1dp"
 stream = ExtResource("7_5dd4i")
 metadata/_custom_type_script = "uid://bvc438jdgpr3y"
 
-[node name="Awards" type="TextureButton" parent="." unique_id=1516893493 node_paths=PackedStringArray("animation", "sound")]
+[node name="Awards" type="TextureButton" parent="." unique_id=1516893493]
 process_mode = 4
 material = SubResource("ShaderMaterial_gw5y6")
 layout_mode = 1
@@ -818,10 +759,7 @@ texture_pressed = ExtResource("13_8egab")
 texture_hover = ExtResource("13_8egab")
 ignore_texture_size = true
 stretch_mode = 5
-script = SubResource("GDScript_rcqid")
-hidding_on_press = false
-animation = NodePath("AnimationPlayer")
-sound = NodePath("GTSound")
+script = ExtResource("7_a8gd2")
 metadata/_custom_type_script = "uid://dqquy1ejfgbvm"
 
 [node name="TextureRect2" type="TextureRect" parent="Awards" unique_id=22140881]
@@ -848,7 +786,7 @@ metadata/_custom_type_script = "uid://srejthmud1dp"
 stream = ExtResource("7_5dd4i")
 metadata/_custom_type_script = "uid://bvc438jdgpr3y"
 
-[node name="Settings" type="TextureButton" parent="." unique_id=2052303259 node_paths=PackedStringArray("animation", "sound")]
+[node name="Settings" type="TextureButton" parent="." unique_id=2052303259]
 visible = false
 material = SubResource("ShaderMaterial_svtp6")
 layout_mode = 1
@@ -865,10 +803,7 @@ texture_pressed = ExtResource("12_j7ex8")
 texture_hover = ExtResource("12_j7ex8")
 ignore_texture_size = true
 stretch_mode = 5
-script = SubResource("GDScript_rcqid")
-hidding_on_press = false
-animation = NodePath("AnimationPlayer")
-sound = NodePath("GTSound")
+script = ExtResource("7_a8gd2")
 metadata/_custom_type_script = "uid://dqquy1ejfgbvm"
 
 [node name="TextureRect" type="TextureRect" parent="Settings" unique_id=1860518061]
@@ -895,7 +830,7 @@ metadata/_custom_type_script = "uid://srejthmud1dp"
 stream = ExtResource("7_5dd4i")
 metadata/_custom_type_script = "uid://bvc438jdgpr3y"
 
-[node name="Exit" type="TextureButton" parent="." unique_id=1644531746 node_paths=PackedStringArray("animation", "sound")]
+[node name="Exit" type="TextureButton" parent="." unique_id=1644531746]
 material = SubResource("ShaderMaterial_1dfpl")
 layout_mode = 1
 anchors_preset = 1
@@ -911,9 +846,7 @@ texture_pressed = ExtResource("13_hstxw")
 texture_hover = ExtResource("13_hstxw")
 ignore_texture_size = true
 stretch_mode = 5
-script = SubResource("GDScript_rcqid")
-animation = NodePath("AnimationPlayer")
-sound = NodePath("GTSound")
+script = ExtResource("7_a8gd2")
 exit_button = true
 metadata/_custom_type_script = "uid://dqquy1ejfgbvm"
 

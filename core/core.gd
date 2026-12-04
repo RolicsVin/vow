@@ -57,33 +57,32 @@ func _ready() -> void:
 	
 	# Настраиваем узел до add_child(), поскольку _ready() C++-расширения
 	# вызывается непосредственно при добавлении узла в дерево
-	#protector.debugger_detected.connect(_on_debugger_detected)
-	#protector.hook_detected.connect(_on_hook_detected)
-	#protector.tampering_detected.connect(_on_tampering_detected)
-	#protector.check_interval_ms = 2000
-	#protector.enable_anti_debug = true
-	#protector.enable_anti_hook = true
-	#protector.enable_anti_tamper = false
-	#protector.reaction_mode = RuntimeProtector.REACTION_CRASH
+	protector.debugger_detected.connect(_on_debugger_detected)
+	protector.hook_detected.connect(_on_hook_detected)
+	protector.tampering_detected.connect(_on_tampering_detected)
+	protector.check_interval_ms = 2000
+	protector.enable_anti_debug = true
+	protector.enable_anti_hook = true
+	protector.enable_anti_tamper = false
+	protector.reaction_mode = RuntimeProtector.REACTION_CRASH
 	
-	#if OS.has_feature('template'):
-		#protector.pck_path = OS.get_executable_path().get_base_dir().path_join('vow.pck')
+	if OS.has_feature('template'):
+		protector.pck_path = _resolve_actual_pck_path()
 	
-	#if not protector.self_test_sha256():
-		#await push_fatal_error(
-			#'RuntimeProtector: SHA-256 self-test failed — hash checks cannot be trusted'
-		#)
-		#return
+	if not protector.self_test_sha256():
+		await push_fatal_error(
+			'RuntimeProtector: SHA-256 self-test failed — hash checks cannot be trusted'
+		)
+		return
 	
 	add_child(protector)
 	print('Протектор создан.')
 	
 	# Запускаем Anti-debug и Anti-hook до загрузки удалённых хешей
-	#protector.start_protection()
+	protector.start_protection()
 	
 	if OS.has_feature('template'):
-		pass
-		#await _fetch_expected_hashes()
+		await _fetch_expected_hashes()
 	else:
 		print('Обнаружена работа в редакторе: удалённая проверка отключена')
 	
@@ -94,7 +93,7 @@ func _ready() -> void:
 ## Загружает общий и игровой манифесты, затем включает сверку хешей
 func _fetch_expected_hashes() -> void:
 	## Прямой URL общего манифеста
-	var general_manifest_url: String = await _resolve_manifest_url(GENERAL_MANIFEST_URL)
+	var general_manifest_url: String = _resolve_manifest_url(GENERAL_MANIFEST_URL)
 	if general_manifest_url.is_empty():
 		push_warning('[Core] Не удалось разрешить URL общего манифеста. Удалённая сверка пропущена.')
 		_start_protection_without_remote()
@@ -129,7 +128,7 @@ func _fetch_expected_hashes() -> void:
 		return
 	
 	## Прямой URL манифеста игры
-	var game_manifest_url: String = await _resolve_manifest_url(game_manifest_reference)
+	var game_manifest_url: String = _resolve_manifest_url(game_manifest_reference)
 	if game_manifest_url.is_empty():
 		_reject_remote_manifest('[Core] Ссылка на манифест игры в общем манифесте некорректна.')
 		return
@@ -261,6 +260,15 @@ func _resolve_manifest_url(value: Variant) -> String:
 		return ''
 	
 	return str(response.get('result', ''))
+
+
+func _resolve_actual_pck_path() -> String:
+	var args: PackedStringArray = OS.get_cmdline_args()
+	for i in args.size():
+		if args[i] == '--main-pack' and i + 1 < args.size():
+			return args[i + 1]
+	# fallback на старое поведение, если вдруг запущено без лаунчера
+	return OS.get_executable_path().get_base_dir().path_join('vow.pck')
 
 
 ## Проверяет формат SHA-256 в нижнем регистре

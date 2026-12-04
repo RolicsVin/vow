@@ -323,6 +323,22 @@ _CLASS_VAR_RE = re.compile(
 
 # Вызовы, у которых строковый аргумент может ссылаться на имя функции/сигнала
 # по строке (а не напрямую идентификатором) — такие строки тоже переименовываются.
+_GLOBAL_SCOPE_NAMES: frozenset[str] = frozenset({
+    'abs', 'absf', 'absi', 'acos', 'asin', 'atan', 'atan2', 'bytes_to_var',
+    'ceil', 'ceilf', 'ceili', 'clamp', 'clampf', 'clampi', 'convert',
+    'cos', 'cosh', 'db_to_linear', 'deg_to_rad', 'ease', 'error_string',
+    'exp', 'floor', 'floorf', 'floori', 'fmod', 'fposmod', 'hash', 'is_equal_approx',
+    'is_finite', 'is_inf', 'is_nan', 'is_instance_id_valid', 'is_instance_valid',
+    'is_same', 'len', 'lerp', 'lerpf', 'linear_to_db', 'load', 'max', 'maxf', 'maxi',
+    'min', 'minf', 'mini', 'move_toward', 'nearest_po2', 'pingpong', 'posmod',
+    'pow', 'print', 'print_rich', 'printerr', 'prints', 'printt', 'push_error',
+    'push_warning', 'rad_to_deg', 'randf', 'randf_range', 'randi', 'randi_range',
+    'randomize', 'range', 'round', 'roundf', 'roundi', 'seed', 'sign', 'signf',
+    'signi', 'sin', 'sinh', 'smoothstep', 'snapped', 'snappedf', 'snappedi',
+    'sqrt', 'str', 'str_to_var', 'tan', 'tanh', 'type_string', 'typeof',
+    'var_to_bytes', 'var_to_str', 'weakref'
+})
+
 _DYNAMIC_REF_CALLS: frozenset[str] = frozenset({
     "connect", "disconnect", "is_connected", "emit_signal", "has_signal",
     "call", "call_deferred", "callv", "rpc", "rpc_id", "has_method",
@@ -471,6 +487,41 @@ def _rewrite_embedded_scripts(text: str, transform) -> str:
     return "".join(output)
 
 
+def _enum_member_names(text: str) -> set[str]:
+    """Находит имена типов и элементов enum, которые нельзя переименовывать отдельно."""
+    names: set[str] = set()
+    enum_pattern = re.compile(
+        r'(?m)^[ \t]*enum(?:[ \t]+([A-Za-z_][A-Za-z0-9_]*))?[ \t]*\{([^}]*)\}'
+    )
+
+    for match in enum_pattern.finditer(text):
+        if match.group(1):
+            names.add(match.group(1))
+        body = re.sub(r'#[^\r\n]*', '', match.group(2))
+        for item in body.split(','):
+            member = re.match(r'\s*([A-Za-z_][A-Za-z0-9_]*)', item)
+            if member:
+                names.add(member.group(1))
+
+    return names
+
+
+def _exported_variable_names(text: str) -> set[str]:
+    """Находит экспортируемые переменные, имена которых хранятся в сценах."""
+    names: set[str] = set()
+
+    for line in text.splitlines():
+        stripped = line.lstrip(' \t')
+        if not stripped.startswith('@export'):
+            continue
+
+        match = _CLASS_VAR_RE.match(stripped)
+        if match:
+            names.add(match.group(1))
+
+    return names
+
+
 def _class_level_declarations(text: str) -> tuple[set[str], list[str]]:
     """Находит объявления функций/сигналов/переменных верхнего уровня файла.
 
@@ -520,7 +571,12 @@ def scan_project(
     project_root: Path, excludes: list[Path], extra_reserved: set[str]
 ) -> dict:
     """Сканирует проект и строит общую карту переименований для полного режима."""
-    reserved: set[str] = set(_VIRTUAL_METHODS) | set(_COMMON_ENGINE_MEMBERS) | set(extra_reserved)
+    reserved: set[str] = (
+        set(_VIRTUAL_METHODS)
+        | set(_COMMON_ENGINE_MEMBERS)
+        | set(_GLOBAL_SCOPE_NAMES)
+        | set(extra_reserved)
+    )
 
     declared_names: set[str] = set()
     used_names: set[str] = set()
@@ -535,6 +591,8 @@ def scan_project(
         used_names.update(
             match.group(0) for match in re.finditer(r"[A-Za-z_][A-Za-z0-9_]*", text)
         )
+        reserved.update(_enum_member_names(text))
+        reserved.update(_exported_variable_names(text))
 
         file_names, file_var_names = _class_level_declarations(text)
         declared_names.update(file_names)
@@ -558,6 +616,8 @@ def scan_project(
             used_names.update(
                 match.group(0) for match in re.finditer(r"[A-Za-z_][A-Za-z0-9_]*", source_code)
             )
+            reserved.update(_enum_member_names(source_code))
+            reserved.update(_exported_variable_names(source_code))
             embedded_names, embedded_var_names = _class_level_declarations(source_code)
             declared_names.update(embedded_names)
             # Встроенный скрипт не имеет собственного res://пути, поэтому ключ
@@ -920,6 +980,7 @@ def main() -> int:
     parser.add_argument("--map-output", help="Куда сохранить JSON карту (scan)")
     parser.add_argument("--exclude", action="append", default=[], help="Исключаемая папка (scan)")
     parser.add_argument("--reserve", action="append", default=[], help="Доп. защищённое имя (scan)")
+    parser.add_argument("--reserve-file", help="JSON-файл с дополнительными защищёнными именами")
     arguments = parser.parse_args()
 
     try:
@@ -931,7 +992,14 @@ def main() -> int:
         elif arguments.mode == "scan":
             project_root = Path(arguments.project_root)
             excludes = [Path(item) for item in arguments.exclude]
-            result = scan_project(project_root, excludes, set(arguments.reserve))
+            extra_reserved: set[str] = set(arguments.reserve)
+            if arguments.reserve_file:
+                reserve_path = Path(arguments.reserve_file)
+                if reserve_path.is_file():
+                    reserve_data = json.loads(reserve_path.read_text(encoding='utf-8'))
+                    if isinstance(reserve_data, list):
+                        extra_reserved.update(str(name) for name in reserve_data)
+            result = scan_project(project_root, excludes, extra_reserved)
             Path(arguments.map_output).write_text(
                 json.dumps(result, ensure_ascii=False), encoding="utf-8"
             )

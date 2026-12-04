@@ -67,7 +67,7 @@ func _ready() -> void:
 	protector.reaction_mode = RuntimeProtector.REACTION_CRASH
 	
 	if OS.has_feature('template'):
-		protector.pck_path = OS.get_executable_path().get_base_dir().path_join('vow.pck')
+		protector.pck_path = _resolve_actual_pck_path()
 	
 	if not protector.self_test_sha256():
 		await push_fatal_error(
@@ -260,6 +260,15 @@ func _resolve_manifest_url(value: Variant) -> String:
 		return ''
 	
 	return str(response.get('result', ''))
+
+
+func _resolve_actual_pck_path() -> String:
+	var args: PackedStringArray = OS.get_cmdline_args()
+	for i in args.size():
+		if args[i] == '--main-pack' and i + 1 < args.size():
+			return args[i + 1]
+	# fallback на старое поведение, если вдруг запущено без лаунчера
+	return OS.get_executable_path().get_base_dir().path_join('vow.pck')
 
 
 ## Проверяет формат SHA-256 в нижнем регистре

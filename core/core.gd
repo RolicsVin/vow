@@ -353,6 +353,7 @@ func _print_file_hash(file_label: String, file_path: String) -> void:
 
 
 ## Рекурсивно выводит пути и SHA-256 всех файлов каталога
+## Выводит путь и единый SHA-256 всего каталога
 func _print_directory_file_hashes(directory_path: String) -> void:
 	print('[Python Runtime]')
 	print('Каталог: %s' % directory_path)
@@ -361,25 +362,13 @@ func _print_directory_file_hashes(directory_path: String) -> void:
 		print('Каталог не найден')
 		return
 
-	## Список файлов текущего каталога
-	var directory: DirAccess = DirAccess.open(directory_path)
-	if directory == null:
-		push_warning('[Core] Не удалось открыть каталог: %s' % directory_path)
+	## Вычисляем общий хеш каталога с помощью RuntimeProtector
+	var directory_hash: String = protector.compute_directory_sha256(directory_path)
+	if directory_hash.is_empty():
+		print('SHA-256: Не удалось вычислить хеш каталога')
 		return
 
-	var file_names: PackedStringArray = directory.get_files()
-	var directory_names: PackedStringArray = directory.get_directories()
-	file_names.sort()
-	directory_names.sort()
-
-	## Выводим хеши файлов текущего уровня
-	for file_name: String in file_names:
-		_print_file_hash('Python Runtime', directory_path.path_join(file_name))
-
-	## Рекурсивно обходим вложенные каталоги
-	for directory_name: String in directory_names:
-		_print_directory_file_hashes(directory_path.path_join(directory_name))
-
+	print('SHA-256 каталога: %s' % directory_hash)
 
 ## Определяет путь к библиотеке RuntimeProtector из конфигурации GDExtension
 func _get_runtime_protector_library_path() -> String:

@@ -74,6 +74,8 @@ func _ready() -> void:
 			'RuntimeProtector: SHA-256 self-test failed — hash checks cannot be trusted'
 		)
 		return
+
+	_print_startup_file_hashes()
 	
 	add_child(protector)
 	print('Протектор создан.')
@@ -305,6 +307,114 @@ func _on_hook_detected(reason: String) -> void:
 ## Обработчик обнаружения изменения файлов
 func _on_tampering_detected(reason: String) -> void:
 	print('Tampering detected: ', reason)
+
+
+## Выводит пути и SHA-256 файлов сборки сразу при запуске ядра
+func _print_startup_file_hashes() -> void:
+	print()
+	print('========== ФАЙЛЫ И SHA-256 ==========')
+
+	## Путь к исполняемому файлу
+	var executable_path: String = OS.get_executable_path()
+	_print_file_hash('EXE', executable_path)
+
+	## Путь к PCK, переданный лаунчером или используемый по умолчанию
+	var pck_path: String = _resolve_actual_pck_path()
+	_print_file_hash('PCK', pck_path)
+
+	## Путь к библиотеке расширения RuntimeProtector
+	var library_path: String = _get_runtime_protector_library_path()
+	_print_file_hash('RuntimeProtector', library_path)
+
+	## Путь к каталогу Python Runtime
+	var runtime_directory: String = executable_path.get_base_dir().path_join('python_runtime')
+	_print_directory_file_hashes(runtime_directory)
+
+	print('====================================')
+	print()
+
+
+## Выводит абсолютный путь и SHA-256 одного файла
+func _print_file_hash(file_label: String, file_path: String) -> void:
+	print('[%s]' % file_label)
+	print('Путь: %s' % file_path)
+
+	if file_path.is_empty() or not FileAccess.file_exists(file_path):
+		print('SHA-256: Файл не найден')
+		return
+
+	## Вычисленный SHA-256 файла
+	var file_hash: String = protector.compute_sha256(file_path)
+	if file_hash.is_empty():
+		print('SHA-256: Не удалось вычислить хеш')
+		return
+
+	print('SHA-256: %s' % file_hash)
+
+
+## Рекурсивно выводит пути и SHA-256 всех файлов каталога
+func _print_directory_file_hashes(directory_path: String) -> void:
+	print('[Python Runtime]')
+	print('Каталог: %s' % directory_path)
+
+	if not DirAccess.dir_exists_absolute(directory_path):
+		print('Каталог не найден')
+		return
+
+	## Список файлов текущего каталога
+	var directory: DirAccess = DirAccess.open(directory_path)
+	if directory == null:
+		push_warning('[Core] Не удалось открыть каталог: %s' % directory_path)
+		return
+
+	var file_names: PackedStringArray = directory.get_files()
+	var directory_names: PackedStringArray = directory.get_directories()
+	file_names.sort()
+	directory_names.sort()
+
+	## Выводим хеши файлов текущего уровня
+	for file_name: String in file_names:
+		_print_file_hash('Python Runtime', directory_path.path_join(file_name))
+
+	## Рекурсивно обходим вложенные каталоги
+	for directory_name: String in directory_names:
+		_print_directory_file_hashes(directory_path.path_join(directory_name))
+
+
+## Определяет путь к библиотеке RuntimeProtector из конфигурации GDExtension
+func _get_runtime_protector_library_path() -> String:
+	## Конфигурация подключаемой библиотеки
+	var extension_config: ConfigFile = ConfigFile.new()
+	var config_path: String = 'res://addons/runtime_protector/runtime_protector.gdextension'
+
+	if extension_config.load(config_path) != OK:
+		push_warning('[Core] Не удалось прочитать конфигурацию RuntimeProtector')
+		return ''
+
+	## Название платформы и типа сборки
+	var platform_name: String = OS.get_name().to_lower()
+	var build_type: String = 'debug' if OS.is_debug_build() else 'release'
+
+	## Ищем библиотеку, соответствующую текущей платформе и сборке
+	for library_key: String in extension_config.get_section_keys('libraries'):
+		if not library_key.begins_with(platform_name + '.'):
+			continue
+		if not library_key.contains('.' + build_type) and not library_key.ends_with('.' + build_type):
+			continue
+
+		## Путь к библиотеке в формате res://
+		var library_resource_path: String = extension_config.get_value(
+			'libraries',
+			library_key,
+			''
+		)
+		if library_resource_path.is_empty():
+			continue
+
+		return ProjectSettings.globalize_path(library_resource_path)
+
+	push_warning('[Core] Библиотека RuntimeProtector для текущей платформы не найдена')
+	return ''
 
 
 func save_data() -> String:

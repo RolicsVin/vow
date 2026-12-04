@@ -264,12 +264,24 @@ func _resolve_manifest_url(value: Variant) -> String:
 	return str(response.get('result', ''))
 
 
+const PCK_PATH_ENV_VAR: String = 'VOW_PCK_PATH' ## Имя переменной окружения, которую ставит launcher.py
+
+
 func _resolve_actual_pck_path() -> String:
+	# Основной источник: переменная окружения от launcher.py. Надёжнее cmdline args,
+	# т.к. Godot может вырезать распознанные движком аргументы (в т.ч. --main-pack)
+	# из OS.get_cmdline_args() ещё до запуска пользовательского кода.
+	var env_path: String = OS.get_environment(PCK_PATH_ENV_VAR)
+	if not env_path.is_empty():
+		return env_path
+	
+	# Резерв: пробуем найти --main-pack в cmdline args (вдруг в этой сборке он виден)
 	var args: PackedStringArray = OS.get_cmdline_args()
 	for i in args.size():
 		if args[i] == '--main-pack' and i + 1 < args.size():
 			return args[i + 1]
-	# fallback на старое поведение, если вдруг запущено без лаунчера
+	
+	# Последний fallback - старое поведение, если вдруг запущено без лаунчера
 	return OS.get_executable_path().get_base_dir().path_join('vow.pck')
 
 

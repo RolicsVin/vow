@@ -41,9 +41,13 @@ window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor]
+
+movie_writer/movie_file="D:/Godot/vow/bin/movie.avi"
+
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/export_to_obfuscate/plugin.cfg", "res://addons/iris_notes/plugin.cfg", "res://addons/notes/plugin.cfg", "res://addons/python_bridge/plugin.cfg", "res://addons/txt_dialog_highlighter/plugin.cfg")
+enabled=PackedStringArray("res://addons/export_to_obfuscate/plugin.cfg", "res://addons/iris_notes/plugin.cfg", "res://addons/python_bridge/plugin.cfg", "res://addons/txt_dialog_highlighter/plugin.cfg")
 
 [file_customization]
 

@@ -20,15 +20,21 @@ func _process(delta: float) -> void:
 			off = false
 
 
-func linear_on():
-	parent = get_parent()
+func linear_on(node: Node):
+	if node:
+		parent = node
+	else:
+		parent = get_parent()
 	parent.play()
 	parent.volume_db = volume_db_reset
 	on = true
 	off = false
 
 
-func linear_off():
-	parent = get_parent()
+func linear_off(node: Node):
+	if node:
+		parent = node
+	else:
+		parent = get_parent()
 	off = true
 	on = false

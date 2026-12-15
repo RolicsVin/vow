@@ -288,6 +288,9 @@ func _perform_fast_actions(actions: Array) -> void:
 					music.play_music(node_path)
 				else:
 					music.stop_music(node_path)
+			Action.Type.adaptive_music:
+				var adaptive_music_node: Node = get_node_or_null(NodePath(node_path)) ## Узел адаптивной музыки
+				_perform_adaptive_music_action(adaptive_music_node, action)
 
 
 func _perform_slow_actions(actions: Array, is_start: bool) -> void:
@@ -330,13 +333,44 @@ func _perform_effect_action(
 
 
 func _perform_slow_action(node: Node, action: Action, is_start: bool) -> void:
-	var should_activate = action.get_action()
+	var should_activate: bool = action.get_action() ## Нужно ли активировать действие
 
 	match action.get_action_type():
 		Action.Type.visible:
 			_perform_visibility_action(node, should_activate, is_start)
+		Action.Type.adaptive_music:
+			_perform_adaptive_music_action(node, action)
 		_:
 			_perform_node_sound_action(node, should_activate)
+
+
+## Выполняет команду над узлом AdaptiveMusic
+func _perform_adaptive_music_action(node: Node, action: Action) -> void:
+	if not node is AdaptiveMusic:
+		push_warning(
+			'[Chat] Узел адаптивной музыки не найден или имеет неверный тип: \'%s\''
+			% action.get_path_node()
+		)
+		return
+
+	var adaptive_music: AdaptiveMusic = node as AdaptiveMusic ## Класс управления адаптивной музыкой
+	var command_data: Dictionary = action.get_unical_data() ## Сохранённые параметры команды
+	var command: String = str(command_data.get('command', '')) ## Название команды
+
+	match command:
+		'start':
+			adaptive_music.start()
+		'next':
+			adaptive_music.next()
+		'set_loop':
+			if not command_data.has('state'):
+				push_warning('[Chat] Для команды set_loop не указан индекс состояния')
+				return
+			adaptive_music.set_loop(int(command_data['state']))
+		'stop':
+			adaptive_music.stop()
+		_:
+			push_warning('[Chat] Неизвестная команда адаптивной музыки: \'%s\'' % command)
 
 
 func _perform_visibility_action(node: Node, should_show: bool, is_start: bool) -> void:

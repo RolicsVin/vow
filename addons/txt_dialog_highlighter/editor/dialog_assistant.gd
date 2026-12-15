@@ -18,6 +18,9 @@ const REPLICA_PROPERTIES: Dictionary = {
 	'small_text': 'Использовать уменьшенный размер текста: true или false',
 	'language': 'Язык основного текста: Ru или En',
 	'id': 'Пользовательский уникальный идентификатор реплики',
+	'adaptive_music_name': 'Путь к узлу AdaptiveMusic относительно узла Music',
+	'adaptive_music_action': 'Команда адаптивной музыки: start, next, set_loop или stop',
+	'adaptive_music_index': 'Индекс состояния для команды set_loop',
 }
 
 ## Свойства диалога и их описания
@@ -48,6 +51,7 @@ const ENUM_VALUES: Dictionary = {
 	'start': ['instantaneous', 'linear'],
 	'end': ['instantaneous', 'linear'],
 	'language': ['Ru', 'En'],
+	'adaptive_music_action': ['start', 'next', 'set_loop', 'stop'],
 	'lang': ['Ru', 'En'],
 	'when': ['start', 'end'],
 	'action_type': ['visible', 'sound', 'music', 'effects', 'musicadaptive'],
@@ -509,6 +513,13 @@ func _validate_replica_line(line_text: String) -> String:
 	if split[0] == 'language' and value.to_lower() not in ['ru', 'en']:
 		return 'Допустимые значения: Ru или En'
 
+	if split[0] == 'adaptive_music_action':
+		if value.to_lower() not in ENUM_VALUES['adaptive_music_action']:
+			return 'Команда: start, next, set_loop или stop'
+
+	if split[0] == 'adaptive_music_index':
+		if not value.is_valid_int() or int(value) < 0:
+			return 'Индекс адаптивной музыки должен быть целым неотрицательным числом'
 
 	return ''
 

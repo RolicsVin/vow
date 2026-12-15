@@ -8,6 +8,7 @@ enum PlayType {Absolute, Crossfade} ## Тип начала воспроизве�
 
 @export var play_type: PlayType = PlayType.Crossfade ## Тип начала воспроизведения
 @export var use_start_element: bool = true ## Использовать ли стартовый элемент
+@export var looping_start_element: bool = false ## Нужно ли посторять стартовый элемент вместе с лупом
 
 @export var loop: AudioStreamPlayer ## Зацикленный, повторяющийся элемент
 @export var start: AudioStreamPlayer ## Элемент проигрываемый в начале при переходе на этот луп
@@ -58,7 +59,20 @@ func stop(): ## Останавливает loop
 
 
 func _restart():
+	if not is_play:
+		return
+	
 	if time_looping_space:
 		await get_tree().create_timer(time_looping_space).timeout
-	if is_play:
-		loop.play()
+	
+	if not is_play:
+		return
+	
+	if looping_start_element:
+		start.play()
+		await start.finished
+	
+	if not is_play:
+		return
+		
+	loop.play()

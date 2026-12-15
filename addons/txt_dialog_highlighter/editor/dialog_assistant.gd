@@ -227,9 +227,12 @@ func _get_completion_values(
 							['start', 'next', 'set_loop', 'stop'],
 							command
 						)
-				if action_value.size() == 4 and action_value[2].to_lower() == 'set_loop':
-					return ['fast', 'slow']
-				if action_value.size() == 5:
+				if action_value.size() == 4:
+					if action_value[2].to_lower() == 'set_loop':
+						return ['fast', 'slow']
+					if action_value[2].to_lower() in ['start', 'next', 'stop']:
+						return _matching_values(['fast', 'slow'], action_value[3].to_lower())
+				if action_value.size() == 5 and action_value[2].to_lower() == 'set_loop':
 					return _matching_values(['fast', 'slow'], action_value[4].to_lower())
 				return []
 

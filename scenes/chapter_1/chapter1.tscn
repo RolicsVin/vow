@@ -43,6 +43,8 @@
 [ext_resource type="AudioStream" uid="uid://dhaqia3iklbqw" path="res://assets/sounds/trees/hitting_tree2.ogg" id="35_drfyj"]
 [ext_resource type="AudioStream" uid="uid://yc0pw7o23h1d" path="res://assets/music/Пасмурное утро.mp3" id="35_v5ybm"]
 [ext_resource type="AudioStream" uid="uid://io42thm61qw1" path="res://assets/music/Пасмурное утро start.mp3" id="36_5g3do"]
+[ext_resource type="AudioStream" uid="uid://hmru75vbhcj4" path="res://assets/music/Расстование.mp3" id="37_f1sdv"]
+[ext_resource type="AudioStream" uid="uid://dv5co06idaam4" path="res://assets/music/Расстование start.mp3" id="38_4ymct"]
 [ext_resource type="Script" uid="uid://xmqqnhum5okf" path="res://scenes/chapter_1/custom_script.gd" id="39_m2dn7"]
 
 [sub_resource type="Resource" id="Resource_cgoi1"]
@@ -720,7 +722,7 @@ metadata/_custom_type_script = "uid://srejthmud1dp"
 
 [node name="Пасмурное утро" type="Node" parent="Music" parent_id_path=PackedInt32Array(441022584) index="0" unique_id=799210078 node_paths=PackedStringArray("loops", "linear_sound")]
 script = ExtResource("32_dticy")
-loops = [NodePath("Пасмурное утро")]
+loops = [NodePath("Пасмурное утро"), NodePath("Расстование")]
 linear_sound = NodePath("LinearSound")
 metadata/_custom_type_script = "uid://daoai8ai5cj78"
 
@@ -742,7 +744,25 @@ stream = ExtResource("35_v5ybm")
 [node name="Start" type="AudioStreamPlayer" parent="Music/Пасмурное утро/Пасмурное утро" index="2" unique_id=692567269]
 stream = ExtResource("36_5g3do")
 
-[node name="LinearSound" type="Node" parent="Music/Пасмурное утро" index="1" unique_id=2089653647]
+[node name="Расстование" type="Node" parent="Music/Пасмурное утро" index="1" unique_id=2000780390 node_paths=PackedStringArray("loop", "start", "linear_sound")]
+script = ExtResource("33_jqfe7")
+loop = NodePath("Loop")
+start = NodePath("Start")
+time_looping_space = 5.0
+linear_sound = NodePath("LinearSound")
+metadata/_custom_type_script = "uid://bihaythcpyv5t"
+
+[node name="Loop" type="AudioStreamPlayer" parent="Music/Пасмурное утро/Расстование" index="0" unique_id=1854001156]
+stream = ExtResource("37_f1sdv")
+
+[node name="Start" type="AudioStreamPlayer" parent="Music/Пасмурное утро/Расстование" index="1" unique_id=2075316079]
+stream = ExtResource("38_4ymct")
+
+[node name="LinearSound" type="Node" parent="Music/Пасмурное утро/Расстование" index="2" unique_id=957414573]
+script = ExtResource("33_v5ybm")
+metadata/_custom_type_script = "uid://dlreye3jsma6y"
+
+[node name="LinearSound" type="Node" parent="Music/Пасмурное утро" index="2" unique_id=2089653647]
 script = ExtResource("33_v5ybm")
 metadata/_custom_type_script = "uid://dlreye3jsma6y"
 

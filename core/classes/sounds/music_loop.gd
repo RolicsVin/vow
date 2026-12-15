@@ -80,4 +80,7 @@ func _restart():
 	if not is_play:
 		return
 	
-	loop.play()
+	if play_type == PlayType.Crossfade:
+		linear_sound.linear_on(loop)
+	else:
+		loop.play()

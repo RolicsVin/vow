@@ -445,7 +445,7 @@ func _validate_replica_line(line_text: String) -> String:
 
 		if action_type == 'adaptive_music':
 			if action_value.size() < 3:
-				return 'Формат: adaptive_music <путь> <start|next|set_loop <номер>|stop>'
+				return 'Формат: adaptive_music <имя> <start|next|set_loop <номер>|stop>'
 			var command_tokens: PackedStringArray = action_value.slice(1) ## Путь и параметры команды
 			if (
 				not command_tokens.is_empty()

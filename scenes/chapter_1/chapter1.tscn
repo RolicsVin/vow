@@ -43,11 +43,17 @@
 [ext_resource type="AudioStream" uid="uid://dhaqia3iklbqw" path="res://assets/sounds/trees/hitting_tree2.ogg" id="35_drfyj"]
 [ext_resource type="AudioStream" uid="uid://yc0pw7o23h1d" path="res://assets/music/Пасмурное утро.mp3" id="35_v5ybm"]
 [ext_resource type="Script" uid="uid://xmqqnhum5okf" path="res://scenes/chapter_1/custom_script.gd" id="39_m2dn7"]
+[ext_resource type="Script" uid="uid://bdi3evh2rffok" path="res://godo_visual_novel/core/classes/action.gd" id="42_5g3do"]
+
+[sub_resource type="Resource" id="Resource_ndb0e"]
+script = ExtResource("3_n3s8v")
+metadata/_custom_type_script = "uid://ba3bu5tnfw5l7"
 
 [sub_resource type="Resource" id="Resource_cgoi1"]
 script = ExtResource("4_8e8sd")
 txt_path = "res://scenes/chapter_1/сhapter1.txt"
 dialog_name = "Глава 1 — Обет"
+replicas = Array[ExtResource("3_n3s8v")]([SubResource("Resource_ndb0e")])
 metadata/_custom_type_script = "uid://ds60nmvsajp50"
 
 [node name="Scene" unique_id=733753458 instance=ExtResource("1_cgoi1")]

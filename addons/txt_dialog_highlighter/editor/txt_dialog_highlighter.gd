@@ -42,6 +42,9 @@ const REPLICA_KEYS: PackedStringArray = [
 	'small_text',
 	'language',
 	'id',
+	'adaptive_music_name',
+	'adaptive_music_action',
+	'adaptive_music_index',
 ]
 
 
@@ -115,7 +118,7 @@ func _get_line_syntax_highlighting(line: int) -> Dictionary:
 	if value_start < normalized_line.length():
 		_set_color(result, offset + value_start, value_color)
 
-	# Дополнительно выделяем операцию адаптивной музыки
+	# Дополнительно выделяем команды адаптивной музыки
 	if key.begins_with('action;') and key.get_slice(';', 2).to_lower() in ['musicadaptive', 'adaptive_music']:
 		var action_value: String = normalized_line.substr(value_start) ## Аргументы действия
 		var path_end: int = _find_separator(action_value) ## Конец пути к узлу
@@ -132,6 +135,9 @@ func _get_line_syntax_highlighting(line: int) -> Dictionary:
 					offset + value_start + command_start,
 					colors['action']
 				)
+
+	if key == 'adaptive_music_action' and value_start < normalized_line.length():
+		_set_color(result, offset + value_start, colors['action'])
 
 	return result
 

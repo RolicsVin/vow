@@ -245,7 +245,12 @@ func _apply_replica_line(replica: Replica, line_no: int, line: String) -> void:
 			_error(line_no, "неизвестное свойство «%s»" % split[0])
 
 
-func _apply_action(replica: Replica, line_no: int, key_parts: PackedStringArray, value: String) -> void:
+func _apply_action(
+	replica: Replica,
+	line_no: int,
+	key_parts: PackedStringArray,
+	value: String
+) -> void:
 	# Формат: action;<start|end>;<тип> <путь> <параметры команды> [fast|slow]
 	if key_parts.size() != 3:
 		_error(line_no, "ожидалось «action;start|end;тип путь команда»")

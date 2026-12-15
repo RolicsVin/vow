@@ -264,7 +264,7 @@ func _apply_action(replica: Replica, line_no: int, key_parts: PackedStringArray,
 	if type_idx == -1:
 		_error(
 			line_no,
-			"тип действия «%s» не найден (visible / sound / music / effects / adaptive_music)"
+			"тип действия «%s» не найден (visible / sound / music / effects)"
 			% key_parts[2]
 		)
 		return

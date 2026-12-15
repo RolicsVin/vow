@@ -359,8 +359,16 @@ func _perform_adaptive_music_action(node: Node, action: Action) -> void:
 
 	match command:
 		'start':
+			if adaptive_music.loops.is_empty():
+				push_warning('[Chat] Невозможно запустить адаптивную музыку: список лупов пуст')
+				return
 			adaptive_music.start()
 		'next':
+			if adaptive_music.loops.is_empty():
+				push_warning('[Chat] Невозможно переключить адаптивную музыку: список лупов пуст')
+				return
+			if adaptive_music.current_state >= adaptive_music.loops.size() - 1:
+				return
 			adaptive_music.next()
 		'set_loop':
 			if not command_data.has('state'):

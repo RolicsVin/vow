@@ -247,6 +247,10 @@ func perform_an_action_end(replica: Replica):
 func _perform_replica_actions(fast_actions: Array, actions: Array, is_start: bool) -> void:
 	_perform_fast_actions(fast_actions)
 	_perform_slow_actions(actions, is_start)
+	if not replica.adaptive_music_fast and replica.adaptive_music_on_start == is_start:
+		_perform_adaptive_music_action(replica)
+	elif replica.adaptive_music_fast and replica.adaptive_music_on_start == is_start:
+		_perform_adaptive_music_action(replica)
 
 
 func _perform_fast_actions(actions: Array) -> void:
@@ -288,9 +292,6 @@ func _perform_fast_actions(actions: Array) -> void:
 					music.play_music(node_path)
 				else:
 					music.stop_music(node_path)
-			Action.Type.adaptive_music:
-				var adaptive_music_node: Node = get_node_or_null(NodePath(node_path)) ## Узел адаптивной музыки
-				_perform_adaptive_music_action(adaptive_music_node, action)
 
 
 func _perform_slow_actions(actions: Array, is_start: bool) -> void:
@@ -338,26 +339,24 @@ func _perform_slow_action(node: Node, action: Action, is_start: bool) -> void:
 	match action.get_action_type():
 		Action.Type.visible:
 			_perform_visibility_action(node, should_activate, is_start)
-		Action.Type.adaptive_music:
-			_perform_adaptive_music_action(node, action)
 		_:
 			_perform_node_sound_action(node, should_activate)
 
 
-## Выполняет команду над узлом AdaptiveMusic
-func _perform_adaptive_music_action(node: Node, action: Action) -> void:
+## Выполняет команду адаптивной музыки, заданную в реплике.
+func _perform_adaptive_music_action(replica: Replica) -> void:
+	var node_path: NodePath = NodePath(replica.adaptive_music_name) ## Путь к узлу адаптивной музыки
+	var node: Node = get_node_or_null(node_path) ## Найденный узел
+
 	if not node is AdaptiveMusic:
 		push_warning(
 			'[Chat] Узел адаптивной музыки не найден или имеет неверный тип: \'%s\''
-			% action.get_path_node()
+			% replica.adaptive_music_name
 		)
 		return
 
 	var adaptive_music: AdaptiveMusic = node as AdaptiveMusic ## Класс управления адаптивной музыкой
-	var command_data: Dictionary = action.get_unical_data() ## Сохранённые параметры команды
-	var command: String = str(command_data.get('command', '')) ## Название команды
-
-	match command:
+	match replica.adaptive_music_action:
 		'start':
 			if adaptive_music.loops.is_empty():
 				push_warning('[Chat] Невозможно запустить адаптивную музыку: список лупов пуст')
@@ -371,22 +370,22 @@ func _perform_adaptive_music_action(node: Node, action: Action) -> void:
 				return
 			adaptive_music.next()
 		'set_loop':
-			if not command_data.has('state'):
-				push_warning('[Chat] Для команды set_loop не указан индекс состояния')
-				return
-			var state: int = int(command_data['state']) ## Индекс целевого состояния
+			var state: int = replica.adaptive_music_index ## Индекс целевого состояния
 			if state < 0 or state >= adaptive_music.loops.size():
 				push_warning(
 					'[Chat] Индекс состояния адаптивной музыки вне диапазона: %d' % state
 				)
 				return
-			# Актуальная реализация AdaptiveMusic использует current_state внутри set_loop
+			# AdaptiveMusic использует current_state внутри set_loop
 			adaptive_music.current_state = state
 			adaptive_music.set_loop(state)
 		'stop':
 			adaptive_music.stop()
 		_:
-			push_warning('[Chat] Неизвестная команда адаптивной музыки: \'%s\'' % command)
+			push_warning(
+				'[Chat] Неизвестная команда адаптивной музыки: \'%s\''
+				% replica.adaptive_music_action
+			)
 
 
 func _perform_visibility_action(node: Node, should_show: bool, is_start: bool) -> void:

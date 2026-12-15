@@ -256,19 +256,7 @@ func _perform_replica_actions(
 	is_start: bool
 ) -> void:
 	_perform_fast_actions(fast_actions)
-
-	var should_perform_adaptive_music: bool = (
-		not replica.adaptive_music_name.is_empty()
-		and replica.adaptive_music_on_start == is_start
-	) ## Нужно ли выполнять команду адаптивной музыки
-
-	if should_perform_adaptive_music and replica.adaptive_music_fast:
-		_perform_adaptive_music_action(replica)
-
 	_perform_slow_actions(actions, is_start)
-
-	if should_perform_adaptive_music and not replica.adaptive_music_fast:
-		_perform_adaptive_music_action(replica)
 
 
 func _perform_fast_actions(actions: Array) -> void:
@@ -310,6 +298,8 @@ func _perform_fast_actions(actions: Array) -> void:
 					music.play_music(node_path)
 				else:
 					music.stop_music(node_path)
+			Action.Type.MusicAdaptive:
+				_perform_adaptive_music_action(action)
 
 
 func _perform_slow_actions(actions: Array, is_start: bool) -> void:
@@ -320,6 +310,10 @@ func _perform_slow_actions(actions: Array, is_start: bool) -> void:
 
 		if action.get_action_type() == Action.Type.effects:
 			_perform_effect_action(action.get_path_node(), action.get_action(), true)
+			continue
+
+		if action.get_action_type() == Action.Type.MusicAdaptive:
+			_perform_adaptive_music_action(action)
 			continue
 
 		var node_path: NodePath = NodePath(action.get_path_node())
@@ -361,34 +355,34 @@ func _perform_slow_action(node: Node, action: Action, is_start: bool) -> void:
 			_perform_node_sound_action(node, should_activate)
 
 
-## Выполняет команду адаптивной музыки, заданную в реплике.
-func _perform_adaptive_music_action(replica: Replica) -> void:
-	var node_path: NodePath = NodePath(replica.adaptive_music_name) ## Путь к узлу адаптивной музыки
+## Выполняет команду адаптивной музыки из Action.
+func _perform_adaptive_music_action(action: Action) -> void:
+	var node_path: NodePath = NodePath(action.get_path_node()) ## Путь к узлу адаптивной музыки
 	var node: Node = get_node_or_null(node_path) ## Найденный узел
 
 	if not node is AdaptiveMusic:
 		push_warning(
 			'[Chat] Узел адаптивной музыки не найден или имеет неверный тип: \'%s\''
-			% replica.adaptive_music_name
+			% action.get_path_node()
 		)
 		return
 
-	var adaptive_music: AdaptiveMusic = node as AdaptiveMusic ## Класс управления адаптивной музыкой
-	match replica.adaptive_music_action:
-		'start':
+	var adaptive_music: AdaptiveMusic = node as AdaptiveMusic ## Компонент адаптивной музыки
+	match action.adaptive_music_action:
+		Action.AdaptiveMusicAction.start:
 			if adaptive_music.loops.is_empty():
 				push_warning('[Chat] Невозможно запустить адаптивную музыку: список лупов пуст')
 				return
 			adaptive_music.start()
-		'next':
+		Action.AdaptiveMusicAction.next:
 			if adaptive_music.loops.is_empty():
 				push_warning('[Chat] Невозможно переключить адаптивную музыку: список лупов пуст')
 				return
 			if adaptive_music.current_state >= adaptive_music.loops.size() - 1:
 				return
 			adaptive_music.next()
-		'set_loop':
-			var state: int = replica.adaptive_music_index ## Индекс целевого состояния
+		Action.AdaptiveMusicAction.set_loop:
+			var state: int = action.adaptive_music_index ## Индекс целевого состояния
 			if state < 0 or state >= adaptive_music.loops.size():
 				push_warning(
 					'[Chat] Индекс состояния адаптивной музыки вне диапазона: %d' % state
@@ -397,13 +391,10 @@ func _perform_adaptive_music_action(replica: Replica) -> void:
 			# AdaptiveMusic использует current_state внутри set_loop
 			adaptive_music.current_state = state
 			adaptive_music.set_loop(state)
-		'stop':
+		Action.AdaptiveMusicAction.stop:
 			adaptive_music.stop()
-		_:
-			push_warning(
-				'[Chat] Неизвестная команда адаптивной музыки: \'%s\''
-				% replica.adaptive_music_action
-			)
+
+
 
 
 func _perform_visibility_action(node: Node, should_show: bool, is_start: bool) -> void:

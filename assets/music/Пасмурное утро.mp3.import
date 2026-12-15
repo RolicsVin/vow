@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://yc0pw7o23h1d"
+path="res://.godot/imported/Пасмурное утро.mp3-b15c982199834a36d37891622ad3a4ec.mp3str"
+
+[deps]
+
+source_file="res://assets/music/Пасмурное утро.mp3"
+dest_files=["res://.godot/imported/Пасмурное утро.mp3-b15c982199834a36d37891622ad3a4ec.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

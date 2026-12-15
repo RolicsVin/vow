@@ -38,7 +38,7 @@ class_name TxtLinearDialog extends LinearDialog
 ##   id <строка>            unical_id (по умолчанию случайный)
 ##
 ## Действия:
-##   action;<start|end>;adaptive_music <имя> <start|next|set_loop <номер>|stop> [fast|slow]
+##   action;<start|end>;MusicAdaptive <путь> <start|next|set_loop <номер>|stop> [fast|slow]
 ##   action;<start|end>;<visible|sound|music|effects> <путь> [on|off] [fast|slow]
 ##   По умолчанию действие быстрое (fast_action_*) и включающее (показать/играть).
 ##   on/off - включить или выключить, fast/slow - быстрое действие или on_start/on_end.
@@ -261,7 +261,7 @@ func _apply_action(
 		_error(line_no, "в action первым словом должно быть start или end, а не «%s»" % key_parts[1])
 		return
 
-	if key_parts[2] == 'adaptive_music':
+		if key_parts[2].to_lower() == 'adaptive_music':
 		_apply_adaptive_music_action(replica, line_no, when, value)
 		return
 
@@ -306,7 +306,7 @@ func _apply_action(
 		(replica.fast_action_end if fast else replica.on_end).append(action)
 
 
-## Разбирает команду адаптивной музыки и сохраняет параметры непосредственно в Replica.
+## Разбирает команду адаптивной музыки и создаёт отдельное действие.
 func _apply_adaptive_music_action(
 	replica: Replica,
 	line_no: int,
@@ -324,41 +324,38 @@ func _apply_adaptive_music_action(
 	if tokens.size() < 2:
 		_error(
 			line_no,
-			'формат: adaptive_music <имя> <start|next|set_loop <номер>|stop> [fast|slow]'
+			'формат: MusicAdaptive <путь> <start|next|set_loop <номер>|stop> [fast|slow]'
 		)
 		return
 
-	if not replica.adaptive_music_name.is_empty():
-		_error(line_no, 'в одной реплике допускается только одна команда adaptive_music')
+	var command_idx: int = _find_enum(Action.AdaptiveMusicAction, tokens[1])
+	if command_idx == -1:
+		_error(line_no, 'неизвестная команда адаптивной музыки: «%s»' % tokens[1])
 		return
 
-	var adaptive_music_name: String = tokens[0] ## Имя или путь к узлу AdaptiveMusic
-	var command: String = tokens[1].to_lower() ## Команда для адаптивной музыки
 	var state_index: int = -1 ## Индекс целевого состояния
-
-	match command:
-		'start', 'next', 'stop':
-			if tokens.size() != 2:
-				_error(line_no, 'команда «%s» не принимает дополнительные параметры' % command)
-				return
-		'set_loop':
-			if (
-				tokens.size() != 3
-				or not tokens[2].is_valid_int()
-				or int(tokens[2]) < 0
-			):
-				_error(line_no, 'для set_loop необходимо указать целочисленный индекс состояния')
-				return
-			state_index = int(tokens[2])
-		_:
-			_error(line_no, 'неизвестная команда адаптивной музыки: «%s»' % command)
+	if command_idx == Action.AdaptiveMusicAction.set_loop:
+		if tokens.size() != 3 or not tokens[2].is_valid_int() or int(tokens[2]) < 0:
+			_error(line_no, 'для set_loop необходимо указать целочисленный индекс состояния')
 			return
+		state_index = int(tokens[2])
+	elif tokens.size() != 2:
+		_error(
+			line_no,
+			'команда «%s» не принимает дополнительные параметры' % tokens[1]
+		)
+		return
 
-	replica.adaptive_music_name = adaptive_music_name
-	replica.adaptive_music_action = command
-	replica.adaptive_music_index = state_index
-	replica.adaptive_music_on_start = when == 'start'
-	replica.adaptive_music_fast = fast
+	var action: Action = Action.new() ## Создаваемое действие адаптивной музыки
+	action.path_node = tokens[0]
+	action.action_type = Action.Type.MusicAdaptive
+	action.adaptive_music_action = command_idx as Action.AdaptiveMusicAction
+	action.adaptive_music_index = state_index
+
+	if when == 'start':
+		(replica.fast_action_start if fast else replica.on_start).append(action)
+	else:
+		(replica.fast_action_end if fast else replica.on_end).append(action)
 
 
 func _apply_dialog_line(line_no: int, line: String) -> void:

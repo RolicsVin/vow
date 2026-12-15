@@ -35,7 +35,9 @@ const SYNTAX_HINTS: Dictionary = {
 	'dialog': 'Настройка диалога: dialog;<свойство> <значение>',
 	'lang': 'Перевод реплики: lang;<Ru|En> <текст перевода>',
 	'action': (
-		'Действие: action;<start|end>;<visible|sound|music|effects> <путь> [on|off] [fast|slow]. '
+		'Действие: action;<start|end>;<тип> <путь> <команда> [fast|slow]. '
+		+ 'Для adaptive_music доступны start, next, set_loop <номер> и stop. '
+		+ 'Для visible/sound/music/effects: [on|off] [fast|slow]. '
 		+ 'Для effects путь относительно узла EffectsShaders.'
 	),
 }
@@ -48,7 +50,7 @@ const ENUM_VALUES: Dictionary = {
 	'language': ['Ru', 'En'],
 	'lang': ['Ru', 'En'],
 	'when': ['start', 'end'],
-	'action_type': ['visible', 'sound', 'music', 'effects'],
+	'action_type': ['visible', 'sound', 'music', 'effects', 'adaptive_music'],
 	'boolean': ['true', 'false'],
 	'small_text': ['true', 'false'],
 	'reset_text_buffer': ['true', 'false'],
@@ -203,18 +205,38 @@ func _get_completion_values(
 		return _get_value_options(dialog_key, dialog_value)
 
 	if line_text.begins_with('action;') or line_text == 'action':
-		var action_parts: PackedStringArray = line_text.split(';')
+		var action_parts: PackedStringArray = line_text.split(';') ## Части директивы
 		if action_parts.size() == 1:
 			return ['start', 'end']
 		if action_parts.size() == 2:
 			return _matching_values(ENUM_VALUES['when'], action_parts[1])
-		if line_text.contains(' '):
+		if action_parts.size() == 3:
+			var action_value: PackedStringArray = action_parts[2].split(' ', false) ## Аргументы действия
+			if action_value.size() <= 1:
+				return _matching_values(ENUM_VALUES['action_type'], action_parts[2])
+
+			if action_value[0].to_lower() == 'adaptive_music':
+				if action_value.size() == 2:
+					return ['start', 'next', 'set_loop', 'stop']
+				if action_value.size() == 3:
+					var command: String = action_value[2].to_lower() ## Текущая команда
+					if command in ['start', 'next', 'stop']:
+						return ['fast', 'slow']
+					if command != 'set_loop':
+						return _matching_values(
+							['start', 'next', 'set_loop', 'stop'],
+							command
+						)
+				if action_value.size() == 4 and action_value[2].to_lower() == 'set_loop':
+					return ['fast', 'slow']
+				if action_value.size() == 5:
+					return _matching_values(['fast', 'slow'], action_value[4].to_lower())
+				return []
+
 			return _matching_values(
 				ENUM_VALUES['action_flag'],
 				line_text.substr(line_text.rfind(' ') + 1)
 			)
-		if action_parts.size() == 3:
-			return _matching_values(ENUM_VALUES['action_type'], action_parts[2])
 
 	if line_text.begins_with('lang;'):
 		var language_parts: PackedStringArray = line_text.split(';')
@@ -401,22 +423,49 @@ func _validate_replica_line(line_text: String) -> String:
 	line_text = line_text.replace('\t', ' ')
 
 	if line_text.begins_with('action;'):
-		var action_parts: PackedStringArray = line_text.split(';')
+		var action_parts: PackedStringArray = line_text.split(';') ## Части директивы
 		if action_parts.size() != 3:
 			return (
-				'Формат: action;<start|end>;<visible|sound|music|effects> <путь> '
-				+ '[on|off] [fast|slow]'
+				'Формат: action;<start|end>;<тип> <путь> <команда> [параметры] [fast|slow]'
 			)
 		if action_parts[1].to_lower() not in ENUM_VALUES['when']:
 			return 'Первый параметр action должен быть start или end'
 		if action_parts[2].strip_edges().is_empty():
 			return 'Не указан тип действия и путь к ноде'
 
-		var action_value: PackedStringArray = action_parts[2].split(' ', false, 1)
+		var action_value: PackedStringArray = action_parts[2].split(' ', false) ## Аргументы действия
 		if action_value.is_empty():
 			return 'Не указан тип действия и путь к ноде'
-		if action_value[0].to_lower() not in ENUM_VALUES['action_type']:
-			return 'Тип действия: visible, sound, music или effects'
+		var action_type: String = action_value[0].to_lower() ## Тип действия
+		if action_type not in ENUM_VALUES['action_type']:
+			return 'Тип действия: visible, sound, music, effects или adaptive_music'
+
+		if action_type == 'adaptive_music':
+			if action_value.size() < 3:
+				return 'Формат: adaptive_music <путь> <start|next|set_loop <номер>|stop>'
+			var command_tokens: PackedStringArray = action_value.slice(1) ## Путь и параметры команды
+			if (
+				not command_tokens.is_empty()
+				and command_tokens[command_tokens.size() - 1].to_lower() in ['fast', 'slow']
+			):
+				command_tokens.remove_at(command_tokens.size() - 1)
+			if command_tokens.size() < 2:
+				return 'Не указана команда адаптивной музыки'
+			var command: String = command_tokens[1].to_lower() ## Команда адаптивной музыки
+			match command:
+				'start', 'next', 'stop':
+					if command_tokens.size() != 2:
+						return 'Команда «%s» не принимает дополнительные параметры' % command
+				'set_loop':
+					if (
+						command_tokens.size() != 3
+						or not command_tokens[2].is_valid_int()
+					):
+						return 'Для set_loop необходимо указать целочисленный индекс состояния'
+				_:
+					return 'Команда адаптивной музыки: start, next, set_loop или stop'
+			return ''
+
 		if action_value.size() < 2 or action_value[1].strip_edges().is_empty():
 			return 'Не указан путь к ноде'
 		return ''

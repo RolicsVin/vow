@@ -36,6 +36,9 @@ class_name TxtLinearDialog extends LinearDialog
 ##   small_text true
 ##   language <Ru|En>       на каком языке написан основной текст
 ##   id <строка>            unical_id (по умолчанию случайный)
+##   adaptive_music_name <путь>      Путь к AdaptiveMusic относительно узла Music
+##   adaptive_music_action <команда> Команда: start / next / set_loop / stop
+##   adaptive_music_index <номер>    Индекс состояния для команды set_loop
 ##
 ## Действия:
 ##   action;<start|end>;MusicAdaptive <путь> <start|next|set_loop <номер>|stop> [fast|slow]
@@ -66,7 +69,8 @@ var _source_name: String = ""
 const _REPLICA_KEYS: PackedStringArray = [
 	"speaker", "name", "emotion", "background", "sound", "color", "chat_color",
 	"character_emotion", "interpolation", "reset_text_buffer", "small_text",
-	"language", "id",
+	"language", "id", "adaptive_music_name", "adaptive_music_action",
+	"adaptive_music_index",
 ]
 const _TRUE_WORDS: PackedStringArray = ["true", "1", "yes", "on", "да", "вкл"]
 const _FALSE_WORDS: PackedStringArray = ["false", "0", "no", "off", "нет", "выкл"]
@@ -230,6 +234,23 @@ func _apply_replica_line(replica: Replica, line_no: int, line: String) -> void:
 				replica.language = idx as Replica.Language
 		"id":
 			replica.unical_id = value
+		"adaptive_music_name":
+			replica.adaptive_music_name = value
+		"adaptive_music_action":
+			var idx := _find_enum(Action.AdaptiveMusicAction, value)
+			if idx == -1:
+				_error(
+					line_no,
+					"команда адаптивной музыки «%s» не найдена (start / next / set_loop / stop)"
+					% value
+				)
+			else:
+				replica.adaptive_music_action = idx as Action.AdaptiveMusicAction
+		"adaptive_music_index":
+			if not value.is_valid_int() or int(value) < 0:
+				_error(line_no, "индекс адаптивной музыки должен быть целым неотрицательным числом")
+			else:
+				replica.adaptive_music_index = int(value)
 		"lang":
 			if key_parts.size() != 2:
 				_error(line_no, "ожидалось «lang;<язык> текст»")

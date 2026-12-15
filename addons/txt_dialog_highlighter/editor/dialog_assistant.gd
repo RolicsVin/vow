@@ -50,7 +50,7 @@ const ENUM_VALUES: Dictionary = {
 	'language': ['Ru', 'En'],
 	'lang': ['Ru', 'En'],
 	'when': ['start', 'end'],
-	'action_type': ['visible', 'sound', 'music', 'effects', 'MusicAdaptive'],
+	'action_type': ['visible', 'sound', 'music', 'effects', 'musicadaptive'],
 	'boolean': ['true', 'false'],
 	'small_text': ['true', 'false'],
 	'reset_text_buffer': ['true', 'false'],

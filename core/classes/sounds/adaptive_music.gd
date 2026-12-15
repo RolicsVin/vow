@@ -33,6 +33,10 @@ func set_loop(state: int, transition_type: TransitionTypes = 999) -> void: ## У
 	else:
 		translate = transition
 	
+	for loop in loops:
+		if loops.find(loop) != state:
+			loop.stop()
+	
 	loops[current_state].play()
 
 

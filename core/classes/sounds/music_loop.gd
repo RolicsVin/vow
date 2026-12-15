@@ -79,5 +79,5 @@ func _restart():
 	
 	if not is_play:
 		return
-		
+	
 	loop.play()

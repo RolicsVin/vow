@@ -9,6 +9,8 @@ dialog;interpolation linear
 // Утро. Дровяной навес у дома.
 Была прохладная погода, переодически моросил дождик.
 background BG_Chapter1_Forest
+adaptive_music_name Пасмурное утро
+adaptive_music_action start
 action;start;sound Rain on
 
 Поддувал лёгкий ветерок. Несмотря на холод было свежо - приятно.

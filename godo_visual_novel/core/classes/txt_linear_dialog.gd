@@ -38,7 +38,7 @@ class_name TxtLinearDialog extends LinearDialog
 ##   id <строка>            unical_id (по умолчанию случайный)
 ##
 ## Действия:
-##   action;<start|end>;adaptive_music <путь> <start|next|set_loop <номер>|stop> [fast|slow]
+##   action;<start|end>;adaptive_music <имя> <start|next|set_loop <номер>|stop> [fast|slow]
 ##   action;<start|end>;<visible|sound|music|effects> <путь> [on|off] [fast|slow]
 ##   По умолчанию действие быстрое (fast_action_*) и включающее (показать/играть).
 ##   on/off - включить или выключить, fast/slow - быстрое действие или on_start/on_end.
@@ -256,6 +256,10 @@ func _apply_action(replica: Replica, line_no: int, key_parts: PackedStringArray,
 		_error(line_no, "в action первым словом должно быть start или end, а не «%s»" % key_parts[1])
 		return
 
+	if key_parts[2] == 'adaptive_music':
+		_apply_adaptive_music_action(replica, line_no, when, value)
+		return
+
 	var type_idx: int = _find_enum(Action.Type, key_parts[2]) ## Тип действия
 	if type_idx == -1:
 		_error(
@@ -266,10 +270,6 @@ func _apply_action(replica: Replica, line_no: int, key_parts: PackedStringArray,
 		return
 
 	var tokens: PackedStringArray = value.replace('\t', ' ').split(' ', false) ## Аргументы команды
-	if type_idx == Action.Type.adaptive_music:
-		_apply_adaptive_music_action(replica, line_no, when, tokens)
-		return
-
 	var enable: bool = true ## Нужно ли включить действие
 	var fast: bool = true ## Выполнять ли действие без задержки
 	while tokens.size() > 1:
@@ -301,13 +301,14 @@ func _apply_action(replica: Replica, line_no: int, key_parts: PackedStringArray,
 		(replica.fast_action_end if fast else replica.on_end).append(action)
 
 
-## Разбирает команду управления адаптивной музыкой и сохраняет её параметры в Action
+## Разбирает команду адаптивной музыки и сохраняет параметры непосредственно в Replica.
 func _apply_adaptive_music_action(
 	replica: Replica,
 	line_no: int,
 	when: String,
-	tokens: PackedStringArray
+	value: String
 ) -> void:
+	var tokens: PackedStringArray = value.replace('\t', ' ').split(' ', false) ## Аргументы команды
 	var fast: bool = true ## Выполнять ли команду без задержки
 	if not tokens.is_empty():
 		var last_token: String = tokens[tokens.size() - 1].to_lower() ## Последний аргумент
@@ -318,13 +319,17 @@ func _apply_adaptive_music_action(
 	if tokens.size() < 2:
 		_error(
 			line_no,
-			'формат: adaptive_music <путь> <start|next|set_loop <номер>|stop> [fast|slow]'
+			'формат: adaptive_music <имя> <start|next|set_loop <номер>|stop> [fast|slow]'
 		)
 		return
 
-	var node_path: String = tokens[0] ## Путь к узлу AdaptiveMusic
+	if not replica.adaptive_music_name.is_empty():
+		_error(line_no, 'в одной реплике допускается только одна команда adaptive_music')
+		return
+
+	var adaptive_music_name: String = tokens[0] ## Имя или путь к узлу AdaptiveMusic
 	var command: String = tokens[1].to_lower() ## Команда для адаптивной музыки
-	var command_data: Dictionary = {'command': command} ## Параметры команды
+	var state_index: int = -1 ## Индекс целевого состояния
 
 	match command:
 		'start', 'next', 'stop':
@@ -339,20 +344,16 @@ func _apply_adaptive_music_action(
 			):
 				_error(line_no, 'для set_loop необходимо указать целочисленный индекс состояния')
 				return
-			command_data['state'] = int(tokens[2])
+			state_index = int(tokens[2])
 		_:
 			_error(line_no, 'неизвестная команда адаптивной музыки: «%s»' % command)
 			return
 
-	var action: Action = Action.new() ## Создаваемое действие
-	action.path_node = node_path
-	action.action_type = Action.Type.adaptive_music
-	action.unical_data = command_data
-
-	if when == 'start':
-		(replica.fast_action_start if fast else replica.on_start).append(action)
-	else:
-		(replica.fast_action_end if fast else replica.on_end).append(action)
+	replica.adaptive_music_name = adaptive_music_name
+	replica.adaptive_music_action = command
+	replica.adaptive_music_index = state_index
+	replica.adaptive_music_on_start = when == 'start'
+	replica.adaptive_music_fast = fast
 
 
 func _apply_dialog_line(line_no: int, line: String) -> void:

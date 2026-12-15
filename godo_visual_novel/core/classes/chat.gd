@@ -372,9 +372,12 @@ func _perform_replica_adaptive_music(replica: Replica) -> void:
 
 ## Выполняет команду адаптивной музыки из Action.
 func _perform_adaptive_music_action(action: Action) -> void:
-	var node_path: NodePath = NodePath(action.get_path_node()) ## Путь к узлу адаптивной музыки
-	var node: Node = get_node_or_null(node_path) ## Найденный узел
+	var node_path: NodePath = NodePath(action.get_path_node()) ## Путь относительно Music
+	if not music:
+		push_warning('[Chat] Не выполнено действие адаптивной музыки: Music не назначен')
+		return
 
+	var node: Node = music.get_node_or_null(node_path) ## Найденный узел
 	if not node is AdaptiveMusic:
 		push_warning(
 			'[Chat] Узел адаптивной музыки не найден или имеет неверный тип: \'%s\''

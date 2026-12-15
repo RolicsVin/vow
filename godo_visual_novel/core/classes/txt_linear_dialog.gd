@@ -261,7 +261,7 @@ func _apply_action(
 		_error(line_no, "в action первым словом должно быть start или end, а не «%s»" % key_parts[1])
 		return
 
-		if key_parts[2].to_lower() == 'adaptive_music':
+	if key_parts[2].to_lower() in ['musicadaptive', 'adaptive_music']:
 		_apply_adaptive_music_action(replica, line_no, when, value)
 		return
 
@@ -269,7 +269,7 @@ func _apply_action(
 	if type_idx == -1:
 		_error(
 			line_no,
-			"тип действия «%s» не найден (visible / sound / music / effects)"
+			"тип действия «%s» не найден (visible / sound / music / effects / MusicAdaptive)"
 			% key_parts[2]
 		)
 		return

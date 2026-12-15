@@ -463,6 +463,7 @@ func _validate_replica_line(line_text: String) -> String:
 					if (
 						command_tokens.size() != 3
 						or not command_tokens[2].is_valid_int()
+						or int(command_tokens[2]) < 0
 					):
 						return 'Для set_loop необходимо указать целочисленный индекс состояния'
 				_:

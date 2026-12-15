@@ -366,7 +366,15 @@ func _perform_adaptive_music_action(node: Node, action: Action) -> void:
 			if not command_data.has('state'):
 				push_warning('[Chat] Для команды set_loop не указан индекс состояния')
 				return
-			adaptive_music.set_loop(int(command_data['state']))
+			var state: int = int(command_data['state']) ## Индекс целевого состояния
+			if state < 0 or state >= adaptive_music.loops.size():
+				push_warning(
+					'[Chat] Индекс состояния адаптивной музыки вне диапазона: %d' % state
+				)
+				return
+			# Актуальная реализация AdaptiveMusic использует current_state внутри set_loop
+			adaptive_music.current_state = state
+			adaptive_music.set_loop(state)
 		'stop':
 			adaptive_music.stop()
 		_:

@@ -36,7 +36,7 @@ const SYNTAX_HINTS: Dictionary = {
 	'lang': 'Перевод реплики: lang;<Ru|En> <текст перевода>',
 	'action': (
 		'Действие: action;<start|end>;<тип> <путь> <команда> [fast|slow]. '
-		+ 'Для adaptive_music доступны start, next, set_loop <номер> и stop. '
+		+ 'Для MusicAdaptive доступны start, next, set_loop <номер> и stop. '
 		+ 'Для visible/sound/music/effects: [on|off] [fast|slow]. '
 		+ 'Для effects путь относительно узла EffectsShaders.'
 	),
@@ -50,7 +50,7 @@ const ENUM_VALUES: Dictionary = {
 	'language': ['Ru', 'En'],
 	'lang': ['Ru', 'En'],
 	'when': ['start', 'end'],
-	'action_type': ['visible', 'sound', 'music', 'effects', 'adaptive_music'],
+	'action_type': ['visible', 'sound', 'music', 'effects', 'MusicAdaptive'],
 	'boolean': ['true', 'false'],
 	'small_text': ['true', 'false'],
 	'reset_text_buffer': ['true', 'false'],
@@ -215,7 +215,7 @@ func _get_completion_values(
 			if action_value.size() <= 1:
 				return _matching_values(ENUM_VALUES['action_type'], action_parts[2])
 
-			if action_value[0].to_lower() == 'adaptive_music':
+			if action_value[0].to_lower() in ['musicadaptive', 'adaptive_music']:
 				if action_value.size() == 2:
 					return ['start', 'next', 'set_loop', 'stop']
 				if action_value.size() == 3:
@@ -441,11 +441,11 @@ func _validate_replica_line(line_text: String) -> String:
 			return 'Не указан тип действия и путь к ноде'
 		var action_type: String = action_value[0].to_lower() ## Тип действия
 		if action_type not in ENUM_VALUES['action_type']:
-			return 'Тип действия: visible, sound, music, effects или adaptive_music'
+			return 'Тип действия: visible, sound, music, effects или MusicAdaptive'
 
-		if action_type == 'adaptive_music':
+		if action_type in ['musicadaptive', 'adaptive_music']:
 			if action_value.size() < 3:
-				return 'Формат: adaptive_music <имя> <start|next|set_loop <номер>|stop>'
+				return 'Формат: MusicAdaptive <путь> <start|next|set_loop <номер>|stop>'
 			var command_tokens: PackedStringArray = action_value.slice(1) ## Путь и параметры команды
 			if (
 				not command_tokens.is_empty()

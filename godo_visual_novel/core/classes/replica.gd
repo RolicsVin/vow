@@ -11,6 +11,13 @@ enum Interpolation {parent, instantaneous, linear}
 @export var sound: String
 @export var background: String
 
+@export_group('adaptive_music')
+@export var adaptive_music_name: String ## Имя или путь к узлу адаптивной музыки
+@export var adaptive_music_action: String ## Команда управления адаптивной музыкой
+@export var adaptive_music_index: int = -1 ## Индекс состояния для команды set_loop
+@export var adaptive_music_on_start: bool = true ## Выполнять команду при начале реплики
+@export var adaptive_music_fast: bool = true ## Выполнять команду без задержки
+
 @export_group('action')
 @export var fast_action_start: Array[Action]
 @export var fast_action_end: Array[Action]

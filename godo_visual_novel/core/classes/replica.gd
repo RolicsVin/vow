@@ -11,6 +11,11 @@ enum Interpolation {parent, instantaneous, linear}
 @export var sound: String
 @export var background: String
 
+@export_group('adaptive_music')
+@export var adaptive_music_name: String ## Путь к узлу адаптивной музыки
+@export var adaptive_music_action: Action.AdaptiveMusicAction ## Команда адаптивной музыки
+@export var adaptive_music_index: int = -1 ## Индекс состояния для команды set_loop
+
 @export_group('action')
 @export var fast_action_start: Array[Action]
 @export var fast_action_end: Array[Action]
@@ -127,6 +132,21 @@ func get_on_end_action() -> Array[Action]:
 
 func get_sound() -> String:
 	return sound
+
+
+## Возвращает путь к узлу адаптивной музыки.
+func get_adaptive_music_name() -> String:
+	return adaptive_music_name
+
+
+## Возвращает команду адаптивной музыки.
+func get_adaptive_music_action() -> Action.AdaptiveMusicAction:
+	return adaptive_music_action
+
+
+## Возвращает индекс состояния адаптивной музыки.
+func get_adaptive_music_index() -> int:
+	return adaptive_music_index
 
 
 func get_background() -> String:

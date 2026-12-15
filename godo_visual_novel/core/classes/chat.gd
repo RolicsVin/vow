@@ -228,28 +228,46 @@ func get_linear_dialog(dialog_name: String):
 			return linear_dialog
 
 
-func perform_an_action_start(replica: Replica):
+## Выполняет быстрые и отложенные действия в начале реплики.
+func perform_an_action_start(replica: Replica) -> void:
 	_perform_replica_actions(
+		replica,
 		replica.get_on_start_fast_action(),
 		replica.get_on_start_action(),
 		true
 	)
 
 
-func perform_an_action_end(replica: Replica):
+## Выполняет быстрые и отложенные действия в конце реплики.
+func perform_an_action_end(replica: Replica) -> void:
 	_perform_replica_actions(
+		replica,
 		replica.get_on_end_fast_action(),
 		replica.get_on_end_action(),
 		false
 	)
 
 
-func _perform_replica_actions(fast_actions: Array, actions: Array, is_start: bool) -> void:
+## Выполняет действия реплики с учётом момента и режима выполнения.
+func _perform_replica_actions(
+	replica: Replica,
+	fast_actions: Array,
+	actions: Array,
+	is_start: bool
+) -> void:
 	_perform_fast_actions(fast_actions)
-	_perform_slow_actions(actions, is_start)
-	if not replica.adaptive_music_fast and replica.adaptive_music_on_start == is_start:
+
+	var should_perform_adaptive_music: bool = (
+		not replica.adaptive_music_name.is_empty()
+		and replica.adaptive_music_on_start == is_start
+	) ## Нужно ли выполнять команду адаптивной музыки
+
+	if should_perform_adaptive_music and replica.adaptive_music_fast:
 		_perform_adaptive_music_action(replica)
-	elif replica.adaptive_music_fast and replica.adaptive_music_on_start == is_start:
+
+	_perform_slow_actions(actions, is_start)
+
+	if should_perform_adaptive_music and not replica.adaptive_music_fast:
 		_perform_adaptive_music_action(replica)
 
 

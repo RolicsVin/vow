@@ -115,6 +115,24 @@ func _get_line_syntax_highlighting(line: int) -> Dictionary:
 	if value_start < normalized_line.length():
 		_set_color(result, offset + value_start, value_color)
 
+	# Дополнительно выделяем операцию адаптивной музыки
+	if key.begins_with('action;') and key.get_slice(';', 2) == 'adaptive_music':
+		var action_value: String = normalized_line.substr(value_start) ## Аргументы действия
+		var path_end: int = _find_separator(action_value) ## Конец пути к узлу
+		if path_end != -1:
+			var command_start: int = path_end + 1 ## Начало команды
+			while (
+				command_start < action_value.length()
+				and action_value[command_start] in [' ', '\t']
+			):
+				command_start += 1
+			if command_start < action_value.length():
+				_set_color(
+					result,
+					offset + value_start + command_start,
+					colors['action']
+				)
+
 	return result
 
 

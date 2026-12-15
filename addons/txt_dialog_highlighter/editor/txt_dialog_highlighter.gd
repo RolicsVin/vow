@@ -116,7 +116,7 @@ func _get_line_syntax_highlighting(line: int) -> Dictionary:
 		_set_color(result, offset + value_start, value_color)
 
 	# Дополнительно выделяем операцию адаптивной музыки
-	if key.begins_with('action;') and key.get_slice(';', 2) == 'adaptive_music':
+	if key.begins_with('action;') and key.get_slice(';', 2).to_lower() in ['musicadaptive', 'adaptive_music']:
 		var action_value: String = normalized_line.substr(value_start) ## Аргументы действия
 		var path_end: int = _find_separator(action_value) ## Конец пути к узлу
 		if path_end != -1:

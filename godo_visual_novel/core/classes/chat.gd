@@ -355,6 +355,21 @@ func _perform_slow_action(node: Node, action: Action, is_start: bool) -> void:
 			_perform_node_sound_action(node, should_activate)
 
 
+## Выполняет настройку адаптивной музыки, заданную непосредственно в Replica.
+func _perform_replica_adaptive_music(replica: Replica) -> void:
+	var music_name: String = replica.get_adaptive_music_name() ## Путь к узлу адаптивной музыки
+	if music_name.is_empty():
+		return
+
+	# Преобразуем параметры реплики в Action, чтобы использовать общий исполнитель
+	var action: Action = Action.new()
+	action.path_node = music_name
+	action.action_type = Action.Type.MusicAdaptive
+	action.adaptive_music_action = replica.get_adaptive_music_action()
+	action.adaptive_music_index = replica.get_adaptive_music_index()
+	_perform_adaptive_music_action(action)
+
+
 ## Выполняет команду адаптивной музыки из Action.
 func _perform_adaptive_music_action(action: Action) -> void:
 	var node_path: NodePath = NodePath(action.get_path_node()) ## Путь к узлу адаптивной музыки
@@ -556,6 +571,7 @@ func set_replica(replica: Replica):
 				'[Chat] Не удалось воспроизвести звук \'%s\': Sounds не назначен' % sound_name
 			)
 
+	_perform_replica_adaptive_music(replica)
 	_set_character_emotion(replica)
 
 	_last_replica = replica

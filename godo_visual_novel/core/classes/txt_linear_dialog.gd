@@ -332,7 +332,11 @@ func _apply_adaptive_music_action(
 				_error(line_no, 'команда «%s» не принимает дополнительные параметры' % command)
 				return
 		'set_loop':
-			if tokens.size() != 3 or not tokens[2].is_valid_int():
+			if (
+				tokens.size() != 3
+				or not tokens[2].is_valid_int()
+				or int(tokens[2]) < 0
+			):
 				_error(line_no, 'для set_loop необходимо указать целочисленный индекс состояния')
 				return
 			command_data['state'] = int(tokens[2])

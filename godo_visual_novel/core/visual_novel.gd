@@ -134,6 +134,11 @@ func get_automatic_text_switching_speed() -> float:
 	return _data.automatic_text_switching_speed
 
 
+## Устанавливает скорость автоматического переключения текста.
+func set_automatic_text_switching_speed(speed: float) -> void:
+	_data.automatic_text_switching_speed = clampf(speed, 1.0, 15.0)
+
+
 ## Возвращает текущий язык интерфейса новеллы.
 func get_language() -> Replica.Language:
 	return _data.current_language

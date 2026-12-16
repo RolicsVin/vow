@@ -82,8 +82,10 @@ func _connect_controls() -> void:
 	language_option.item_selected.connect(_on_language_selected)
 	automatic_text_speed.value_changed.connect(_on_automatic_text_speed_changed)
 
-	vsync_option.item_selected.connect(_on_vsync_item_selected)
-	noise_slider.value_changed.connect(_on_noise_value_changed)
+	if not vsync_option.item_selected.is_connected(_on_vsync_item_selected):
+		vsync_option.item_selected.connect(_on_vsync_item_selected)
+	if not noise_slider.value_changed.is_connected(_on_noise_value_changed):
+		noise_slider.value_changed.connect(_on_noise_value_changed)
 	brightness_slider.value_changed.connect(_on_brightness_value_changed)
 	contrast_slider.value_changed.connect(_on_contrast_value_changed)
 	saturation_slider.value_changed.connect(_on_saturation_value_changed)

@@ -271,11 +271,15 @@ func _apply_particle_quality(index: int) -> void:
 	var amount_ratios: Array[float] = [1.0, 0.5, 0.0]
 	var amount_ratio: float = amount_ratios[clampi(index, 0, amount_ratios.size() - 1)]
 
-	var particle_nodes_2d: Array[Node] = get_tree().root.find_children('*', 'GPUParticles2D', true, false)
+	var particle_nodes_2d: Array[Node] = get_tree().root.find_children(
+		'*', 'GPUParticles2D', true, false
+	)
 	for particle_node: Node in particle_nodes_2d:
 		(particle_node as GPUParticles2D).amount_ratio = amount_ratio
 
-	var particle_nodes_3d: Array[Node] = get_tree().root.find_children('*', 'GPUParticles3D', true, false)
+	var particle_nodes_3d: Array[Node] = get_tree().root.find_children(
+		'*', 'GPUParticles3D', true, false
+	)
 	for particle_node: Node in particle_nodes_3d:
 		(particle_node as GPUParticles3D).amount_ratio = amount_ratio
 

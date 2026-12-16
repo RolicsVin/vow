@@ -20,7 +20,7 @@ var _applied_quality: int = -1
 
 ## Сохраняет исходные параметры частиц и применяет текущий уровень качества
 func _ready() -> void:
-	if not (self is GPUParticles2D or self is CPUParticles2D):
+	if get_class() not in ['GPUParticles2D', 'CPUParticles2D']:
 		push_warning('[ParticleQualityController] Скрипт предназначен только для GPUParticles2D и CPUParticles2D')
 		set_process(false)
 		return

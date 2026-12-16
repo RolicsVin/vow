@@ -38,7 +38,7 @@ signal dialog_exited(dialog: LinearDialog)
 @export var text_speed: float = 0.03
 
 @export_group('experienced')
-@export var show_speed: float = 0.3
+@export var show_speed: float = 0.03
 @export var behind_set_alpha_to_self_modulate: bool = true
 
 var current_dialog: LinearDialog

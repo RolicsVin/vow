@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://cmytwfxwlw06u" path="res://godo_mini_game/core/classes/button_action.gd" id="2_kemd5"]
 [ext_resource type="Texture2D" uid="uid://d3b6y20qmwo27" path="res://assets/ui/button.png" id="2_xhx4w"]
 [ext_resource type="Texture2D" uid="uid://crqkoul6h07im" path="res://assets/ui/button_pressed.png" id="3_2w7fe"]
-[ext_resource type="Script" uid="uid://srejthmud1dp" path="res://godo_tools/classes/linear_visible.gd" id="3_yr3sp"]
+[ext_resource type="Script" uid="uid://srejthmud1dp" path="res://core/classes/ui/linear_visible.gd" id="3_yr3sp"]
 [ext_resource type="FontFile" uid="uid://ciwa77kfjl6la" path="res://assets/fonts/Constantine.ttf" id="5_2w7fe"]
 
 [sub_resource type="InputEventKey" id="InputEventKey_2w7fe"]

@@ -16,8 +16,10 @@
 [ext_resource type="Texture2D" uid="uid://dvtkgnpaeaycv" path="res://assets/ui/awards.png" id="13_8egab"]
 [ext_resource type="Texture2D" uid="uid://cj44hno72kjaa" path="res://assets/ui/exit.png" id="13_hstxw"]
 [ext_resource type="AudioStream" uid="uid://cmseso6e3ax30" path="res://assets/atmosphere/rain-sounds.ogg" id="14_5pajh"]
+[ext_resource type="Shader" uid="uid://k3iktyqek5bv" path="res://assets/vfx/rain/rain.gdshader" id="15_gw5y6"]
 [ext_resource type="Script" uid="uid://dlreye3jsma6y" path="res://core/classes/sounds/linear_sound.gd" id="15_j7ex8"]
 [ext_resource type="AudioStream" uid="uid://cwvt8vajnw4g0" path="res://assets/sounds/water/small-river-ambiance_gkwphsn_.mp3" id="16_a8gd2"]
+[ext_resource type="Script" uid="uid://ciso5qxxqd11r" path="res://core/classes/gameplay/rain_overlay.gd" id="16_svtp6"]
 [ext_resource type="PackedScene" uid="uid://cdmvmkaab0an" path="res://scenes/settings_menu.tscn" id="18_a8gd2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jk1qb"]
@@ -407,6 +409,36 @@ shader_parameter/angle = 0.0
 shader_parameter/samples = 20
 shader_parameter/alpha = -1.0
 shader_parameter/use_alpha_corrector = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vr8o3"]
+shader = ExtResource("15_gw5y6")
+shader_parameter/rain_color = Color(0.75, 0.82, 1, 0.7)
+shader_parameter/intensity = 1.0
+shader_parameter/density = 0.6
+shader_parameter/layers = 4
+shader_parameter/drop_length = 0.4
+shader_parameter/drop_thickness = 1.5
+shader_parameter/tail_falloff = 1.6
+shader_parameter/brightness_variation = 0.5
+shader_parameter/fall_speed = 1400.0
+shader_parameter/speed_variation = 0.25
+shader_parameter/angle_degrees = 12.0
+shader_parameter/animate_direction = true
+shader_parameter/sway_amplitude = 15.0
+shader_parameter/sway_speed = 0.3
+shader_parameter/sway_irregularity = 0.5
+shader_parameter/sway_layer_lag = 0.5
+shader_parameter/column_spacing = 22.0
+shader_parameter/vertical_period = 220.0
+shader_parameter/far_scale = 0.45
+shader_parameter/far_opacity = 0.45
+shader_parameter/random_seed = 0.0
+shader_parameter/overlay_color = Color(0.05, 0.08, 0.14, 0.2)
+shader_parameter/overlay_amount = 1.0
+shader_parameter/fog_color = Color(0.7, 0.78, 0.9, 0.25)
+shader_parameter/fog_amount = 0.3
+shader_parameter/fog_scale = 300.0
+shader_parameter/fog_speed = 15.0
 
 [sub_resource type="Animation" id="Animation_bqqt6"]
 resource_name = "logo"
@@ -879,6 +911,18 @@ metadata/_custom_type_script = "uid://bvc438jdgpr3y"
 [node name="SettingsMenu" parent="." unique_id=144951887 instance=ExtResource("18_a8gd2")]
 visible = false
 layout_mode = 1
+
+[node name="Rain" type="ColorRect" parent="." unique_id=147330392]
+material = SubResource("ShaderMaterial_vr8o3")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("16_svtp6")
+metadata/_custom_type_script = "uid://ciso5qxxqd11r"
 
 [node name="VisibleScene" parent="." unique_id=134337691 instance=ExtResource("12_rcqid")]
 visible = false

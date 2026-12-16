@@ -46,12 +46,39 @@
 [ext_resource type="AudioStream" uid="uid://hmru75vbhcj4" path="res://assets/music/Расстование.mp3" id="37_f1sdv"]
 [ext_resource type="AudioStream" uid="uid://dv5co06idaam4" path="res://assets/music/Расстование start.mp3" id="38_4ymct"]
 [ext_resource type="Script" uid="uid://xmqqnhum5okf" path="res://scenes/chapter_1/custom_script.gd" id="39_m2dn7"]
+[ext_resource type="Script" uid="uid://c8blwov574jpo" path="res://godo_mini_game/core/classes/mini_game.gd" id="46_pmsba"]
+[ext_resource type="Texture2D" uid="uid://d3b6y20qmwo27" path="res://assets/ui/button.png" id="47_02uep"]
+[ext_resource type="Texture2D" uid="uid://crqkoul6h07im" path="res://assets/ui/button_pressed.png" id="48_53yr3"]
+[ext_resource type="Script" uid="uid://cmytwfxwlw06u" path="res://godo_mini_game/core/classes/button_action.gd" id="49_ssxcs"]
+[ext_resource type="FontFile" uid="uid://ciwa77kfjl6la" path="res://assets/fonts/Constantine.ttf" id="50_wk6np"]
 
 [sub_resource type="Resource" id="Resource_cgoi1"]
 script = ExtResource("4_8e8sd")
 txt_path = "res://scenes/chapter_1/сhapter1.txt"
-dialog_name = "Глава 1 — Обет"
+dialog_name = "1"
+mini_game = "WoodCutting"
 metadata/_custom_type_script = "uid://ds60nmvsajp50"
+
+[sub_resource type="Resource" id="Resource_pmsba"]
+script = ExtResource("4_8e8sd")
+txt_path = "res://scenes/chapter_1/сhapter1_1.txt"
+dialog_name = "2"
+mini_game = "Fight"
+metadata/_custom_type_script = "uid://ds60nmvsajp50"
+
+[sub_resource type="Resource" id="Resource_02uep"]
+script = ExtResource("4_8e8sd")
+txt_path = "res://scenes/chapter_1/сhapter1_2.txt"
+dialog_name = "3"
+metadata/_custom_type_script = "uid://ds60nmvsajp50"
+
+[sub_resource type="InputEventKey" id="InputEventKey_2w7fe"]
+device = -1
+keycode = 69
+unicode = 101
+
+[sub_resource type="Shortcut" id="Shortcut_tw0i6"]
+events = [SubResource("InputEventKey_2w7fe")]
 
 [node name="Scene" unique_id=733753458 instance=ExtResource("1_cgoi1")]
 
@@ -791,8 +818,8 @@ stream = ExtResource("34_6wk5c")
 stream = ExtResource("35_drfyj")
 
 [node name="Chat" parent="ChatRoot" parent_id_path=PackedInt32Array(765098785) index="1" unique_id=1260149037]
-linear_dialog_play_ready = "Глава 1 — Обет"
-dialog_tree = Array[ExtResource("2_o3h8a")]([SubResource("Resource_cgoi1")])
+linear_dialog_play_ready = "1"
+dialog_tree = Array[ExtResource("2_o3h8a")]([SubResource("Resource_cgoi1"), SubResource("Resource_pmsba"), SubResource("Resource_02uep")])
 
 [node name="History" parent="ChatRoot/Control/HBoxContainer" parent_id_path=PackedInt32Array(1358434576) index="1" unique_id=824046209 node_paths=PackedStringArray("nodes")]
 nodes = {
@@ -804,6 +831,152 @@ null: false
 nodes = {
 NodePath("../../../../Menu"): true
 }
+
+[node name="WoodCutting" type="Control" parent="MiniGamesRoot" parent_id_path=PackedInt32Array(1105241913) index="0" unique_id=487739462 node_paths=PackedStringArray("chat", "elements_root", "start_element", "end_element")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("46_pmsba")
+chat = NodePath("../../ChatRoot/Chat")
+dialog = "2"
+dialog_defeat = "2"
+dialog_victory = "2"
+elements_root = NodePath(".")
+start_element = NodePath("ButtonAction")
+end_element = NodePath("ButtonAction")
+victory_count = 1
+metadata/_custom_type_script = "uid://c8blwov574jpo"
+
+[node name="ButtonAction" type="TextureButton" parent="MiniGamesRoot/WoodCutting" index="0" unique_id=1769678711 node_paths=PackedStringArray("texture_button")]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+shortcut = SubResource("Shortcut_tw0i6")
+texture_normal = ExtResource("47_02uep")
+texture_pressed = ExtResource("48_53yr3")
+texture_hover = ExtResource("47_02uep")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("49_ssxcs")
+action = "E"
+counter = 7
+time = 15.0
+texture_button = NodePath("TextureRect")
+metadata/_custom_type_script = "uid://cmytwfxwlw06u"
+
+[node name="TextureRect" type="TextureRect" parent="MiniGamesRoot/WoodCutting/ButtonAction" index="0" unique_id=239945735]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MiniGamesRoot/WoodCutting/ButtonAction" index="1" unique_id=1079156566]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("50_wk6np")
+theme_override_font_sizes/font_size = 64
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LinearVisible" type="Node" parent="MiniGamesRoot/WoodCutting" index="1" unique_id=224318344]
+script = ExtResource("3_sunk7")
+metadata/_custom_type_script = "uid://srejthmud1dp"
+
+[node name="Fight" type="Control" parent="MiniGamesRoot" parent_id_path=PackedInt32Array(1105241913) index="1" unique_id=1378533204 node_paths=PackedStringArray("chat", "elements_root", "start_element", "end_element")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("46_pmsba")
+chat = NodePath("../../ChatRoot/Chat")
+dialog = "3"
+dialog_defeat = "3"
+dialog_victory = "3"
+elements_root = NodePath(".")
+start_element = NodePath("ButtonAction")
+end_element = NodePath("ButtonAction")
+victory_count = 1
+metadata/_custom_type_script = "uid://c8blwov574jpo"
+
+[node name="ButtonAction" type="TextureButton" parent="MiniGamesRoot/Fight" index="0" unique_id=1776302075 node_paths=PackedStringArray("texture_button")]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+shortcut = SubResource("Shortcut_tw0i6")
+texture_normal = ExtResource("47_02uep")
+texture_pressed = ExtResource("48_53yr3")
+texture_hover = ExtResource("47_02uep")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("49_ssxcs")
+action = "E"
+counter = 10
+time = 15.0
+texture_button = NodePath("TextureRect")
+metadata/_custom_type_script = "uid://cmytwfxwlw06u"
+
+[node name="TextureRect" type="TextureRect" parent="MiniGamesRoot/Fight/ButtonAction" index="0" unique_id=1799196944]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MiniGamesRoot/Fight/ButtonAction" index="1" unique_id=1538221677]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("50_wk6np")
+theme_override_font_sizes/font_size = 64
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LinearVisible" type="Node" parent="MiniGamesRoot/Fight" index="1" unique_id=110946716]
+script = ExtResource("3_sunk7")
+metadata/_custom_type_script = "uid://srejthmud1dp"
 
 [node name="Rain" parent="EffectsShaders" parent_id_path=PackedInt32Array(1403411988) index="0" unique_id=936819688]
 visible = true

@@ -836,15 +836,17 @@ custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("9_ga0f5")
 selected = 1
-item_count = 4
+item_count = 5
 popup/item_0/text = "Эпическое"
 popup/item_0/id = 0
 popup/item_1/text = "Высокое"
 popup/item_1/id = 1
 popup/item_2/text = "Среднее"
 popup/item_2/id = 2
-popup/item_3/text = "Отключено"
+popup/item_3/text = "Низкое"
 popup/item_3/id = 3
+popup/item_4/text = "Отключено"
+popup/item_4/id = 4
 
 [node name="Label2" type="Label" parent="Root/Graphic/Shader" unique_id=77227326]
 custom_minimum_size = Vector2(30, 0)

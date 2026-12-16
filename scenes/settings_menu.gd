@@ -38,7 +38,9 @@ func _load_settings_into_controls() -> void:
 
 	difficulty_option.select(int(saved_settings.get('difficulty', 1)))
 	language_option.select(int(GVisualNovel.get_language()))
+	Data.settings['language'] = int(GVisualNovel.get_language())
 	automatic_text_speed.value = GVisualNovel.get_automatic_text_switching_speed()
+	Data.settings['automatic_text_switching_speed'] = automatic_text_speed.value
 
 	vsync_option.select(0 if saved_settings.get('vsync_enabled', true) else 1)
 	window_mode_option.select(int(saved_settings.get('window_mode', 0)))
@@ -91,10 +93,10 @@ func _connect_controls() -> void:
 	shader_quality_option.item_selected.connect(_on_shader_quality_selected)
 	particle_quality_option.item_selected.connect(_on_particle_quality_selected)
 
-	voice_slider.value_changed.connect(_set_audio_volume.bind('Voice'))
-	sounds_slider.value_changed.connect(_set_audio_volume.bind('SFX'))
-	music_slider.value_changed.connect(_set_audio_volume.bind('Music'))
-	ambient_slider.value_changed.connect(_set_audio_volume.bind('Ambient'))
+	voice_slider.value_changed.connect(_set_audio_volume.bind(StringName('Voice')))
+	sounds_slider.value_changed.connect(_set_audio_volume.bind(StringName('SFX')))
+	music_slider.value_changed.connect(_set_audio_volume.bind(StringName('Music')))
+	ambient_slider.value_changed.connect(_set_audio_volume.bind(StringName('Ambient')))
 
 
 ## Применяет все настройки после инициализации интерфейса
@@ -107,7 +109,7 @@ func _apply_all_settings() -> void:
 	_apply_particle_quality(int(Data.settings.get('particle_quality', 0)))
 
 	for bus_name: String in Data.audio_volumes:
-		Core.audio_server.set_volume(bus_name, float(Data.audio_volumes[bus_name]))
+		Core.audio_server.set_volume(StringName(bus_name), float(Data.audio_volumes[bus_name]))
 
 
 ## Сохраняет выбранный уровень сложности

@@ -41,9 +41,9 @@ func _process(_delta: float) -> void:
 
 ## Возвращает допустимый уровень качества из настроек Data
 func _get_quality_level() -> int:
-	var value: Variant = Data.settings.get('shader_quality', 0)
+	var value: Variant = Data.settings.get('particle_quality', 0)
 	if typeof(value) != TYPE_INT:
-		push_warning('[ParticleQualityController] shader_quality должен быть целым числом')
+		push_warning('[ParticleQualityController] particle_quality должен быть целым числом')
 		return 0
 
 	return clampi(value, 0, 2)

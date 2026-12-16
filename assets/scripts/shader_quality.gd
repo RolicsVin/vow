@@ -32,7 +32,8 @@ func _process(_delta: float) -> void:
 
 	var quality: int = _get_quality_level()
 	if quality != _applied_quality:
-		_apply_quality(scene, quality)
+		_applied_quality = quality
+		_apply_to_node(scene, quality)
 
 
 ## Возвращает допустимый уровень качества из настроек Data
@@ -45,26 +46,33 @@ func _get_quality_level() -> int:
 	return clampi(value, 0, 4)
 
 
-## Применяет выбранный уровень ко всем подходящим шейдерам сцены
-func _apply_quality(scene: Node, quality: int) -> void:
-	_applied_quality = quality
-	_apply_to_node(scene, quality)
-
-
-## Рекурсивно проверяет материалы узла и его дочерних узлов
+## Рекурсивно обрабатывает материалы сцены и отслеживает добавление новых узлов
 func _apply_to_node(node: Node, quality: int) -> void:
+	if not node.child_entered_tree.is_connected(_on_child_entered_tree):
+		node.child_entered_tree.connect(_on_child_entered_tree)
+
 	if node is CanvasItem:
 		var canvas_item: CanvasItem = node as CanvasItem
-		var shader_material: ShaderMaterial = canvas_item.material as ShaderMaterial
-		if shader_material != null and shader_material.shader != null:
-			_apply_to_material(canvas_item, shader_material, quality)
+		var instance_id: int = canvas_item.get_instance_id()
+
+		if _material_states.has(instance_id):
+			_apply_saved_state(canvas_item, _material_states[instance_id], quality)
+		else:
+			var shader_material: ShaderMaterial = canvas_item.material as ShaderMaterial
+			if shader_material != null and shader_material.shader != null:
+				_cache_and_apply_material(canvas_item, shader_material, quality)
 
 	for child: Node in node.get_children():
 		_apply_to_node(child, quality)
 
 
-## Создаёт отдельный экземпляр материала и применяет к нему настройки качества
-func _apply_to_material(
+## Применяет настройки качества к новому узлу после его добавления в сцену
+func _on_child_entered_tree(node: Node) -> void:
+	_apply_to_node(node, _get_quality_level())
+
+
+## Сохраняет исходные параметры материала и создаёт его отдельную копию
+func _cache_and_apply_material(
 	canvas_item: CanvasItem,
 	shader_material: ShaderMaterial,
 	quality: int
@@ -81,19 +89,23 @@ func _apply_to_material(
 	and shader_path != SCREEN_POST_PROCESSING_PATH:
 		return
 
-	var instance_id: int = canvas_item.get_instance_id()
-	if not _material_states.has(instance_id):
-		var quality_material: ShaderMaterial = shader_material.duplicate(true) as ShaderMaterial
-		if quality_material == null:
-			return
+	var quality_material: ShaderMaterial = shader_material.duplicate(true) as ShaderMaterial
+	if quality_material == null:
+		return
 
-		_material_states[instance_id] = {
-			'quality_material': quality_material,
-			'base_visible': canvas_item.visible,
-			'base_parameters': _read_base_parameters(shader_material, shader_path)
-		}
+	var state: Dictionary = {
+		'quality_material': quality_material,
+		'shader_path': shader_path,
+		'base_visible': canvas_item.visible,
+		'base_parameters': _read_base_parameters(shader_material, shader_path)
+	}
+	_material_states[canvas_item.get_instance_id()] = state
+	_apply_saved_state(canvas_item, state, quality)
 
-	var state: Dictionary = _material_states[instance_id]
+
+## Применяет сохранённое состояние материала с учётом выбранного качества
+func _apply_saved_state(canvas_item: CanvasItem, state: Dictionary, quality: int) -> void:
+	var shader_path: String = state['shader_path']
 
 	# Экранная постобработка не имеет промежуточных уровней качества
 	if shader_path == SCREEN_POST_PROCESSING_PATH:

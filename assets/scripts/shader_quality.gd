@@ -45,7 +45,7 @@ func _ready() -> void:
 
 	if _shader_path != GAUSSIAN_BLUR_PATH \
 	and _shader_path != BLOOM_PATH \
-	and _shader_path != SCREEN_POST_PROCESSING_PATH \\
+	and _shader_path != SCREEN_POST_PROCESSING_PATH \
 	and _shader_path != RAIN_PATH:
 		set_process(false)
 		return

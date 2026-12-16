@@ -51,6 +51,7 @@
 [ext_resource type="Texture2D" uid="uid://crqkoul6h07im" path="res://assets/ui/button_pressed.png" id="48_53yr3"]
 [ext_resource type="Script" uid="uid://cmytwfxwlw06u" path="res://godo_mini_game/core/classes/button_action.gd" id="49_ssxcs"]
 [ext_resource type="FontFile" uid="uid://ciwa77kfjl6la" path="res://assets/fonts/Constantine.ttf" id="50_wk6np"]
+[ext_resource type="Script" uid="uid://chgaalpu8xq5k" path="res://assets/scripts/shader_quality.gd" id="51_02uep"]
 
 [sub_resource type="Resource" id="Resource_cgoi1"]
 script = ExtResource("4_8e8sd")
@@ -980,6 +981,7 @@ metadata/_custom_type_script = "uid://srejthmud1dp"
 
 [node name="Rain" parent="EffectsShaders" parent_id_path=PackedInt32Array(1403411988) index="0" unique_id=936819688]
 visible = true
+script = ExtResource("51_02uep")
 
 [node name="Back" parent="History" parent_id_path=PackedInt32Array(525592460) index="4" unique_id=2146543999 node_paths=PackedStringArray("nodes")]
 nodes = {

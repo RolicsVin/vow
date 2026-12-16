@@ -1,6 +1,8 @@
 ## Управляет настройками игры, графики, окна и звука
 extends Control
 
+@export var root: Control
+
 @onready var difficulty_option: OptionButton = $Root/Game/HBoxContainer/OptionButton
 @onready var language_option: OptionButton = $Root/Game/Language/OptionButton
 @onready var automatic_text_speed: SpinBox = $Root/Game/AutoTextSwith/LineEdit

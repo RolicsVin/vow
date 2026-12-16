@@ -196,6 +196,8 @@ func _start_dialog(dialog: LinearDialog, idx: int, start_auto_switch: bool) -> v
 		)
 		return
 
+	# Прерываем скрытие предыдущего диалога, чтобы оно не перекрывало появление нового
+	_hidding = false
 	show()
 	if behind:
 		behind.show()

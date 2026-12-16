@@ -10,6 +10,26 @@ var post_processing_parameters: Dictionary = {
 	'blur_strength': 0.0
 }
 
+## Игровые, графические и оконные настройки
+var settings: Dictionary = {
+	'difficulty': 1,
+	'language': 1,
+	'automatic_text_switching_speed': 3.0,
+	'vsync_enabled': true,
+	'window_mode': 0,
+	'monitor_index': 0,
+	'shader_quality': 1,
+	'particle_quality': 0
+}
+
+## Громкость отдельных аудиошин в линейном диапазоне от 0 до 1
+var audio_volumes: Dictionary = {
+	'Voice': 1.0,
+	'SFX': 1.0,
+	'Music': 1.0,
+	'Ambient': 1.0
+}
+
 
 ## Возвращает сохранённые данные синглтона
 func get_save() -> Dictionary:
@@ -17,7 +37,9 @@ func get_save() -> Dictionary:
 	print('Собирается сохранение...')
 
 	var save: Dictionary = {
-		'post_processing_parameters': post_processing_parameters.duplicate(true)
+		'post_processing_parameters': post_processing_parameters.duplicate(true),
+		'settings': settings.duplicate(true),
+		'audio_volumes': audio_volumes.duplicate(true)
 	}
 
 	_print_save(save)
@@ -43,6 +65,28 @@ func load_save(save: Dictionary) -> void:
 				)
 	else:
 		push_warning('[Data] post_processing_parameters должен быть Dictionary')
+
+	# Загружаем настройки с проверкой типов и сохраняем значения по умолчанию для новых ключей
+	var saved_settings: Variant = save.get('settings', {})
+	if saved_settings is Dictionary:
+		for setting_name: String in settings:
+			if not saved_settings.has(setting_name):
+				continue
+
+			var saved_value: Variant = saved_settings[setting_name]
+			if typeof(saved_value) == typeof(settings[setting_name]):
+				settings[setting_name] = saved_value
+			else:
+				push_warning('[Data] Некорректный тип настройки «%s»' % setting_name)
+
+	var saved_audio_volumes: Variant = save.get('audio_volumes', {})
+	if saved_audio_volumes is Dictionary:
+		for bus_name: String in audio_volumes:
+			var saved_volume: Variant = saved_audio_volumes.get(bus_name)
+			if saved_volume is int or saved_volume is float:
+				audio_volumes[bus_name] = clampf(float(saved_volume), 0.0, 1.0)
+			elif saved_audio_volumes.has(bus_name):
+				push_warning('[Data] Громкость шины «%s» должна быть числом' % bus_name)
 
 	print('Данные загружены:')
 	_print_save(save)

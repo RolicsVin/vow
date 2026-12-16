@@ -6,6 +6,7 @@ extends CanvasItem
 const GAUSSIAN_BLUR_PATH: String = 'res://assets/shaders/gause_smooth.gdshader'
 const BLOOM_PATH: String = 'res://assets/shaders/bloom_like_directional_streaks.gdshader'
 const SCREEN_POST_PROCESSING_PATH: String = 'res://assets/shaders/screen_post_processing.gdshader'
+const RAIN_PATH: String = 'res://assets/vfx/rain/rain.gdshader'
 const ALPHA_GRADIENT_PATH: String = 'res://assets/shaders/alpha_gradient.gdshader'
 
 ## Коэффициенты качества от эпического до низкого
@@ -44,7 +45,8 @@ func _ready() -> void:
 
 	if _shader_path != GAUSSIAN_BLUR_PATH \
 	and _shader_path != BLOOM_PATH \
-	and _shader_path != SCREEN_POST_PROCESSING_PATH:
+	and _shader_path != SCREEN_POST_PROCESSING_PATH \\
+	and _shader_path != RAIN_PATH:
 		set_process(false)
 		return
 
@@ -83,6 +85,8 @@ func _read_base_parameters() -> Dictionary:
 		parameter_names = ['blur_radius', 'quality']
 	elif _shader_path == BLOOM_PATH:
 		parameter_names = ['samples']
+	elif _shader_path == RAIN_PATH:
+		parameter_names = ['layers']
 
 	var parameters: Dictionary = {}
 	for parameter_name: String in parameter_names:
@@ -142,3 +146,7 @@ func _apply_material_parameters(quality: int) -> void:
 	elif _shader_path == BLOOM_PATH and _base_parameters.has('samples'):
 		var samples: int = int(_base_parameters['samples'])
 		_quality_material.set_shader_parameter('samples', maxi(5, roundi(samples * factor)))
+
+	elif _shader_path == RAIN_PATH and _base_parameters.has('layers'):
+		var layers: int = int(_base_parameters['layers'])
+		_quality_material.set_shader_parameter('layers', clampi(roundi(layers * factor), 1, 8))

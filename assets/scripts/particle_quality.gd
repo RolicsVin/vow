@@ -2,8 +2,8 @@
 class_name ParticleQualityController
 extends Node2D
 
-## Коэффициенты качества от эпического до низкого
-const QUALITY_FACTORS: Array[float] = [1.0, 0.75, 0.5, 0.25]
+## Коэффициенты количества частиц для полного и среднего качества
+const QUALITY_FACTORS: Array[float] = [1.0, 0.5]
 
 ## Исходное количество частиц
 var _base_amount: int = 1
@@ -46,7 +46,7 @@ func _get_quality_level() -> int:
 		push_warning('[ParticleQualityController] shader_quality должен быть целым числом')
 		return 0
 
-	return clampi(value, 0, 4)
+	return clampi(value, 0, 2)
 
 
 ## Применяет выбранный уровень качества к количеству и состоянию частиц
@@ -54,7 +54,7 @@ func _apply_quality(quality: int) -> void:
 	_applied_quality = quality
 
 	# При отключении скрываем эффект и останавливаем создание новых частиц
-	if quality == 4:
+	if quality == 2:
 		set('emitting', false)
 		visible = false
 		return

@@ -6,10 +6,10 @@ class_name TextureRectSwitcher extends Control
 @export var texture_rects: Array[TextureRect] = []
 
 ## Продолжительность отображения одного элемента в секундах
-@export_range(0.0, 60.0, 0.1, "or_greater") var display_duration: float = 3.0
+@export_range(0.0, 60.0, 0.1, 'or_greater') var display_duration: float = 3.0
 
 ## Продолжительность перехода между элементами в секундах
-@export_range(0.0, 10.0, 0.1, "or_greater") var transition_duration: float = 1.0
+@export_range(0.0, 10.0, 0.1, 'or_greater') var transition_duration: float = 1.0
 
 ## Автоматически запускать переключение после готовности узла
 @export var autoplay: bool = true
@@ -18,7 +18,7 @@ class_name TextureRectSwitcher extends Control
 @export var reverse: bool = false
 
 ## Индекс элемента, который будет показан первым
-@export_range(0, 100, 1, "or_greater") var start_index: int = 0
+@export_range(0, 100, 1, 'or_greater') var start_index: int = 0
 
 ## Использовать плавное сглаживание перехода
 @export var smooth_transition: bool = true
@@ -42,7 +42,7 @@ func _ready() -> void:
 	_remove_invalid_rects()
 
 	if texture_rects.is_empty():
-		push_warning("TextureRectSwitcher: список TextureRect пуст")
+		push_warning('TextureRectSwitcher: список TextureRect пуст')
 		return
 
 	_current_index = clampi(start_index, 0, texture_rects.size() - 1)
@@ -88,11 +88,17 @@ func stop() -> void:
 
 ## Переключает на следующий элемент с учётом направления
 func next() -> void:
+	if texture_rects.is_empty():
+		return
+
 	_switch_to_index(_get_next_index())
 
 
 ## Переключает на предыдущий элемент с учётом направления
 func previous() -> void:
+	if texture_rects.is_empty():
+		return
+
 	_switch_to_index(_get_previous_index())
 
 
@@ -149,14 +155,14 @@ func _switch_to_index(index: int) -> void:
 
 	_transition_tween.tween_property(
 		previous_rect,
-		"modulate:a",
+		'modulate:a',
 		0.0,
 		transition_duration
 	)
 
 	_transition_tween.tween_property(
 		next_rect,
-		"modulate:a",
+		'modulate:a',
 		1.0,
 		transition_duration
 	)
@@ -172,7 +178,7 @@ func _on_transition_finished() -> void:
 	for i: int in texture_rects.size():
 		var texture_rect: TextureRect = texture_rects[i]
 
-		if texture_rect == null:
+		if not is_instance_valid(texture_rect):
 			continue
 
 		texture_rect.visible = i == _current_index

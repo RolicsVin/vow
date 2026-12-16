@@ -541,7 +541,7 @@ shader_parameter/samples = 20
 shader_parameter/alpha = 0.0
 shader_parameter/use_alpha_corrector = false
 
-[node name="Scene2" type="Control" unique_id=733753458 node_paths=PackedStringArray("post_processing")]
+[node name="Scene" type="Control" unique_id=733753458 node_paths=PackedStringArray("post_processing")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -1169,9 +1169,10 @@ stream = ExtResource("10_tvkk6")
 volume_db = 5.0
 metadata/_custom_type_script = "uid://bvc438jdgpr3y"
 
-[node name="SettingsMenu" parent="." unique_id=144951887 instance=ExtResource("18_fsfa6")]
+[node name="SettingsMenu" parent="." unique_id=144951887 node_paths=PackedStringArray("root") instance=ExtResource("18_fsfa6")]
 visible = false
 layout_mode = 1
+root = NodePath("..")
 
 [node name="VisibleScene" parent="." unique_id=134337691 instance=ExtResource("8_7182s")]
 visible = false

@@ -6,10 +6,10 @@ enum Interpolation {instantaneous, linear}
 @export var dialog_name: String
 @export var replicas: Array[Replica]
 
-
 @export_group('next')
 @export var next_dialog: String
 @export var mini_game: String
+@export var scene: String
 
 @export_group('interpoliation')
 @export var type_of_interpolation: Replica.Interpolation = Replica.Interpolation.linear

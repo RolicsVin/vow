@@ -5,6 +5,7 @@
 [ext_resource type="LabelSettings" uid="uid://bx5vwxhqo21ac" path="res://assets/label_settings/standart_text.tres" id="2_vxum1"]
 [ext_resource type="Script" uid="uid://dqquy1ejfgbvm" path="res://core/classes/ui/gt_button.gd" id="3_byosp"]
 [ext_resource type="Shader" uid="uid://dl5cu3mv7iot6" path="res://assets/shaders/bloom_like_directional_streaks.gdshader" id="4_7jbq7"]
+[ext_resource type="Script" uid="uid://p6lwcyeci2pl" path="res://assets/scripts/particle_quality.gd" id="5_2ctot"]
 [ext_resource type="FontFile" uid="uid://bo7wyme1ehd60" path="res://assets/fonts/FoglihtenNo06_076.otf" id="5_orlur"]
 [ext_resource type="AudioStream" uid="uid://bn7mdssthgkv2" path="res://assets/ui/hover.ogg" id="6_ga0f5"]
 [ext_resource type="FontFile" uid="uid://ciwa77kfjl6la" path="res://assets/fonts/Constantine.ttf" id="9_ga0f5"]
@@ -262,7 +263,9 @@ position = Vector2(562, 1171)
 amount = 50
 texture = ExtResource("9_orlur")
 lifetime = 60.0
+preprocess = 10.0
 process_material = SubResource("ParticleProcessMaterial_0jiyd")
+script = ExtResource("5_2ctot")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Particles" unique_id=964209652]
 libraries/ = SubResource("AnimationLibrary_wcigw")

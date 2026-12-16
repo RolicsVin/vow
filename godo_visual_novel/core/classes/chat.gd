@@ -526,6 +526,8 @@ func _finish_dialog() -> void:
 					'[Chat] Не найдена мини-игра или отсутствует метод start(): \'%s\''
 					% mini_game_path
 				)
+	if current_dialog.scene:
+		Core.scene_tools.change_scene(current_dialog.scene)
 
 	current_dialog = null
 	if timer:

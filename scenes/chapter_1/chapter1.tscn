@@ -71,6 +71,7 @@ metadata/_custom_type_script = "uid://ds60nmvsajp50"
 script = ExtResource("4_8e8sd")
 txt_path = "res://scenes/chapter_1/сhapter1_2.txt"
 dialog_name = "3"
+scene = "res://scenes/chapter_1/credits.tscn"
 metadata/_custom_type_script = "uid://ds60nmvsajp50"
 
 [sub_resource type="InputEventKey" id="InputEventKey_2w7fe"]

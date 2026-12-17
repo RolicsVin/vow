@@ -21,7 +21,7 @@
 [ext_resource type="Shader" uid="uid://k3iktyqek5bv" path="res://assets/vfx/rain/rain.gdshader" id="15_gw5y6"]
 [ext_resource type="Script" uid="uid://dlreye3jsma6y" path="res://core/classes/sounds/linear_sound.gd" id="15_j7ex8"]
 [ext_resource type="AudioStream" uid="uid://cwvt8vajnw4g0" path="res://assets/sounds/water/small-river-ambiance_gkwphsn_.mp3" id="16_a8gd2"]
-[ext_resource type="Script" uid="uid://ciso5qxxqd11r" path="res://core/classes/gameplay/rain_overlay.gd" id="16_svtp6"]
+[ext_resource type="Script" uid="uid://chgaalpu8xq5k" path="res://assets/scripts/shader_quality.gd" id="18_1dfpl"]
 [ext_resource type="PackedScene" uid="uid://cdmvmkaab0an" path="res://scenes/settings_menu.tscn" id="18_a8gd2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jk1qb"]
@@ -1005,7 +1005,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("16_svtp6")
+script = ExtResource("18_1dfpl")
 metadata/_custom_type_script = "uid://ciso5qxxqd11r"
 
 [node name="VisibleScene" parent="." unique_id=134337691 instance=ExtResource("12_rcqid")]

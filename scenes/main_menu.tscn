@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://cpsqcnxlbbk31" path="res://core/classes/ui/paralax.gd" id="4_wu84c"]
 [ext_resource type="Texture2D" uid="uid://d4mf43gmlyrjl" path="res://assets/ui/continio-Photoroom.png" id="5_tbmy8"]
 [ext_resource type="Script" uid="uid://srejthmud1dp" path="res://core/classes/ui/linear_visible.gd" id="6_jk1qb"]
+[ext_resource type="Texture2D" uid="uid://bf48sni1ucgnq" path="res://icon.png" id="6_svtp6"]
 [ext_resource type="AudioStream" uid="uid://bn7mdssthgkv2" path="res://assets/ui/hover.ogg" id="7_5dd4i"]
 [ext_resource type="Script" uid="uid://dqquy1ejfgbvm" path="res://core/classes/ui/gt_button.gd" id="7_a8gd2"]
 [ext_resource type="Shader" uid="uid://c38esbjplmhjs" path="res://assets/shaders/alpha_gradient.gdshader" id="9_jk1qb"]
@@ -450,7 +451,7 @@ tracks/0/path = NodePath("Logo:material:shader_parameter/threshold")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 6.9333334),
+"times": PackedFloat32Array(0, 2.9333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.858000040755, 0.858000040755]
@@ -462,7 +463,7 @@ tracks/1/path = NodePath("Logo:material:shader_parameter/intensity")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 5, 6.9333334),
+"times": PackedFloat32Array(0, 1, 2.9333334),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [2.0, 6.722000319295, 0.0]
@@ -474,7 +475,7 @@ tracks/2/path = NodePath("Logo:material:shader_parameter/streak_length")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 6.9333334),
+"times": PackedFloat32Array(0, 2.9333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.2, 0.2]
@@ -486,7 +487,7 @@ tracks/3/path = NodePath("Logo:material:shader_parameter/angle")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 6.9333334),
+"times": PackedFloat32Array(0, 2.9333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [90.000004275, 90.000004275]
@@ -498,7 +499,7 @@ tracks/4/path = NodePath("Logo:material:shader_parameter/use_alpha_corrector")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 5, 6.9333334),
+"times": PackedFloat32Array(0, 1, 2.9333334),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [true, false, false]
@@ -510,7 +511,7 @@ tracks/5/path = NodePath("Logo:material:shader_parameter/alpha")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0, 5, 6.9333334),
+"times": PackedFloat32Array(0, 1, 2.9333334),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [-1.0, 0.0, 0.0]
@@ -518,11 +519,11 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("Continio/TextureRect2:material:shader_parameter/alpha")
+tracks/6/path = NodePath("Control/Continio/TextureRect2:material:shader_parameter/alpha")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0, 5.3333335, 7.2933335),
+"times": PackedFloat32Array(0, 1.3333335, 2.5),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [-1.0, -1.0, 0.0]
@@ -530,11 +531,11 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("NewGame:material:shader_parameter/alpha")
+tracks/7/path = NodePath("Control/NewGame:material:shader_parameter/alpha")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(4.9666667, 6.9466662),
+"times": PackedFloat32Array(0.9666667, 2.1533327),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [-1.0, 0.0]
@@ -542,7 +543,7 @@ tracks/7/keys = {
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("NewGame/TextureRect2:material:shader_parameter/alpha")
+tracks/8/path = NodePath("Control/NewGame/TextureRect2:material:shader_parameter/alpha")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
@@ -554,11 +555,11 @@ tracks/8/keys = {
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("Awards:material:shader_parameter/alpha")
+tracks/9/path = NodePath("Control/Awards:material:shader_parameter/alpha")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(5.633333, 7.6033335),
+"times": PackedFloat32Array(1.6333332, 2.81),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [-1.0, 0.0]
@@ -566,11 +567,11 @@ tracks/9/keys = {
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("Exit:material:shader_parameter/alpha")
+tracks/10/path = NodePath("Control/Exit:material:shader_parameter/alpha")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
-"times": PackedFloat32Array(7.3333335, 9.303334),
+"times": PackedFloat32Array(2.1666667, 3.343334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [-1.0, 0.0]
@@ -578,11 +579,11 @@ tracks/10/keys = {
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("Settings:material:shader_parameter/alpha")
+tracks/11/path = NodePath("Control/Settings:material:shader_parameter/alpha")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
-"times": PackedFloat32Array(6.0666666, 8.036667),
+"times": PackedFloat32Array(2.0666666, 3.2433333),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [-1.0, 0.0]
@@ -590,11 +591,11 @@ tracks/11/keys = {
 tracks/12/type = "value"
 tracks/12/imported = false
 tracks/12/enabled = true
-tracks/12/path = NodePath("Continio:material:shader_parameter/alpha")
+tracks/12/path = NodePath("Control/Continio:material:shader_parameter/alpha")
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
-"times": PackedFloat32Array(6.71, 8.68),
+"times": PackedFloat32Array(2.71, 3.8866668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [-1.0, 0.0]
@@ -602,7 +603,7 @@ tracks/12/keys = {
 tracks/13/type = "value"
 tracks/13/imported = false
 tracks/13/enabled = true
-tracks/13/path = NodePath("Exit/TextureRect2:material:shader_parameter/alpha")
+tracks/13/path = NodePath("Control/Exit/TextureRect2:material:shader_parameter/alpha")
 tracks/13/interp = 1
 tracks/13/loop_wrap = true
 tracks/13/keys = {
@@ -614,11 +615,11 @@ tracks/13/keys = {
 tracks/14/type = "value"
 tracks/14/imported = false
 tracks/14/enabled = true
-tracks/14/path = NodePath("Awards:process_mode")
+tracks/14/path = NodePath("Control/Awards:process_mode")
 tracks/14/interp = 1
 tracks/14/loop_wrap = true
 tracks/14/keys = {
-"times": PackedFloat32Array(0, 6.79, 6.94),
+"times": PackedFloat32Array(0, 2.4, 2.5500002),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [4, 4, 0]
@@ -675,22 +676,34 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("3_5dd4i")
 
-[node name="Logo" type="TextureRect" parent="." unique_id=2048083758]
+[node name="Logo" type="TextureRect" parent="." unique_id=291082292]
 material = SubResource("ShaderMaterial_ekxnf")
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -1053.0
-offset_top = -283.0
-offset_bottom = 770.0
+offset_left = -796.0
+offset_top = 87.0
+offset_right = -257.0
+offset_bottom = 400.0
 grow_horizontal = 0
+mouse_filter = 2
+texture = ExtResource("6_svtp6")
 expand_mode = 1
-stretch_mode = 6
+stretch_mode = 5
 script = ExtResource("4_wu84c")
 
-[node name="NewGame" type="TextureButton" parent="." unique_id=481014233]
+[node name="Control" type="Control" parent="." unique_id=991699291]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_wu84c")
+
+[node name="NewGame" type="TextureButton" parent="Control" unique_id=481014233]
 material = SubResource("ShaderMaterial_flqon")
 layout_mode = 1
 anchors_preset = 1
@@ -709,7 +722,7 @@ stretch_mode = 5
 script = ExtResource("7_a8gd2")
 metadata/_custom_type_script = "uid://dqquy1ejfgbvm"
 
-[node name="TextureRect2" type="TextureRect" parent="NewGame" unique_id=864275634]
+[node name="TextureRect2" type="TextureRect" parent="Control/NewGame" unique_id=864275634]
 material = SubResource("ShaderMaterial_5pajh")
 layout_mode = 1
 anchors_preset = 15
@@ -722,18 +735,18 @@ texture = ExtResource("12_j7ex8")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="NewGame" unique_id=40763348]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Control/NewGame" unique_id=40763348]
 libraries/ = SubResource("AnimationLibrary_jk1qb")
 
-[node name="LinearVisible" type="Node" parent="NewGame" unique_id=430550479]
+[node name="LinearVisible" type="Node" parent="Control/NewGame" unique_id=430550479]
 script = ExtResource("6_jk1qb")
 metadata/_custom_type_script = "uid://srejthmud1dp"
 
-[node name="GTSound" type="AudioStreamPlayer" parent="NewGame" unique_id=1526252944]
+[node name="GTSound" type="AudioStreamPlayer" parent="Control/NewGame" unique_id=1526252944]
 stream = ExtResource("7_5dd4i")
 metadata/_custom_type_script = "uid://bvc438jdgpr3y"
 
-[node name="Continio" type="TextureButton" parent="." unique_id=1566941655]
+[node name="Continio" type="TextureButton" parent="Control" unique_id=1566941655]
 material = SubResource("ShaderMaterial_8egab")
 layout_mode = 1
 anchors_preset = 1
@@ -752,7 +765,7 @@ stretch_mode = 5
 script = ExtResource("7_a8gd2")
 metadata/_custom_type_script = "uid://dqquy1ejfgbvm"
 
-[node name="TextureRect2" type="TextureRect" parent="Continio" unique_id=2127598428]
+[node name="TextureRect2" type="TextureRect" parent="Control/Continio" unique_id=2127598428]
 material = SubResource("ShaderMaterial_1ajci")
 layout_mode = 1
 anchors_preset = 15
@@ -765,18 +778,18 @@ texture = ExtResource("5_tbmy8")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Continio" unique_id=1732656611]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Control/Continio" unique_id=1732656611]
 libraries/ = SubResource("AnimationLibrary_jk1qb")
 
-[node name="LinearVisible" type="Node" parent="Continio" unique_id=1988121569]
+[node name="LinearVisible" type="Node" parent="Control/Continio" unique_id=1988121569]
 script = ExtResource("6_jk1qb")
 metadata/_custom_type_script = "uid://srejthmud1dp"
 
-[node name="GTSound" type="AudioStreamPlayer" parent="Continio" unique_id=571117696]
+[node name="GTSound" type="AudioStreamPlayer" parent="Control/Continio" unique_id=571117696]
 stream = ExtResource("7_5dd4i")
 metadata/_custom_type_script = "uid://bvc438jdgpr3y"
 
-[node name="Awards" type="TextureButton" parent="." unique_id=1516893493]
+[node name="Awards" type="TextureButton" parent="Control" unique_id=1516893493]
 process_mode = 4
 material = SubResource("ShaderMaterial_gw5y6")
 layout_mode = 1
@@ -796,7 +809,7 @@ stretch_mode = 5
 script = ExtResource("7_a8gd2")
 metadata/_custom_type_script = "uid://dqquy1ejfgbvm"
 
-[node name="TextureRect2" type="TextureRect" parent="Awards" unique_id=22140881]
+[node name="TextureRect2" type="TextureRect" parent="Control/Awards" unique_id=22140881]
 material = SubResource("ShaderMaterial_qywvv")
 layout_mode = 1
 anchors_preset = 15
@@ -809,18 +822,18 @@ texture = ExtResource("13_8egab")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Awards" unique_id=246629415]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Control/Awards" unique_id=246629415]
 libraries/ = SubResource("AnimationLibrary_jk1qb")
 
-[node name="LinearVisible" type="Node" parent="Awards" unique_id=2082210029]
+[node name="LinearVisible" type="Node" parent="Control/Awards" unique_id=2082210029]
 script = ExtResource("6_jk1qb")
 metadata/_custom_type_script = "uid://srejthmud1dp"
 
-[node name="GTSound" type="AudioStreamPlayer" parent="Awards" unique_id=1857690274]
+[node name="GTSound" type="AudioStreamPlayer" parent="Control/Awards" unique_id=1857690274]
 stream = ExtResource("7_5dd4i")
 metadata/_custom_type_script = "uid://bvc438jdgpr3y"
 
-[node name="Settings" type="TextureButton" parent="." unique_id=2052303259]
+[node name="Settings" type="TextureButton" parent="Control" unique_id=2052303259]
 visible = false
 material = SubResource("ShaderMaterial_svtp6")
 layout_mode = 1
@@ -840,7 +853,7 @@ stretch_mode = 5
 script = ExtResource("7_a8gd2")
 metadata/_custom_type_script = "uid://dqquy1ejfgbvm"
 
-[node name="TextureRect" type="TextureRect" parent="Settings" unique_id=1860518061]
+[node name="TextureRect" type="TextureRect" parent="Control/Settings" unique_id=1860518061]
 material = SubResource("ShaderMaterial_3wgol")
 layout_mode = 1
 anchors_preset = 15
@@ -853,18 +866,18 @@ texture = ExtResource("12_j7ex8")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Settings" unique_id=1529104844]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Control/Settings" unique_id=1529104844]
 libraries/ = SubResource("AnimationLibrary_jk1qb")
 
-[node name="LinearVisible" type="Node" parent="Settings" unique_id=744712262]
+[node name="LinearVisible" type="Node" parent="Control/Settings" unique_id=744712262]
 script = ExtResource("6_jk1qb")
 metadata/_custom_type_script = "uid://srejthmud1dp"
 
-[node name="GTSound" type="AudioStreamPlayer" parent="Settings" unique_id=1184999395]
+[node name="GTSound" type="AudioStreamPlayer" parent="Control/Settings" unique_id=1184999395]
 stream = ExtResource("7_5dd4i")
 metadata/_custom_type_script = "uid://bvc438jdgpr3y"
 
-[node name="Exit" type="TextureButton" parent="." unique_id=1644531746]
+[node name="Exit" type="TextureButton" parent="Control" unique_id=1644531746]
 material = SubResource("ShaderMaterial_1dfpl")
 layout_mode = 1
 anchors_preset = 1
@@ -884,7 +897,7 @@ script = ExtResource("7_a8gd2")
 exit_button = true
 metadata/_custom_type_script = "uid://dqquy1ejfgbvm"
 
-[node name="TextureRect2" type="TextureRect" parent="Exit" unique_id=189867387]
+[node name="TextureRect2" type="TextureRect" parent="Control/Exit" unique_id=189867387]
 material = SubResource("ShaderMaterial_1acrt")
 layout_mode = 1
 anchors_preset = 15
@@ -897,14 +910,14 @@ texture = ExtResource("13_hstxw")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Exit" unique_id=294583732]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Control/Exit" unique_id=294583732]
 libraries/ = SubResource("AnimationLibrary_jk1qb")
 
-[node name="LinearVisible" type="Node" parent="Exit" unique_id=282449752]
+[node name="LinearVisible" type="Node" parent="Control/Exit" unique_id=282449752]
 script = ExtResource("6_jk1qb")
 metadata/_custom_type_script = "uid://srejthmud1dp"
 
-[node name="GTSound" type="AudioStreamPlayer" parent="Exit" unique_id=1220393285]
+[node name="GTSound" type="AudioStreamPlayer" parent="Control/Exit" unique_id=1220393285]
 stream = ExtResource("7_5dd4i")
 metadata/_custom_type_script = "uid://bvc438jdgpr3y"
 
@@ -951,16 +964,4 @@ pitch_scale = 0.9
 libraries/ = SubResource("AnimationLibrary_wu84c")
 autoplay = &"logo"
 
-[node name="Label" type="Label" parent="." unique_id=539114718]
-modulate = Color(0.85316265, 0, 0.13459611, 1)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "Главное меню не готово!"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[connection signal="pressed" from="Continio" to="ScrollContainer" method="start"]
+[connection signal="pressed" from="Control/Continio" to="ScrollContainer" method="start"]

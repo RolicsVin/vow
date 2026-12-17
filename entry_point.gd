@@ -5,9 +5,9 @@ extends Node
 
 func _ready() -> void:
 	# Временно, один раз, после сборки экстеншена:
-	var p = RuntimeProtector.new()
-	var exe_dir = "D:/Godot/vow/bin" # папка с game.exe
-	print("runtime dir hash: ", p.compute_directory_sha256(exe_dir.path_join("python_runtime")))
+	#var p = RuntimeProtector.new()
+	#var exe_dir = "D:/Godot/vow/bin" # папка с game.exe
+	#print("runtime dir hash: ", p.compute_directory_sha256(exe_dir.path_join("python_runtime")))
 	
 	await $AnimationPlayer.animation_finished
 	
@@ -15,8 +15,8 @@ func _ready() -> void:
 		# Если сохранения есть
 		print("Обнаружены сохранения")
 		print(Core.get_saves())
-		pass
+		Core.scene_tools.change_scene("res://scenes/main_menu.tscn")
 	else:
 		# Если сохранений нет
 		print('Сохранений не обнаружено')
-		get_tree().change_scene_to_file("res://scenes/settings_game.tscn")
+		Core.scene_tools.change_scene("res://scenes/settings_game.tscn")

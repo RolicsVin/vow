@@ -305,6 +305,7 @@ color = Color(0, 0, 0, 1)
 
 [node name="Rain" type="AudioStreamPlayer" parent="." unique_id=726403666]
 stream = ExtResource("14_e6qg5")
+volume_db = -15.0
 autoplay = true
 bus = &"Ambient"
 

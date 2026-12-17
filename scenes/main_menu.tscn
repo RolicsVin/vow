@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://dvtkgnpaeaycv" path="res://assets/ui/awards.png" id="13_8egab"]
 [ext_resource type="Texture2D" uid="uid://cj44hno72kjaa" path="res://assets/ui/exit.png" id="13_hstxw"]
 [ext_resource type="AudioStream" uid="uid://cmseso6e3ax30" path="res://assets/atmosphere/rain-sounds.ogg" id="14_5pajh"]
+[ext_resource type="LabelSettings" uid="uid://bx5vwxhqo21ac" path="res://assets/label_settings/standart_text.tres" id="15_1dfpl"]
 [ext_resource type="Shader" uid="uid://k3iktyqek5bv" path="res://assets/vfx/rain/rain.gdshader" id="15_gw5y6"]
 [ext_resource type="Script" uid="uid://dlreye3jsma6y" path="res://core/classes/sounds/linear_sound.gd" id="15_j7ex8"]
 [ext_resource type="AudioStream" uid="uid://cwvt8vajnw4g0" path="res://assets/sounds/water/small-river-ambiance_gkwphsn_.mp3" id="16_a8gd2"]
@@ -338,7 +339,7 @@ shader_parameter/intensity = 0.0
 shader_parameter/streak_length = 0.0
 shader_parameter/angle = 90.000004275
 shader_parameter/samples = 20
-shader_parameter/alpha = 0.0
+shader_parameter/alpha = -0.43909365
 shader_parameter/use_alpha_corrector = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1ajci"]
@@ -393,10 +394,10 @@ shader_parameter/use_alpha_corrector = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1dfpl"]
 shader = ExtResource("2_bqqt6")
-shader_parameter/threshold = 0.0
-shader_parameter/intensity = 0.0
-shader_parameter/streak_length = 0.0
-shader_parameter/angle = 90.000004275
+shader_parameter/threshold = 0.8
+shader_parameter/intensity = 2.0
+shader_parameter/streak_length = 0.2
+shader_parameter/angle = 0.0
 shader_parameter/samples = 20
 shader_parameter/alpha = 0.0
 shader_parameter/use_alpha_corrector = true
@@ -409,6 +410,16 @@ shader_parameter/streak_length = 0.0
 shader_parameter/angle = 0.0
 shader_parameter/samples = 20
 shader_parameter/alpha = -1.0
+shader_parameter/use_alpha_corrector = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1a85y"]
+shader = ExtResource("2_bqqt6")
+shader_parameter/threshold = 0.8
+shader_parameter/intensity = 2.0
+shader_parameter/streak_length = 0.2
+shader_parameter/angle = 0.0
+shader_parameter/samples = 20
+shader_parameter/alpha = 0.0
 shader_parameter/use_alpha_corrector = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vr8o3"]
@@ -722,6 +733,7 @@ texture_hover = ExtResource("12_j7ex8")
 ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("7_a8gd2")
+scene = "res://scenes/settings_game.tscn"
 nodes = {
 NodePath("../Continio"): false,
 NodePath("../Awards"): false,
@@ -777,7 +789,8 @@ NodePath("../NewGame"): false,
 NodePath("../Awards"): false,
 NodePath("../Settings"): false,
 NodePath("../Exit"): false,
-NodePath("../../Logo"): false
+NodePath("../../Logo"): false,
+NodePath("../Back"): true
 }
 metadata/_custom_type_script = "uid://dqquy1ejfgbvm"
 
@@ -938,6 +951,47 @@ metadata/_custom_type_script = "uid://srejthmud1dp"
 stream = ExtResource("7_5dd4i")
 metadata/_custom_type_script = "uid://bvc438jdgpr3y"
 
+[node name="Back" type="TextureButton" parent="Control" unique_id=435444392 node_paths=PackedStringArray("nodes")]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -626.0
+offset_top = 791.0
+offset_right = -422.0
+offset_bottom = 915.0
+grow_horizontal = 0
+script = ExtResource("7_a8gd2")
+nodes = {
+NodePath("../../Logo"): true
+}
+metadata/_custom_type_script = "uid://dqquy1ejfgbvm"
+
+[node name="TextureRect2" type="Label" parent="Control/Back" unique_id=118390262]
+material = SubResource("ShaderMaterial_1a85y")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Назад"
+label_settings = ExtResource("15_1dfpl")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Control/Back" unique_id=100923088]
+libraries/ = SubResource("AnimationLibrary_jk1qb")
+
+[node name="LinearVisible" type="Node" parent="Control/Back" unique_id=1639678751]
+script = ExtResource("6_jk1qb")
+metadata/_custom_type_script = "uid://srejthmud1dp"
+
+[node name="GTSound" type="AudioStreamPlayer" parent="Control/Back" unique_id=173031792]
+stream = ExtResource("7_5dd4i")
+metadata/_custom_type_script = "uid://bvc438jdgpr3y"
+
 [node name="SettingsMenu" parent="." unique_id=144951887 instance=ExtResource("18_a8gd2")]
 visible = false
 layout_mode = 1
@@ -982,3 +1036,5 @@ libraries/ = SubResource("AnimationLibrary_wu84c")
 autoplay = &"logo"
 
 [connection signal="pressed" from="Control/Continio" to="ScrollContainer" method="start"]
+[connection signal="pressed" from="Control/Back" to="ScrollContainer" method="end"]
+[connection signal="pressed" from="Control/Back" to="ScrollContainer" method="_on_back_pressed"]

@@ -1,5 +1,7 @@
 class_name GTButton extends TextureButton
 
+@export var enabled: bool = true
+
 @export var scene: String
 
 @export var action: String
@@ -20,6 +22,9 @@ class_name GTButton extends TextureButton
 
 
 func _ready() -> void:
+	if not enabled:
+		return
+	
 	focus_mode = Control.FOCUS_NONE
 	
 	if find_animation and not animation:
@@ -59,11 +64,11 @@ func hide_button() -> void:
 
 
 func _process(_delta: float) -> void:
-	if not is_visible_in_tree():
+	if not is_visible_in_tree() or not enabled:
 		return
 	
 	if action:
-		if Input.is_action_just_pressed(action):
+		if Input.is_action_just_pressed(action) and enabled:
 			await get_tree().create_timer(0.01).timeout
 			pressed.emit()
 			_pressed()
@@ -75,6 +80,9 @@ func _process(_delta: float) -> void:
 
 
 func _pressed() -> void:
+	if not enabled:
+		return
+	
 	for i in nodes:
 		if i:
 			i.visible = nodes[i]
@@ -92,6 +100,9 @@ func _pressed() -> void:
 
 
 func _play_animation(animation_name: StringName, custom_blend: float = -1.0) -> bool:
+	if not enabled:
+		return false
+	
 	if not is_instance_valid(animation):
 		return false
 	

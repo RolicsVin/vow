@@ -27,8 +27,8 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dv0eb"]
 shader = ExtResource("8_1id6j")
 shader_parameter/threshold = 0.8
-shader_parameter/intensity = 0.0
-shader_parameter/streak_length = 0.0
+shader_parameter/intensity = 2.0
+shader_parameter/streak_length = 0.0130000006175
 shader_parameter/angle = 0.0
 shader_parameter/samples = 20
 shader_parameter/alpha = 0.0

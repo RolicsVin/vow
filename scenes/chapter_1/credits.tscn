@@ -11,9 +11,14 @@
 [ext_resource type="Script" uid="uid://chgaalpu8xq5k" path="res://assets/scripts/shader_quality.gd" id="9_a27s1"]
 [ext_resource type="LabelSettings" uid="uid://bx5vwxhqo21ac" path="res://assets/label_settings/standart_text.tres" id="10_a27s1"]
 [ext_resource type="Texture2D" uid="uid://cmjnotbpdtsmc" path="res://assets/icons/logo.png" id="11_djysr"]
+[ext_resource type="FontFile" uid="uid://ciwa77kfjl6la" path="res://assets/fonts/Constantine.ttf" id="12_dqm2v"]
 [ext_resource type="Texture2D" uid="uid://cqgq54mqhecoa" path="res://assets/icons/romashka prod.jpeg" id="12_gjqrh"]
 [ext_resource type="Script" uid="uid://dxtjd0bcaiyyq" path="res://core/classes/ui/texture_rect_switcher.gd" id="13_u6vop"]
 [ext_resource type="AudioStream" uid="uid://cmseso6e3ax30" path="res://assets/atmosphere/rain-sounds.ogg" id="14_e6qg5"]
+[ext_resource type="Shader" uid="uid://dl5cu3mv7iot6" path="res://assets/shaders/bloom_like_directional_streaks.gdshader" id="15_l82m1"]
+[ext_resource type="Script" uid="uid://dqquy1ejfgbvm" path="res://core/classes/ui/gt_button.gd" id="15_qmdrm"]
+[ext_resource type="AudioStream" uid="uid://bn7mdssthgkv2" path="res://assets/ui/hover.ogg" id="17_rqqdt"]
+[ext_resource type="PackedScene" uid="uid://baek1lyp2auop" path="res://assets/scripts/visible_scene.tscn" id="19_p7vr7"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_djysr"]
 shader = ExtResource("8_5q6dq")
@@ -51,6 +56,152 @@ shader_parameter/direction = 0
 shader_parameter/gradient_start = 0.49600002356
 shader_parameter/gradient_end = 0.83200003952
 
+[sub_resource type="LabelSettings" id="LabelSettings_p7vr7"]
+font = ExtResource("12_dqm2v")
+font_size = 23
+
+[sub_resource type="LabelSettings" id="LabelSettings_x6hqk"]
+font = ExtResource("12_dqm2v")
+font_size = 23
+
+[sub_resource type="LabelSettings" id="LabelSettings_pu676"]
+font = ExtResource("12_dqm2v")
+font_size = 23
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p7vr7"]
+shader = ExtResource("7_3mt3j")
+shader_parameter/direction = 2
+shader_parameter/gradient_start = 0.0
+shader_parameter/gradient_end = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qmdrm"]
+shader = ExtResource("15_l82m1")
+shader_parameter/threshold = 0.8
+shader_parameter/intensity = 2.0
+shader_parameter/streak_length = 0.2
+shader_parameter/angle = 0.0
+shader_parameter/samples = 20
+shader_parameter/alpha = 0.0
+shader_parameter/use_alpha_corrector = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rqqdt"]
+shader = ExtResource("15_l82m1")
+shader_parameter/threshold = 0.8
+shader_parameter/intensity = 0.0
+shader_parameter/streak_length = 0.0
+shader_parameter/angle = 0.0
+shader_parameter/samples = 20
+shader_parameter/alpha = 0.0
+shader_parameter/use_alpha_corrector = false
+
+[sub_resource type="Animation" id="Animation_1id6j"]
+resource_name = "hovered"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:material:shader_parameter/streak_length")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0130000006175]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:material:shader_parameter/angle")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:material:shader_parameter/intensity")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Label:material:shader_parameter/threshold")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.8]
+}
+
+[sub_resource type="Animation" id="Animation_dv0eb"]
+resource_name = "state"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:material:shader_parameter/streak_length")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:material:shader_parameter/angle")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:material:shader_parameter/intensity")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Label:material:shader_parameter/threshold")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.8]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_l82m1"]
+_data = {
+&"hovered": SubResource("Animation_1id6j"),
+&"state": SubResource("Animation_dv0eb")
+}
+
 [node name="Credits" type="Control" unique_id=397896906]
 layout_mode = 3
 anchors_preset = 15
@@ -69,9 +220,9 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("13_u6vop")
 texture_rects = [NodePath("BG_Chapter1_Shed_Logs"), NodePath("BG_Chapter1_Distant_Mountain"), NodePath("BG_Chapter1_Mountain_Path"), NodePath("BG_Chapter1_Woodcutter_Shed"), NodePath("BG_Chapter1_House_Interior")]
+display_duration = 10.0
 
 [node name="BG_Chapter1_Shed_Logs" type="TextureRect" parent="TextureRectSwitcher" unique_id=1414697336]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -152,7 +303,16 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1835408455]
+[node name="Rain" type="AudioStreamPlayer" parent="." unique_id=726403666]
+stream = ExtResource("14_e6qg5")
+autoplay = true
+bus = &"Ambient"
+
+[node name="VisibleScene" parent="." unique_id=134337691 instance=ExtResource("19_p7vr7")]
+visible = false
+layout_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=838053040]
 custom_minimum_size = Vector2(600, 0)
 layout_mode = 1
 anchors_preset = 11
@@ -161,65 +321,167 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 0
 grow_vertical = 2
+mouse_filter = 2
 
-[node name="Label2" type="Label" parent="VBoxContainer" unique_id=1875259030]
+[node name="Control" type="Control" parent="VBoxContainer" unique_id=63444041]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/Control" unique_id=747656746]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Control/ScrollContainer" unique_id=1835408455]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Label2" type="Label" parent="VBoxContainer/Control/ScrollContainer/VBoxContainer" unique_id=1875259030]
 layout_mode = 2
 
-[node name="Label9" type="Label" parent="VBoxContainer" unique_id=384357629]
+[node name="Label11" type="Label" parent="VBoxContainer/Control/ScrollContainer/VBoxContainer" unique_id=1259790970]
 layout_mode = 2
-text = "Сделано:"
+text = "Game Producer:"
+label_settings = SubResource("LabelSettings_p7vr7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label9" type="Label" parent="VBoxContainer/Control/ScrollContainer/VBoxContainer" unique_id=384357629]
+layout_mode = 2
+text = "Овечкин Ратмир"
 label_settings = ExtResource("10_a27s1")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label" type="Label" parent="VBoxContainer" unique_id=1825377149]
+[node name="Label12" type="Label" parent="VBoxContainer/Control/ScrollContainer/VBoxContainer" unique_id=773780048]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/Control/ScrollContainer/VBoxContainer" unique_id=1825377149]
 layout_mode = 2
 text = "Iris Studio"
-label_settings = ExtResource("10_a27s1")
+label_settings = SubResource("LabelSettings_x6hqk")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=377683288]
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Control/ScrollContainer/VBoxContainer" unique_id=377683288]
 custom_minimum_size = Vector2(300, 300)
 layout_mode = 2
 texture = ExtResource("11_djysr")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Label6" type="Label" parent="VBoxContainer" unique_id=1024471500]
+[node name="Label6" type="Label" parent="VBoxContainer/Control/ScrollContainer/VBoxContainer" unique_id=1024471500]
 layout_mode = 2
 
-[node name="Label4" type="Label" parent="VBoxContainer" unique_id=418546714]
+[node name="Label4" type="Label" parent="VBoxContainer/Control/ScrollContainer/VBoxContainer" unique_id=418546714]
 layout_mode = 2
 text = "При поддержке:"
-label_settings = ExtResource("10_a27s1")
+label_settings = SubResource("LabelSettings_pu676")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label8" type="Label" parent="VBoxContainer" unique_id=2037830120]
+[node name="Label8" type="Label" parent="VBoxContainer/Control/ScrollContainer/VBoxContainer" unique_id=2037830120]
 layout_mode = 2
 
-[node name="TextureRect2" type="TextureRect" parent="VBoxContainer" unique_id=60841708]
+[node name="Label3" type="Label" parent="VBoxContainer/Control/ScrollContainer/VBoxContainer" unique_id=781510543]
+layout_mode = 2
+text = "Romashka Prod"
+label_settings = SubResource("LabelSettings_x6hqk")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="VBoxContainer/Control/ScrollContainer/VBoxContainer" unique_id=60841708]
 custom_minimum_size = Vector2(300, 200)
 layout_mode = 2
 texture = ExtResource("12_gjqrh")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Label7" type="Label" parent="VBoxContainer" unique_id=771607241]
+[node name="Label7" type="Label" parent="VBoxContainer/Control/ScrollContainer/VBoxContainer" unique_id=771607241]
 layout_mode = 2
 
-[node name="Label5" type="Label" parent="VBoxContainer" unique_id=302953174]
+[node name="Label5" type="Label" parent="VBoxContainer/Control/ScrollContainer/VBoxContainer" unique_id=1206094356]
 layout_mode = 2
-text = "Romashka Prod"
+text = "Наши соцсети:"
+label_settings = SubResource("LabelSettings_pu676")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Site" type="LinkButton" parent="VBoxContainer/Control/ScrollContainer/VBoxContainer" unique_id=808941335]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Сайт"
+uri = "https://the-iris-studio.github.io/website/"
+
+[node name="VK" type="LinkButton" parent="VBoxContainer/Control/ScrollContainer/VBoxContainer" unique_id=965067695]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Вконтакте"
+uri = "https://vk.ru/club239057834"
+
+[node name="TG" type="LinkButton" parent="VBoxContainer/Control/ScrollContainer/VBoxContainer" unique_id=1304967463]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Телеграмм"
+uri = "https://t.me/obrazec9"
+
+[node name="YT" type="LinkButton" parent="VBoxContainer/Control/ScrollContainer/VBoxContainer" unique_id=1869227049]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "YouTube канал"
+uri = "https://youtube.com/@rolics_vin?si=x0ZI5UghVdLU045X"
+
+[node name="YT2" type="LinkButton" parent="VBoxContainer/Control/ScrollContainer/VBoxContainer" unique_id=1337704191]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "YouTube канал 2"
+uri = "https://youtube.com/@romaskaprod?si=l1PTf07rPjeCdoxQ"
+
+[node name="ColorRect2" type="ColorRect" parent="VBoxContainer/Control" unique_id=544890191]
+visible = false
+material = SubResource("ShaderMaterial_p7vr7")
+layout_mode = 0
+offset_left = 198.0
+offset_top = 911.0
+offset_right = 600.0
+offset_bottom = 956.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="GTButton" type="TextureButton" parent="VBoxContainer" unique_id=1560827785 node_paths=PackedStringArray("animation", "sound")]
+material = SubResource("ShaderMaterial_qmdrm")
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+script = ExtResource("15_qmdrm")
+scene = "res://scenes/main_menu.tscn"
+animation = NodePath("AnimationPlayer")
+sound = NodePath("GTSound")
+metadata/_custom_type_script = "uid://dqquy1ejfgbvm"
+
+[node name="Label" type="Label" parent="VBoxContainer/GTButton" unique_id=129330937]
+material = SubResource("ShaderMaterial_rqqdt")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Вернуться домой..."
 label_settings = ExtResource("10_a27s1")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label3" type="Label" parent="VBoxContainer" unique_id=759786817]
-layout_mode = 2
+[node name="GTSound" type="AudioStreamPlayer" parent="VBoxContainer/GTButton" unique_id=2115255333]
+stream = ExtResource("17_rqqdt")
+volume_db = 5.0
 
-[node name="Rain" type="AudioStreamPlayer" parent="." unique_id=726403666]
-stream = ExtResource("14_e6qg5")
-autoplay = true
-bus = &"Ambient"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="VBoxContainer/GTButton" unique_id=1919930171]
+libraries/ = SubResource("AnimationLibrary_l82m1")

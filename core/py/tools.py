@@ -9,3 +9,8 @@ def drive_direct_url(share_url: str) -> str:
         raise ValueError(f"Не удалось найти ID файла в ссылке: {share_url}")
     return ("https://drive.usercontent.google.com/download"
             f"?id={match.group(1)}&export=download&confirm=t")
+
+
+def get_architecture() -> str:
+    """Возвращает разрядность системы: 64x или 32x."""
+    return "64x" if platform.architecture()[0] == "64bit" else "32x"

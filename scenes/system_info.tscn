@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://bjnxxlfem08co"]
+
+[ext_resource type="Script" uid="uid://b6xqafiwi00fq" path="res://scenes/system_info.gd" id="1_8oav6"]
+
+[node name="SystemInfo" type="Control" unique_id=1705286454]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8oav6")
+
+[node name="Control" type="Control" parent="." unique_id=1392993086]
+custom_minimum_size = Vector2(1000, 1000)
+layout_mode = 1
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Control" unique_id=1606356920]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/ScrollContainer" unique_id=957611682]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="graphic" type="Label" parent="Control/ScrollContainer/VBoxContainer" unique_id=1556305620]
+layout_mode = 2
+text = "graphic"
+
+[node name="resolution_width" type="Label" parent="Control/ScrollContainer/VBoxContainer" unique_id=785019518]
+layout_mode = 2
+
+[node name="resolution_height" type="Label" parent="Control/ScrollContainer/VBoxContainer" unique_id=943606315]
+layout_mode = 2
+
+[node name="fullscreen" type="Label" parent="Control/ScrollContainer/VBoxContainer" unique_id=647381134]
+layout_mode = 2
+
+[node name="vsync" type="Label" parent="Control/ScrollContainer/VBoxContainer" unique_id=202436908]
+layout_mode = 2
+
+[node name="shaders_quality" type="Label" parent="Control/ScrollContainer/VBoxContainer" unique_id=1386834615]
+layout_mode = 2
+
+[node name="particle_quality" type="Label" parent="Control/ScrollContainer/VBoxContainer" unique_id=1151836477]
+layout_mode = 2
+
+[node name="hardware" type="Label" parent="Control/ScrollContainer/VBoxContainer" unique_id=1036359133]
+layout_mode = 2
+text = "hardware"
+
+[node name="cpu_name" type="Label" parent="Control/ScrollContainer/VBoxContainer" unique_id=342684006]
+layout_mode = 2
+
+[node name="gpu_name" type="Label" parent="Control/ScrollContainer/VBoxContainer" unique_id=1941403863]
+layout_mode = 2
+
+[node name="ram_mb" type="Label" parent="Control/ScrollContainer/VBoxContainer" unique_id=1058966412]
+layout_mode = 2
+
+[node name="vram_mb" type="Label" parent="Control/ScrollContainer/VBoxContainer" unique_id=1600301127]
+layout_mode = 2
+
+[node name="os_name" type="Label" parent="Control/ScrollContainer/VBoxContainer" unique_id=3624990]
+layout_mode = 2
+
+[node name="os_architecture" type="Label" parent="Control/ScrollContainer/VBoxContainer" unique_id=404113945]
+layout_mode = 2
+
+[node name="gpu_driver" type="Label" parent="Control/ScrollContainer/VBoxContainer" unique_id=2023468561]
+layout_mode = 2
+
+[node name="screen_width" type="Label" parent="Control/ScrollContainer/VBoxContainer" unique_id=1660576021]
+layout_mode = 2
+
+[node name="screen_height" type="Label" parent="Control/ScrollContainer/VBoxContainer" unique_id=111780212]
+layout_mode = 2
+
+[node name="perfomance" type="Label" parent="Control/ScrollContainer/VBoxContainer" unique_id=139140084]
+layout_mode = 2
+text = "perfomance"
+
+[node name="fps_average" type="Label" parent="Control/ScrollContainer/VBoxContainer" unique_id=1228006158]
+layout_mode = 2
+
+[node name="fps_min" type="Label" parent="Control/ScrollContainer/VBoxContainer" unique_id=1267320353]
+layout_mode = 2
+
+[node name="fps_max" type="Label" parent="Control/ScrollContainer/VBoxContainer" unique_id=792785988]
+layout_mode = 2
+
+[node name="curent_fps" type="Label" parent="Control/ScrollContainer/VBoxContainer" unique_id=1481229290]
+layout_mode = 2

@@ -29,3 +29,10 @@ func get_project_version() -> String:
 
 func chance(percent: float) -> bool: ## Вернёт true с заданной вероятностью, иначе false
 	return randf() * 100.0 < percent
+
+
+func sum(arr: Array):
+	var summ = 0
+	for i in arr:
+		summ += i
+	return summ

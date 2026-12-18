@@ -14,6 +14,9 @@ const MAX_MANIFEST_SIZE: int = 1024 * 1024 ## Максимальный разм�
 
 const SAVE_PATH: String = 'user://'
 
+const MAX_FPS_SAMPLES: int = 3000 ## Максимальное число хранимых замеров
+const FPS_SAMPLE_INTERVAL: float = 5.0 ## Интервал между замерами в секунда
+
 var _buffer: Dictionary = {} ## Общий буффер дял всей игры
 ## Менеджер аудиосистемы
 var audio_server: AudioServerManager = AudioServerManager.new()
@@ -34,6 +37,14 @@ var scene_tools: SceneTools = ToolFactory.make_tool(
 var platform_tools: PlatformTools = ToolFactory.make_tool(
 	self, 'res://core/tools/platform_tools.gd', 'PlatformTools'
 ) ## Инструменты определения платформы
+var system_tools: GitHubUploader = ToolFactory.make_tool(
+	self, 'res://core/tools/github_uploader.gd', 'SystemTools'
+) ## Инструменты определения платформы
+
+# Сбор информации
+var fps_arr: Array[float] = []
+var fps_min: float = INF
+var fps_max: float
 
 
 ## Выводит заголовок лога ядра
@@ -90,6 +101,21 @@ func _ready() -> void:
 	
 	print('Протектор настроен.')
 	_end_log()
+	
+	await get_tree().create_timer(5).timeout
+	collect_fps()
+
+
+## Периодически замеряет FPS и обновляет минимум и максимум
+func collect_fps() -> void:
+	while is_inside_tree(): # Работаем, пока узел находится в дереве
+		var current_fps: float = Engine.get_frames_per_second() ## Текущее значение FPS
+		fps_arr.append(current_fps)
+		if fps_arr.size() > MAX_FPS_SAMPLES: # Не храним больше допустимого числа замеров
+			fps_arr.remove_at(0) # Удаляем самый старый замер
+		fps_min = minf(fps_min, current_fps)
+		fps_max = maxf(fps_max, current_fps)
+		await get_tree().create_timer(FPS_SAMPLE_INTERVAL).timeout
 
 
 ## Загружает общий и игровой манифесты, затем включает сверку хешей
@@ -582,3 +608,49 @@ func print_all_singleton_variables() -> void:
 				print(variable_name, " = ", value)
 	
 	_end_log()
+
+
+func collect_information() -> Dictionary: ## Собирает обезличенную техническую информацию об устройстве
+	var graphic = {
+		'resolution_width': get_window().size.x,
+		'resolution_height': get_window().size.y,
+		'fullscreen': int(DisplayServer.window_get_mode(Data.settings['monitor_index'])),
+		'vsync': Data.settings['vsync_enabled'],
+		'shaders_quality': Data.settings['shader_quality'],
+		'particle_quality': Data.settings['particle_quality']
+		}
+	
+	var hardware = {
+		'cpu_name': OS.get_processor_name(),
+		'gpu_name': RenderingServer.get_video_adapter_name(),
+		'ram_mb': OS.get_memory_info()['physical'],
+		'vram_mb': null,
+		'os_name': OS.get_name(),
+		'os_architecture': PythonBridge.call_function('tools.py', 'get_architecture').result,
+		'gpu_driver': RenderingServer.get_current_rendering_driver_name(),
+		'screen_width': DisplayServer.screen_get_size(Data.settings['monitor_index']).x,
+		'screen_height': DisplayServer.screen_get_size(Data.settings['monitor_index']).y,
+		}
+	
+	var perfomance = {
+		'fps_average': tools.sum(fps_arr) / max(len(fps_arr), 1),
+		'fps_min': fps_min,
+		'fps_max': fps_max
+	}
+	
+	var data = {
+		'graphic': graphic,
+		'hardware': hardware,
+		'perfomance': perfomance
+		}
+	
+	return data
+
+
+func send_data(data: Dictionary) -> void:
+	system_tools.token = 'github_pat_...'
+	system_tools.upload_finished.connect(func(success: bool, message: String) -> void:
+		print(success, ' ', message)
+	)
+	var json_text: String = JSON.stringify(data, '\t')
+	system_tools.upload_file(OS.get_name() + str(randi_range(0, 100000000000)) + '_' + str(randi_range(0, 100000000000)) + '.json', json_text)

@@ -107,7 +107,7 @@ func _ready() -> void:
 	
 	await get_tree().create_timer(5).timeout
 	collect_fps()
-	await get_tree().create_timer(1 * time_collect_info).timeout
+	await get_tree().create_timer(60 * time_collect_info).timeout
 	if is_collect_info:
 		send_data(collect_information())
 

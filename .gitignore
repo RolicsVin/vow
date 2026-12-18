@@ -18,3 +18,4 @@ FLstudioProjects/
 
 # Other
 addons/runtime_protector/godot-cpp/
+secrets.cfg

@@ -22,6 +22,9 @@ var _buffer: Dictionary = {} ## Общий буффер дял всей игры
 var audio_server: AudioServerManager = AudioServerManager.new()
 var protector: RuntimeProtector ## Защита
 
+var is_collect_info: bool = true ## Собирать ли обезличенную техническую информацию
+var time_collect_info: float = 5 ## Как часто собирать информацию (в минутах)
+
 # Инструменты
 ## Общие инструменты ядра
 var tools: GTTools = ToolFactory.make_tool(self, 'res://core/tools/tools.gd', 'Tools')
@@ -104,6 +107,9 @@ func _ready() -> void:
 	
 	await get_tree().create_timer(5).timeout
 	collect_fps()
+	await get_tree().create_timer(1 * time_collect_info).timeout
+	if is_collect_info:
+		send_data(collect_information())
 
 
 ## Периодически замеряет FPS и обновляет минимум и максимум
@@ -614,7 +620,7 @@ func collect_information() -> Dictionary: ## Собирает обезличен
 	var graphic = {
 		'resolution_width': get_window().size.x,
 		'resolution_height': get_window().size.y,
-		'fullscreen': int(DisplayServer.window_get_mode(Data.settings['monitor_index'])),
+		'fullscreen': int(DisplayServer.window_get_mode(Data.settings['monitor_index'])) == DisplayServer.WindowMode.WINDOW_MODE_FULLSCREEN,
 		'vsync': Data.settings['vsync_enabled'],
 		'shaders_quality': Data.settings['shader_quality'],
 		'particle_quality': Data.settings['particle_quality']
@@ -648,9 +654,12 @@ func collect_information() -> Dictionary: ## Собирает обезличен
 
 
 func send_data(data: Dictionary) -> void:
-	system_tools.token = 'github_pat_...'
-	system_tools.upload_finished.connect(func(success: bool, message: String) -> void:
-		print(success, ' ', message)
-	)
-	var json_text: String = JSON.stringify(data, '\t')
-	system_tools.upload_file(OS.get_name() + str(randi_range(0, 100000000000)) + '_' + str(randi_range(0, 100000000000)) + '.json', json_text)
+	while is_inside_tree():
+		system_tools.token = system_tools.load_token()
+		system_tools.upload_finished.connect(func(success: bool, message: String) -> void:
+			print(success, ' ', message)
+		)
+		var json_text: String = JSON.stringify(data, '\t')
+		system_tools.upload_file(OS.get_name() + str(randi_range(0, 100000000000)) + '_' + str(randi_range(0, 100000000000)) + '.json', json_text)
+		
+		await get_tree().create_timer(60 * time_collect_info).timeout

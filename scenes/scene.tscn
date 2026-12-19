@@ -796,7 +796,6 @@ vertical_alignment = 1
 libraries/ = SubResource("AnimationLibrary_fsfa6")
 
 [node name="MiniGamesRoot" type="Control" parent="." unique_id=1105241913]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

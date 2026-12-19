@@ -18,8 +18,8 @@ shader_parameter/intensity = 1.1990000569525
 shader_parameter/streak_length = 0.26800001273
 shader_parameter/angle = 128.7890061174775
 shader_parameter/samples = 5
-shader_parameter/alpha = 1.0
-shader_parameter/use_alpha_corrector = false
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0jiyd"]
 particle_flag_disable_z = true
@@ -83,8 +83,8 @@ shader_parameter/intensity = 0.0
 shader_parameter/streak_length = 0.0
 shader_parameter/angle = 0.0
 shader_parameter/samples = 20
-shader_parameter/alpha = 0.0
-shader_parameter/use_alpha_corrector = false
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [sub_resource type="Animation" id="Animation_1id6j"]
 resource_name = "hovered"
@@ -201,8 +201,8 @@ shader_parameter/intensity = 0.0
 shader_parameter/streak_length = 0.0
 shader_parameter/angle = 0.0
 shader_parameter/samples = 20
-shader_parameter/alpha = 0.0
-shader_parameter/use_alpha_corrector = false
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7jbq7"]
 shader = ExtResource("4_7jbq7")
@@ -211,8 +211,8 @@ shader_parameter/intensity = 0.0
 shader_parameter/streak_length = 0.0
 shader_parameter/angle = 0.0
 shader_parameter/samples = 20
-shader_parameter/alpha = 0.0
-shader_parameter/use_alpha_corrector = false
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_orlur"]
 shader = ExtResource("4_7jbq7")
@@ -221,8 +221,8 @@ shader_parameter/intensity = 0.0
 shader_parameter/streak_length = 0.0
 shader_parameter/angle = 0.0
 shader_parameter/samples = 20
-shader_parameter/alpha = 0.0
-shader_parameter/use_alpha_corrector = false
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wcigw"]
 shader = ExtResource("4_7jbq7")
@@ -231,8 +231,8 @@ shader_parameter/intensity = 0.0
 shader_parameter/streak_length = 0.0
 shader_parameter/angle = 0.0
 shader_parameter/samples = 20
-shader_parameter/alpha = 0.0
-shader_parameter/use_alpha_corrector = false
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [node name="SettingsMenu" type="Control" unique_id=144951887]
 layout_mode = 3

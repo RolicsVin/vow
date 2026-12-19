@@ -206,8 +206,6 @@ shader_parameter/noise_strength = 0.15
 shader_parameter/invert_amount = 0.15
 
 [node name="Scene" unique_id=733753458 instance=ExtResource("1_cgoi1")]
-resize_mode = 1
-aspect_ratio = 1
 
 [node name="Backgrounds" parent="." index="2" unique_id=1586722280 node_paths=PackedStringArray("start_bg")]
 start_bg = NodePath("BG_Chapter1_Forest")
@@ -893,9 +891,11 @@ metadata/_custom_type_script = "uid://dlreye3jsma6y"
 
 [node name="Loop" type="AudioStreamPlayer" parent="Music/Пасмурное утро/Пасмурное утро" index="1" unique_id=122865474]
 stream = ExtResource("35_v5ybm")
+bus = &"Music"
 
 [node name="Start" type="AudioStreamPlayer" parent="Music/Пасмурное утро/Пасмурное утро" index="2" unique_id=692567269]
 stream = ExtResource("36_5g3do")
+bus = &"Music"
 
 [node name="Расстование" type="Node" parent="Music/Пасмурное утро" index="1" unique_id=2000780390 node_paths=PackedStringArray("loop", "linear_sound")]
 script = ExtResource("33_jqfe7")
@@ -905,9 +905,11 @@ metadata/_custom_type_script = "uid://bihaythcpyv5t"
 
 [node name="Loop" type="AudioStreamPlayer" parent="Music/Пасмурное утро/Расстование" index="0" unique_id=1854001156]
 stream = ExtResource("37_f1sdv")
+bus = &"Music"
 
 [node name="Start" type="AudioStreamPlayer" parent="Music/Пасмурное утро/Расстование" index="1" unique_id=2075316079]
 stream = ExtResource("38_4ymct")
+bus = &"Music"
 
 [node name="LinearSound" type="Node" parent="Music/Пасмурное утро/Расстование" index="2" unique_id=957414573]
 script = ExtResource("33_v5ybm")
@@ -936,9 +938,11 @@ metadata/_custom_type_script = "uid://dlreye3jsma6y"
 
 [node name="Loop" type="AudioStreamPlayer" parent="Music/Асмунд/АсмундLoop" index="1" unique_id=920502585]
 stream = ExtResource("39_jcuhr")
+bus = &"Music"
 
 [node name="Start" type="AudioStreamPlayer" parent="Music/Асмунд/АсмундLoop" index="2" unique_id=1424776450]
 stream = ExtResource("40_kco2d")
+bus = &"Music"
 
 [node name="LinearSound" type="Node" parent="Music/Асмунд" index="1" unique_id=437061702]
 script = ExtResource("33_v5ybm")
@@ -946,9 +950,12 @@ metadata/_custom_type_script = "uid://dlreye3jsma6y"
 
 [node name="Обет" type="AudioStreamPlayer" parent="Music" parent_id_path=PackedInt32Array(441022584) index="2" unique_id=651671355]
 stream = ExtResource("39_tcloy")
+volume_db = 10.0
+bus = &"Music"
 
 [node name="Осознание" type="AudioStreamPlayer" parent="Music" parent_id_path=PackedInt32Array(441022584) index="3" unique_id=2079553030]
 stream = ExtResource("40_10oq8")
+bus = &"SFX"
 
 [node name="Rain" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="0" unique_id=2125692927]
 stream = ExtResource("32_03kte")
@@ -1078,10 +1085,7 @@ nodes = {
 NodePath("../../../../Menu"): true
 }
 
-[node name="MiniGamesRoot" parent="." index="7" unique_id=1105241913]
-visible = true
-
-[node name="WoodCutting" type="Control" parent="MiniGamesRoot" index="0" unique_id=487739462 node_paths=PackedStringArray("chat", "elements_root", "start_element", "end_element")]
+[node name="WoodCutting" type="Control" parent="MiniGamesRoot" parent_id_path=PackedInt32Array(1105241913) index="0" unique_id=487739462 node_paths=PackedStringArray("chat", "elements_root", "start_element", "end_element")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1159,7 +1163,7 @@ bus = &"SFX"
 script = ExtResource("3_sunk7")
 metadata/_custom_type_script = "uid://srejthmud1dp"
 
-[node name="Fight" type="Control" parent="MiniGamesRoot" index="1" unique_id=1378533204 node_paths=PackedStringArray("chat", "elements_root", "start_element", "end_element")]
+[node name="Fight" type="Control" parent="MiniGamesRoot" parent_id_path=PackedInt32Array(1105241913) index="1" unique_id=1378533204 node_paths=PackedStringArray("chat", "elements_root", "start_element", "end_element")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

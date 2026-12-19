@@ -9,6 +9,7 @@ enum Interpolation {parent, instantaneous, linear}
 @export var emotion: int
 @export var replica: String
 @export var sound: String
+@export var music: String ## Путь к музыкальной композиции.
 @export var background: String
 
 @export_group('adaptive_music')
@@ -132,6 +133,11 @@ func get_on_end_action() -> Array[Action]:
 
 func get_sound() -> String:
 	return sound
+
+
+## Возвращает путь к музыкальной композиции.
+func get_music() -> String:
+	return music
 
 
 ## Возвращает путь к узлу адаптивной музыки.

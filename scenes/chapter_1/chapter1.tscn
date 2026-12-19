@@ -194,6 +194,9 @@ _data = {
 }
 
 [node name="Scene" unique_id=733753458 instance=ExtResource("1_cgoi1")]
+resize_mode = 1
+aspect_ratio = 1
+shorts = true
 
 [node name="Backgrounds" parent="." index="2" unique_id=1586722280 node_paths=PackedStringArray("start_bg")]
 start_bg = NodePath("BG_Chapter1_Forest")

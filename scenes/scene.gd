@@ -1,4 +1,4 @@
-extends Control
+extends Shorts
 
 signal update
 
@@ -6,6 +6,7 @@ signal update
 
 
 func _ready() -> void:
+	super._ready()
 	$Illustrations.show()
 	$MiniGamesRoot.show()
 	$ChatRoot/Chat.load_save_on_buffer()

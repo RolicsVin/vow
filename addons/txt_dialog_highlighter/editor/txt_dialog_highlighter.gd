@@ -34,6 +34,7 @@ const REPLICA_KEYS: PackedStringArray = [
 	'emotion',
 	'background',
 	'sound',
+	'music',
 	'color',
 	'chat_color',
 	'character_emotion',

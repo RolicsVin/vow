@@ -5,10 +5,10 @@ speaker Асмунд
 emotion Раздосадованно
 
 Он оттолкнул меня.
-speaker Подросток
+sound Крик
 
 Я вскрикнул.
-sound SFX_Impact_Throw
+sound Крик
 background BG_Chapter1_Mud_Fall
 
 Я упал в лужу и тут же попытался встать.
@@ -16,7 +16,7 @@ background BG_Chapter1_Mud_Fall
 Но наступив ногой в скользкую грязь лишь ещё раз упал, потянув голень.
 
 Адская боль пронзила ногу, и я завопил.
-speaker Подросток
+sound Вопль
 
 Мне пора.
 speaker Асмунд
@@ -29,12 +29,11 @@ sound SFX_Distant_Thunder
 Его уже даже не было видно...
 
 Несмотря на невероятную боль в голени я встал и, прихрамывая, пошёл к отцу.
-speaker Подросток
 
 // Обет.
 Отец! Отец, держись!
 background BG_Chapter1_Father_Wounded
-sound SFX_Running_Footsteps
+sound Отец отец держись
 speaker Подросток
 emotion Испуганно
 
@@ -44,6 +43,7 @@ background BG_Chapter1_Father_Dying
 Пожалуйста, только не умирай. Я прошу тебя...
 speaker Подросток
 emotion Плача
+sound Пожуйста только не умирай я прошу тебя
 
 Я приобнял его.
 
@@ -53,6 +53,7 @@ speaker Отец
 Нет... Папа! Всё не должно было произойти так! - последние слова вырвались почти криком.
 speaker Подросток
 emotion Рыдая
+sound Нет папа всё не должно было произойти так
 
 Будь сильным. Будь мужественным. И помогай матери...
 speaker Отец
@@ -60,18 +61,24 @@ speaker Отец
 Нет... Не говори так. Слышишь?
 speaker Подросток
 emotion Плача
+sound Нет не говори так слышишь
 
 ...
 speaker Отец
 
 Нет! Не закрывай глаза! Отец, прошу!
 background BG_Chapter1_Father_Dead
-sound SFX_Fire_Distant
+sound Нет не закрывай глаза отец прошу
 speaker Подросток
 emotion Плача
 
+Его руки свисли, а тело обмякло...
+
+Он погиб на моих руках...
+
 Почему ты нас оставил?... - кричал я, что есть сил.
 speaker Подросток
+sound Ну почему ты нас оставил
 emotion Плача
 
 Вокруг собрались жители деревни. Кто-то шептался, кто-то смотрел на меня с жалостью.
@@ -81,14 +88,19 @@ action;start;music Music/Chapter1_Mourning
 speaker Подросток
 emotion Грустно
 
+Я держал его на руках
+
 А мать... Она стояла неподвижно. Слёзы текли по её лицу, но она не произнесла ни слова.
 background BG_Chapter1_Mather
+adaptive_music_name Пасмурное утро
+adaptive_music_action stop
 
 :
 
 // Там лес на фоне(BG_Chapter1_Village_Fight)
 Вдруг я почувстовал...
 background BG_Chapter1_Village_Fight
+music Обет
 
 Что-то неописуемое.
 
@@ -103,16 +115,19 @@ action;start;music Music/Chapter1_Vow
 Я покорю Баустхен - задыхаясь от ярости произнёс я.
 speaker Подросток
 emotion Гневно
+sound Я покорю Баустхен
 
 Все взгляды были прикованы ко мне.
 
 И убью всех богов! - мой голос усилился.
 speaker Подросток
 emotion Яростно
+sound И убью всех богов
 
 Я даю обет! - криком сорвалось с моих уст.
 speaker Подросток
 emotion Неистово
+sound Я даю обет
 
 Все смотрели на меня. Кто-то с удивлением, кто-то с жалостью, кто-то пустыми глазами.
 
@@ -131,7 +146,7 @@ sound SFX_Packing_Bag
 
 Мама... Прости. Я должен идти.
 background BG_Chapter1_Mother_Goodbye
-sound SFX_Quiet_Room
+sound Мама прости я должен идти
 speaker Подросток
 emotion Грустно
 
@@ -141,6 +156,7 @@ emotion Плача
 
 Я вернусь. Когда всё закончится.
 speaker Подросток
+sound Когда всё закончится я вернусь
 
 Я вышел на улицу
 background BG_Chapter1_Street
@@ -163,18 +179,26 @@ emotion Задумчиво
 speaker Старейшина
 
 Мне семнадцать. Я знаю, что вы хотите меня остановить.
+speaker Юноша
+sound Мне 17 и я знаю что вы хочите меня остановить но я не передумаю
 
 Но я не передумаю.
+speaker Юноша
+sound Но я не передумаю
 
 Баустхен... Обитель богов и великих героев.
 background BG_Chapter1_Mountain_Path
-sound SFX_Wind_Mountain
+sound Баустхен обитель богов и великих героев
 action;start;music Music/Chapter1_Mountain_Journey
 speaker Подросток
 emotion Задумчиво
 
 Я иду за тобой, Асмунд.
+speaker Юноша
+sound Я иду за тобой Асмунд
 
 И однажды ты ответишь за всё.
+speaker Юноша
+sound И однажды ты ответишь за всё
 background BG_Chapter1_Bausthen_Foot
 action;start;music Music/Chapter1_Vow off

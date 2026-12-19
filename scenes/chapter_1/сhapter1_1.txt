@@ -12,9 +12,10 @@ background BG_Chapter1_Shed_Logs
 sound SFX_Wood_Falling
 
 Фух...
-speaker Нет
+speaker Юноша
 
 Фух... На сегодня всё.
+speaker Юноша
 reset_text_buffer false
 
 Наверное, мне стоит вернутся в дом.
@@ -92,6 +93,8 @@ sound SFX_Deer_Steps
 Где же твоя мать?
 
 ...
+adaptive_music_name Пасмурное утро
+adaptive_music_action stop
 
 Странно. Даже ветер как будто стал тяжелее...
 
@@ -258,6 +261,7 @@ emotion Злясь
 background BG_Chapter1_Village_Aftermath
 
 Нет! Отец!
+sound Нет отец
 
 Сейчас я тебя научу, как надо встречать богов!
 speaker Асмунд
@@ -293,15 +297,17 @@ background Saving_Everything_You_Have
 Оставь его! Слышишь?!
 speaker Подросток
 emotion Яростно
+sound Оставь его слышишь
 
 Ты... Ты убил его!
-sound SFX_Body_Fall
+sound Ты ты убил его
 speaker Подросток
 emotion Яростно
 
 Я уб-уб-убью т-еб-бя! - заикаясь произнёс я.
 speaker Подросток
 emotion Яростно
+sound Я убью тебя
 
 Я подбежал к Асмунду и стал колотить его кулаками, что есть сил.
 background BG_Chapter1_Confrontation
@@ -310,3 +316,4 @@ sound SFX_Running_Mud
 Получай! Ублюдок!
 speaker Подросток
 emotion Яростно
+sound Получай ублюдок

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://d30pqwvrqn628"
+path="res://.godot/imported/Нет не говори так слышишь.ogg-c57698d23a402b7c3324795451214b4c.oggvorbisstr"
+
+[deps]
+
+source_file="res://scenes/chapter_1/voice/Нет не говори так слышишь.ogg"
+dest_files=["res://.godot/imported/Нет не говори так слышишь.ogg-c57698d23a402b7c3324795451214b4c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

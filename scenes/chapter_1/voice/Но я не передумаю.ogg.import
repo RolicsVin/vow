@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://btio4a6cxynio"
+path="res://.godot/imported/Но я не передумаю.ogg-dae6d7cef74aab882435e9ea8106db3e.oggvorbisstr"
+
+[deps]
+
+source_file="res://scenes/chapter_1/voice/Но я не передумаю.ogg"
+dest_files=["res://.godot/imported/Но я не передумаю.ogg-dae6d7cef74aab882435e9ea8106db3e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

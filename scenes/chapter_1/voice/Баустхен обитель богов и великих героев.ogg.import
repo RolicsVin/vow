@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ssrn3ac41n3s"
+path="res://.godot/imported/Баустхен обитель богов и великих героев.ogg-2fdd3e490302101d049c0fb33513ca1a.oggvorbisstr"
+
+[deps]
+
+source_file="res://scenes/chapter_1/voice/Баустхен обитель богов и великих героев.ogg"
+dest_files=["res://.godot/imported/Баустхен обитель богов и великих героев.ogg-2fdd3e490302101d049c0fb33513ca1a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

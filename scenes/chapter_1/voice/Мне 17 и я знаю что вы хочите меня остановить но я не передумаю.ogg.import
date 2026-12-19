@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c3t4wvo8qm642"
+path="res://.godot/imported/Мне 17 и я знаю что вы хочите меня остановить но я не передумаю.ogg-59855da7aa7c2810d6665ba620b0b4bf.oggvorbisstr"
+
+[deps]
+
+source_file="res://scenes/chapter_1/voice/Мне 17 и я знаю что вы хочите меня остановить но я не передумаю.ogg"
+dest_files=["res://.godot/imported/Мне 17 и я знаю что вы хочите меня остановить но я не передумаю.ogg-59855da7aa7c2810d6665ba620b0b4bf.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

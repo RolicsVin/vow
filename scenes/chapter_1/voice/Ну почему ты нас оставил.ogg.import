@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bs6i2v4j6gu3c"
+path="res://.godot/imported/Ну почему ты нас оставил.ogg-6292ea88a0d4383a3c583164c0d0c5bc.oggvorbisstr"
+
+[deps]
+
+source_file="res://scenes/chapter_1/voice/Ну почему ты нас оставил.ogg"
+dest_files=["res://.godot/imported/Ну почему ты нас оставил.ogg-6292ea88a0d4383a3c583164c0d0c5bc.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

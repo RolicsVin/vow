@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b4seh3emh632h"
+path="res://.godot/imported/Я покорю Баустхен.ogg-2825045f820373ad70c988eb931f8fa7.oggvorbisstr"
+
+[deps]
+
+source_file="res://scenes/chapter_1/voice/Я покорю Баустхен.ogg"
+dest_files=["res://.godot/imported/Я покорю Баустхен.ogg-2825045f820373ad70c988eb931f8fa7.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

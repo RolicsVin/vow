@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dqsgrf87hvxf1"
+path="res://.godot/imported/Мама прости я должен идти.ogg-f181c17b499a188ba1b4c8455683249d.oggvorbisstr"
+
+[deps]
+
+source_file="res://scenes/chapter_1/voice/Мама прости я должен идти.ogg"
+dest_files=["res://.godot/imported/Мама прости я должен идти.ogg-f181c17b499a188ba1b4c8455683249d.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

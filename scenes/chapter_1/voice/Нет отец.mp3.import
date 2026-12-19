@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cqwhd8s8elv00"
+path="res://.godot/imported/Нет отец.mp3-29ec930f88d8133933e7d773ed5d5a0d.mp3str"
+
+[deps]
+
+source_file="res://scenes/chapter_1/voice/Нет отец.mp3"
+dest_files=["res://.godot/imported/Нет отец.mp3-29ec930f88d8133933e7d773ed5d5a0d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

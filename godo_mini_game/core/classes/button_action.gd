@@ -10,6 +10,7 @@ signal defeat
 @export var action: String
 @export var counter: int = 1
 @export var time: float = 1.0
+@export var sound: AudioStreamPlayer
 
 @export var texture_button: TextureRect
 
@@ -56,6 +57,8 @@ func _process(delta: float) -> void:
 
 
 func _pressed() -> void:
+	if sound:
+		sound.play()
 	texture_button.texture = texture_normal
 	button_pressed = true
 	_clicked += 1

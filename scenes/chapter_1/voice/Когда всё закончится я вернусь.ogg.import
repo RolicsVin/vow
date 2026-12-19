@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bl56mfe047qly"
+path="res://.godot/imported/Когда всё закончится я вернусь.ogg-dfbfc1199feacbdd9fe315359dd6a6fb.oggvorbisstr"
+
+[deps]
+
+source_file="res://scenes/chapter_1/voice/Когда всё закончится я вернусь.ogg"
+dest_files=["res://.godot/imported/Когда всё закончится я вернусь.ogg-dfbfc1199feacbdd9fe315359dd6a6fb.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

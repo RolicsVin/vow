@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://6eqfpm3bkmus"
+path="res://.godot/imported/Оставь его слышишь.mp3-22bd7e592d261e14248faaeb9b87e606.mp3str"
+
+[deps]
+
+source_file="res://scenes/chapter_1/voice/Оставь его слышишь.mp3"
+dest_files=["res://.godot/imported/Оставь его слышишь.mp3-22bd7e592d261e14248faaeb9b87e606.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cu4joj2cmk8uw"
+path="res://.godot/imported/Получай ублюдок.mp3-a6fc8547f95d70f959172c6889380e2b.mp3str"
+
+[deps]
+
+source_file="res://scenes/chapter_1/voice/Получай ублюдок.mp3"
+dest_files=["res://.godot/imported/Получай ублюдок.mp3-a6fc8547f95d70f959172c6889380e2b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

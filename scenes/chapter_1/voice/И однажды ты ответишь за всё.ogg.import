@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dt1xg8gstwu6i"
+path="res://.godot/imported/И однажды ты ответишь за всё.ogg-3286eef3c6d8c3ed82d1bd65d579b693.oggvorbisstr"
+
+[deps]
+
+source_file="res://scenes/chapter_1/voice/И однажды ты ответишь за всё.ogg"
+dest_files=["res://.godot/imported/И однажды ты ответишь за всё.ogg-3286eef3c6d8c3ed82d1bd65d579b693.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

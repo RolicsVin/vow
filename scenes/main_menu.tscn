@@ -31,8 +31,8 @@ shader_parameter/intensity = 0.0
 shader_parameter/streak_length = 0.2
 shader_parameter/angle = 90.000004275
 shader_parameter/samples = 40
-shader_parameter/alpha = 0.0
-shader_parameter/use_alpha_corrector = false
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vr8o3"]
 shader = ExtResource("15_gw5y6")
@@ -151,8 +151,8 @@ shader_parameter/intensity = 0.0
 shader_parameter/streak_length = 0.0
 shader_parameter/angle = 90.000004275
 shader_parameter/samples = 20
-shader_parameter/alpha = 0.0
-shader_parameter/use_alpha_corrector = true
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5pajh"]
 shader = ExtResource("2_bqqt6")
@@ -161,8 +161,8 @@ shader_parameter/intensity = 0.0
 shader_parameter/streak_length = 0.0
 shader_parameter/angle = 0.0
 shader_parameter/samples = 20
-shader_parameter/alpha = -1.0
-shader_parameter/use_alpha_corrector = true
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [sub_resource type="Animation" id="Animation_he51e"]
 resource_name = "hovered"
@@ -369,8 +369,8 @@ shader_parameter/intensity = 0.0
 shader_parameter/streak_length = 0.0
 shader_parameter/angle = 90.000004275
 shader_parameter/samples = 20
-shader_parameter/alpha = -0.43909365
-shader_parameter/use_alpha_corrector = true
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1ajci"]
 shader = ExtResource("2_bqqt6")
@@ -379,8 +379,8 @@ shader_parameter/intensity = 0.0
 shader_parameter/streak_length = 0.0
 shader_parameter/angle = 0.0
 shader_parameter/samples = 20
-shader_parameter/alpha = 0.0
-shader_parameter/use_alpha_corrector = true
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gw5y6"]
 shader = ExtResource("2_bqqt6")
@@ -389,8 +389,8 @@ shader_parameter/intensity = 0.0
 shader_parameter/streak_length = 0.0
 shader_parameter/angle = 90.000004275
 shader_parameter/samples = 20
-shader_parameter/alpha = 0.0
-shader_parameter/use_alpha_corrector = true
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qywvv"]
 shader = ExtResource("2_bqqt6")
@@ -399,8 +399,8 @@ shader_parameter/intensity = 0.0
 shader_parameter/streak_length = 0.0
 shader_parameter/angle = 0.0
 shader_parameter/samples = 20
-shader_parameter/alpha = -1.0
-shader_parameter/use_alpha_corrector = true
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_svtp6"]
 shader = ExtResource("2_bqqt6")
@@ -409,8 +409,8 @@ shader_parameter/intensity = 0.0
 shader_parameter/streak_length = 0.0
 shader_parameter/angle = 90.000004275
 shader_parameter/samples = 20
-shader_parameter/alpha = 0.0
-shader_parameter/use_alpha_corrector = true
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3wgol"]
 shader = ExtResource("2_bqqt6")
@@ -419,18 +419,18 @@ shader_parameter/intensity = 0.0
 shader_parameter/streak_length = 0.0
 shader_parameter/angle = 0.0
 shader_parameter/samples = 20
-shader_parameter/alpha = -1.0
-shader_parameter/use_alpha_corrector = true
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1dfpl"]
 shader = ExtResource("2_bqqt6")
-shader_parameter/threshold = 0.8
-shader_parameter/intensity = 2.0
-shader_parameter/streak_length = 0.2
-shader_parameter/angle = 0.0
+shader_parameter/threshold = 0.0
+shader_parameter/intensity = 0.0
+shader_parameter/streak_length = 0.0
+shader_parameter/angle = 90.000004275
 shader_parameter/samples = 20
-shader_parameter/alpha = 0.0
-shader_parameter/use_alpha_corrector = true
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1acrt"]
 shader = ExtResource("2_bqqt6")
@@ -439,8 +439,8 @@ shader_parameter/intensity = 0.0
 shader_parameter/streak_length = 0.0
 shader_parameter/angle = 0.0
 shader_parameter/samples = 20
-shader_parameter/alpha = -1.0
-shader_parameter/use_alpha_corrector = true
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1a85y"]
 shader = ExtResource("2_bqqt6")
@@ -449,8 +449,8 @@ shader_parameter/intensity = 2.0
 shader_parameter/streak_length = 0.2
 shader_parameter/angle = 0.0
 shader_parameter/samples = 20
-shader_parameter/alpha = 0.0
-shader_parameter/use_alpha_corrector = true
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [sub_resource type="Animation" id="Animation_bqqt6"]
 resource_name = "logo"

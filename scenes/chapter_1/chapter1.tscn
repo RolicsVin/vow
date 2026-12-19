@@ -45,9 +45,11 @@
 [ext_resource type="AudioStream" uid="uid://io42thm61qw1" path="res://assets/music/Пасмурное утро start.mp3" id="36_5g3do"]
 [ext_resource type="AudioStream" uid="uid://hmru75vbhcj4" path="res://assets/music/Расстование.mp3" id="37_f1sdv"]
 [ext_resource type="AudioStream" uid="uid://dv5co06idaam4" path="res://assets/music/Расстование start.mp3" id="38_4ymct"]
+[ext_resource type="AudioStream" uid="uid://ff7kgdrj2ec2" path="res://assets/music/Асмунд loop.ogg" id="39_jcuhr"]
 [ext_resource type="Script" uid="uid://xmqqnhum5okf" path="res://scenes/chapter_1/custom_script.gd" id="39_m2dn7"]
 [ext_resource type="AudioStream" uid="uid://b2wxqetgl5au2" path="res://assets/music/Обет.mp3" id="39_tcloy"]
 [ext_resource type="AudioStream" uid="uid://ciuv1mok4am63" path="res://assets/music/Осознание.mp3" id="40_10oq8"]
+[ext_resource type="AudioStream" uid="uid://cxnx4wofyay3b" path="res://assets/music/Асмунд start.ogg" id="40_kco2d"]
 [ext_resource type="AudioStream" uid="uid://rhg8lxsbypr5" path="res://scenes/chapter_1/voice/Оставь его слышишь2.mp3" id="43_rhlj0"]
 [ext_resource type="AudioStream" uid="uid://c7pi7tsgyld8k" path="res://scenes/chapter_1/voice/ты ты убил его.mp3" id="44_wk6np"]
 [ext_resource type="AudioStream" uid="uid://b1xxiwf2oxrj4" path="res://scenes/chapter_1/voice/Я убью тебя.ogg" id="45_vyb5i"]
@@ -882,11 +884,9 @@ stream = ExtResource("35_v5ybm")
 [node name="Start" type="AudioStreamPlayer" parent="Music/Пасмурное утро/Пасмурное утро" index="2" unique_id=692567269]
 stream = ExtResource("36_5g3do")
 
-[node name="Расстование" type="Node" parent="Music/Пасмурное утро" index="1" unique_id=2000780390 node_paths=PackedStringArray("loop", "start", "linear_sound")]
+[node name="Расстование" type="Node" parent="Music/Пасмурное утро" index="1" unique_id=2000780390 node_paths=PackedStringArray("loop", "linear_sound")]
 script = ExtResource("33_jqfe7")
 loop = NodePath("Loop")
-start = NodePath("Start")
-time_looping_space = 5.0
 linear_sound = NodePath("LinearSound")
 metadata/_custom_type_script = "uid://bihaythcpyv5t"
 
@@ -923,10 +923,10 @@ script = ExtResource("33_v5ybm")
 metadata/_custom_type_script = "uid://dlreye3jsma6y"
 
 [node name="Loop" type="AudioStreamPlayer" parent="Music/Асмунд/АсмундLoop" index="1" unique_id=920502585]
-stream = ExtResource("35_v5ybm")
+stream = ExtResource("39_jcuhr")
 
 [node name="Start" type="AudioStreamPlayer" parent="Music/Асмунд/АсмундLoop" index="2" unique_id=1424776450]
-stream = ExtResource("36_5g3do")
+stream = ExtResource("40_kco2d")
 
 [node name="LinearSound" type="Node" parent="Music/Асмунд" index="1" unique_id=437061702]
 script = ExtResource("33_v5ybm")

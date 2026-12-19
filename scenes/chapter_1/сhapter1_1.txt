@@ -101,6 +101,8 @@ adaptive_music_action stop
 Вдалеке мне привиделось. что-то летящее в воздухе.
 background BG_Chapter1_Distant_Mountain
 sound SFX_Wind_Rising
+adaptive_music_name Асмунд
+adaptive_music_action start
 
 Что это там? Птица?
 
@@ -268,15 +270,19 @@ speaker Асмунд
 emotion Злясь
 
 Он замахнулся...
+adaptive_music_name Асмунд
+adaptive_music_action stop
 
 Он замахнулся... и проткнул его лопатой...
 sound SFX_Shovel_Impact
 reset_text_buffer false
+adaptive_music_name Пасмурное утро
+adaptive_music_action stop
 
 Я не смог произнести ни слова.
 background BG_Chapter1_Father_Wounded
-adaptive_music_name Пасмурное утро
-adaptive_music_action next
+adaptive_music_name Расстование
+adaptive_music_action start
 //action;start;music Chapter1_Asmund_Theme off
 //action;start;music Chapter1_Tragedy
 

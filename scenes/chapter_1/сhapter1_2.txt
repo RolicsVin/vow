@@ -92,8 +92,6 @@ emotion Грустно
 
 А мать... Она стояла неподвижно. Слёзы текли по её лицу, но она не произнесла ни слова.
 background BG_Chapter1_Mather
-adaptive_music_name Пасмурное утро
-adaptive_music_action stop
 
 :
 

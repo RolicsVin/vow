@@ -27,12 +27,12 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dv0eb"]
 shader = ExtResource("8_1id6j")
 shader_parameter/threshold = 0.8
-shader_parameter/intensity = 2.0
-shader_parameter/streak_length = 0.0130000006175
+shader_parameter/intensity = 0.0
+shader_parameter/streak_length = 0.0
 shader_parameter/angle = 0.0
 shader_parameter/samples = 20
-shader_parameter/alpha = 0.0
-shader_parameter/use_alpha_corrector = false
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [sub_resource type="Animation" id="Animation_1id6j"]
 resource_name = "hovered"
@@ -149,8 +149,8 @@ shader_parameter/intensity = 0.0
 shader_parameter/streak_length = 0.0
 shader_parameter/angle = 0.0
 shader_parameter/samples = 20
-shader_parameter/alpha = 0.0
-shader_parameter/use_alpha_corrector = false
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [sub_resource type="Animation" id="Animation_tvkk6"]
 resource_name = "hovered"
@@ -267,8 +267,8 @@ shader_parameter/intensity = 0.0
 shader_parameter/streak_length = 0.0
 shader_parameter/angle = 0.0
 shader_parameter/samples = 20
-shader_parameter/alpha = 0.0
-shader_parameter/use_alpha_corrector = false
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [sub_resource type="Animation" id="Animation_2v74y"]
 resource_name = "hovered"
@@ -396,8 +396,8 @@ shader_parameter/intensity = 0.0
 shader_parameter/streak_length = 0.0
 shader_parameter/angle = 0.0
 shader_parameter/samples = 20
-shader_parameter/alpha = 0.0
-shader_parameter/use_alpha_corrector = false
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ev5b2"]
 shader = ExtResource("21_fsfa6")
@@ -442,8 +442,8 @@ shader_parameter/intensity = 0.0
 shader_parameter/streak_length = 0.0
 shader_parameter/angle = 0.0
 shader_parameter/samples = 20
-shader_parameter/alpha = 0.0
-shader_parameter/use_alpha_corrector = false
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fsfa6"]
 shader = ExtResource("15_8cc7s")
@@ -458,8 +458,8 @@ shader_parameter/intensity = 2.0
 shader_parameter/streak_length = 0.02000000095
 shader_parameter/angle = 0.0
 shader_parameter/samples = 20
-shader_parameter/alpha = 0.0
-shader_parameter/use_alpha_corrector = false
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [sub_resource type="Animation" id="Animation_fsfa6"]
 resource_name = "hovered"
@@ -528,8 +528,8 @@ shader_parameter/intensity = 0.0
 shader_parameter/streak_length = 0.0
 shader_parameter/angle = 0.0
 shader_parameter/samples = 20
-shader_parameter/alpha = 0.0
-shader_parameter/use_alpha_corrector = false
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_t6gja"]
 shader = ExtResource("8_1id6j")
@@ -538,8 +538,8 @@ shader_parameter/intensity = 0.0
 shader_parameter/streak_length = 0.0
 shader_parameter/angle = 0.0
 shader_parameter/samples = 20
-shader_parameter/alpha = 0.0
-shader_parameter/use_alpha_corrector = false
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [node name="Scene" type="Control" unique_id=733753458 node_paths=PackedStringArray("post_processing")]
 layout_mode = 3

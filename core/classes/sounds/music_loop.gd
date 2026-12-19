@@ -73,7 +73,7 @@ func _restart():
 	if not is_play:
 		return
 	
-	if looping_start_element:
+	if looping_start_element and start:
 		start.play()
 		await start.finished
 	

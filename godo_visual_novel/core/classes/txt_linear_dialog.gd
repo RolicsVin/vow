@@ -67,7 +67,7 @@ var parse_errors: Array[String] = []
 var _source_name: String = ""
 
 const _REPLICA_KEYS: PackedStringArray = [
-	"speaker", "name", "emotion", "background", "sound", "color", "chat_color",
+	"speaker", "name", "emotion", "background", "sound", "music", "color", "chat_color",
 	"character_emotion", "interpolation", "reset_text_buffer", "small_text",
 	"language", "id", "adaptive_music_name", "adaptive_music_action",
 	"adaptive_music_index",
@@ -202,6 +202,8 @@ func _apply_replica_line(replica: Replica, line_no: int, line: String) -> void:
 			replica.background = value
 		"sound":
 			replica.sound = value
+		"music":
+			replica.music = value
 		"color":
 			var color := _parse_color(line_no, value)
 			if color.a >= 0.0:

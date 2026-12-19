@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://dcjiwkhp1to3x"]
+
+[ext_resource type="Shader" uid="uid://c38esbjplmhjs" path="res://assets/shaders/alpha_gradient.gdshader" id="1_u4c4j"]
+[ext_resource type="Texture2D" uid="uid://bx1mmxsgsba71" path="res://assets/images/violin.png" id="2_wlesl"]
+[ext_resource type="LabelSettings" uid="uid://bx5vwxhqo21ac" path="res://assets/label_settings/standart_text.tres" id="3_vm3d6"]
+[ext_resource type="FontFile" uid="uid://ciwa77kfjl6la" path="res://assets/fonts/Constantine.ttf" id="4_d3de1"]
+[ext_resource type="Script" uid="uid://bj48taw72obbr" path="res://core/classes/sounds/music_player.gd" id="5_d3de1"]
+[ext_resource type="Script" uid="uid://bp33p4ynueeaq" path="res://core/classes/sounds/music_waveform.gd" id="6_jtjki"]
+[ext_resource type="AudioStream" uid="uid://b2wxqetgl5au2" path="res://assets/music/Обет.mp3" id="7_knldb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wlesl"]
+shader = ExtResource("1_u4c4j")
+shader_parameter/direction = 0
+shader_parameter/gradient_start = 0.0
+shader_parameter/gradient_end = 0.2210000104975
+
+[sub_resource type="LabelSettings" id="LabelSettings_jtjki"]
+font = ExtResource("4_d3de1")
+
+[node name="Control" type="Control" unique_id=308615677]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BG" type="ColorRect" parent="." unique_id=307975148]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BGMenu" type="ColorRect" parent="." unique_id=2084134290]
+material = SubResource("ShaderMaterial_wlesl")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Control" type="Control" parent="." unique_id=1413518198]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 368.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=881529640]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TrackList" type="VBoxContainer" parent="Control/HBoxContainer" unique_id=319899041]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Track" type="VBoxContainer" parent="Control/HBoxContainer" unique_id=869226739]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Image" type="TextureRect" parent="Control/HBoxContainer/Track" unique_id=1627360708]
+custom_minimum_size = Vector2(792.045, 518.97)
+layout_mode = 2
+texture = ExtResource("2_wlesl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Header" type="Label" parent="Control/HBoxContainer/Track" unique_id=367188647]
+layout_mode = 2
+text = "Заголовок"
+label_settings = ExtResource("3_vm3d6")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Header2" type="Label" parent="Control/HBoxContainer/Track" unique_id=1681361918]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_vertical = 1
+text = "Описание"
+label_settings = SubResource("LabelSettings_jtjki")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MusicPlayer" type="Control" parent="Control/HBoxContainer/Track" unique_id=1308813552 node_paths=PackedStringArray("waveform")]
+physics_interpolation_mode = 0
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+script = ExtResource("5_d3de1")
+music = ExtResource("7_knldb")
+waveform = NodePath("MusicWaveform")
+autoplay = true
+metadata/_custom_type_script = "uid://bj48taw72obbr"
+
+[node name="MusicWaveform" type="Control" parent="Control/HBoxContainer/Track/MusicPlayer" unique_id=647306632]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_jtjki")
+played_color = Color(0.6996537, 0.69965345, 0.6996533, 1)
+unplayed_color = Color(0.19076231, 0.19076234, 0.19076231, 1)
+metadata/_custom_type_script = "uid://bp33p4ynueeaq"
+
+[node name="Label" type="Label" parent="Control/HBoxContainer/Track" unique_id=2080914531]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="SpaceLabel" type="Label" parent="Control/HBoxContainer" unique_id=1909720444]
+custom_minimum_size = Vector2(37.665, 0)
+layout_mode = 2

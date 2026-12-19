@@ -578,6 +578,15 @@ func set_replica(replica: Replica):
 				'[Chat] Не удалось воспроизвести звук \'%s\': Sounds не назначен' % sound_name
 			)
 
+	var music_name: String = replica.get_music() ## Путь к музыкальной композиции.
+	if not music_name.is_empty():
+		if music:
+			music.play_music(music_name)
+		else:
+			push_warning(
+				'[Chat] Не удалось воспроизвести музыку \'%s\': Music не назначен' % music_name
+			)
+
 	_perform_replica_adaptive_music(replica)
 	_set_character_emotion(replica)
 

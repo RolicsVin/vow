@@ -10,6 +10,7 @@ const REPLICA_PROPERTIES: Dictionary = {
 	'emotion': 'Эмоция из Replica.Emotion',
 	'background': 'Имя или путь фона реплики',
 	'sound': 'Звук, который будет воспроизведён с репликой',
+	'music': 'Путь к музыкальной композиции относительно узла Music',
 	'color': 'Цвет имени персонажа: название или #RRGGBB',
 	'chat_color': 'Цвет текста реплики: название или #RRGGBB',
 	'character_emotion': 'Название эмоции визуального персонажа',

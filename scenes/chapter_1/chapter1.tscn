@@ -914,7 +914,6 @@ metadata/_custom_type_script = "uid://daoai8ai5cj78"
 script = ExtResource("33_jqfe7")
 loop = NodePath("Loop")
 start = NodePath("Start")
-time_looping_space = 15.0
 linear_sound = NodePath("LinearSound")
 metadata/_custom_type_script = "uid://bihaythcpyv5t"
 

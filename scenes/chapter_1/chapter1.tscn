@@ -81,6 +81,7 @@
 [ext_resource type="AudioStream" uid="uid://dt1xg8gstwu6i" path="res://scenes/chapter_1/voice/И однажды ты ответишь за всё.ogg" id="63_sa0u7"]
 [ext_resource type="AudioStream" uid="uid://e8g6s2hms2cm" path="res://scenes/chapter_1/voice/Я иду за тобой Асмунд.ogg" id="64_2qc88"]
 [ext_resource type="AudioStream" uid="uid://ssrn3ac41n3s" path="res://scenes/chapter_1/voice/Баустхен обитель богов и великих героев.ogg" id="65_sblfn"]
+[ext_resource type="Shader" uid="uid://d0ls0mifxww24" path="res://assets/shaders/screen_post_fdgdf.gdshader" id="81_kco2d"]
 
 [sub_resource type="Resource" id="Resource_cgoi1"]
 script = ExtResource("4_8e8sd")
@@ -193,10 +194,20 @@ _data = {
 &"credits": SubResource("Animation_53yr3")
 }
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jcuhr"]
+shader = ExtResource("81_kco2d")
+shader_parameter/intensity = 0.8
+shader_parameter/speed = 24.0
+shader_parameter/density = 0.35
+shader_parameter/distortion = 0.06
+shader_parameter/rgb_split = 0.015
+shader_parameter/color_amount = 0.4
+shader_parameter/noise_strength = 0.15
+shader_parameter/invert_amount = 0.15
+
 [node name="Scene" unique_id=733753458 instance=ExtResource("1_cgoi1")]
 resize_mode = 1
 aspect_ratio = 1
-shorts = true
 
 [node name="Backgrounds" parent="." index="2" unique_id=1586722280 node_paths=PackedStringArray("start_bg")]
 start_bg = NodePath("BG_Chapter1_Forest")
@@ -267,7 +278,6 @@ script = ExtResource("3_sunk7")
 metadata/_custom_type_script = "uid://srejthmud1dp"
 
 [node name="BG_Chapter1_Woodcutter_Shed" type="TextureRect" parent="Backgrounds" index="3" unique_id=233643090]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1068,7 +1078,10 @@ nodes = {
 NodePath("../../../../Menu"): true
 }
 
-[node name="WoodCutting" type="Control" parent="MiniGamesRoot" parent_id_path=PackedInt32Array(1105241913) index="0" unique_id=487739462 node_paths=PackedStringArray("chat", "elements_root", "start_element", "end_element")]
+[node name="MiniGamesRoot" parent="." index="7" unique_id=1105241913]
+visible = true
+
+[node name="WoodCutting" type="Control" parent="MiniGamesRoot" index="0" unique_id=487739462 node_paths=PackedStringArray("chat", "elements_root", "start_element", "end_element")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1146,7 +1159,7 @@ bus = &"SFX"
 script = ExtResource("3_sunk7")
 metadata/_custom_type_script = "uid://srejthmud1dp"
 
-[node name="Fight" type="Control" parent="MiniGamesRoot" parent_id_path=PackedInt32Array(1105241913) index="1" unique_id=1378533204 node_paths=PackedStringArray("chat", "elements_root", "start_element", "end_element")]
+[node name="Fight" type="Control" parent="MiniGamesRoot" index="1" unique_id=1378533204 node_paths=PackedStringArray("chat", "elements_root", "start_element", "end_element")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1219,10 +1232,7 @@ vertical_alignment = 1
 script = ExtResource("3_sunk7")
 metadata/_custom_type_script = "uid://srejthmud1dp"
 
-[node name="Illustrations" parent="." index="8" unique_id=1857523900]
-visible = false
-
-[node name="Label" type="Label" parent="Illustrations" index="0" unique_id=13213953]
+[node name="Label" type="Label" parent="Illustrations" parent_id_path=PackedInt32Array(1857523900) index="0" unique_id=13213953]
 material = SubResource("ShaderMaterial_02uep")
 layout_mode = 1
 anchors_preset = 3
@@ -1272,7 +1282,17 @@ nodes = {
 NodePath("../Ready"): true
 }
 
-[node name="Node" parent="." index="16" unique_id=2102971820]
+[node name="ColorRect" type="ColorRect" parent="." index="16" unique_id=17313400]
+visible = false
+material = SubResource("ShaderMaterial_jcuhr")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Node" parent="." index="17" unique_id=2102971820]
 script = ExtResource("39_m2dn7")
 
 [connection signal="replica_started" from="ChatRoot/Chat" to="Node" method="_on_chat_replica_started"]

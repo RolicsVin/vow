@@ -3,10 +3,9 @@
 ## Защищает игру. 
 extends Node
 
-## Прямая ссылка на общий манифест (список манифестов всех ваших игр)
-const GENERAL_MANIFEST_URL: String = 'https://drive.google.com/file/d/19GdjIRYv0pmPzWMF26nqgsgplxF79k3T/view?usp=drive_link'
-
-const GAME_MANIFEST_KEY: String = 'vow_manifest' ## Ключ этой игры в общем манифесте
+## Ссылки на манифест текущей игры. GitHub имеет приоритет.
+const GAME_MANIFEST_GITHUB_URL: String = ''
+const GAME_MANIFEST_GOOGLE_DRIVE_URL: String = ''
 const MAX_MANIFEST_SIZE: int = 1024 * 1024 ## Максимальный размер одного JSON-манифеста
 
 const SAVE_PATH: String = 'user://'
@@ -121,51 +120,20 @@ func collect_fps() -> void:
 		await get_tree().create_timer(FPS_SAMPLE_INTERVAL).timeout
 
 
-## Загружает общий и игровой манифесты, затем включает сверку хешей
+## Загружает манифест игры напрямую и включает сверку хешей
 func _fetch_expected_hashes() -> void:
-	## Прямой URL общего манифеста
-	var general_manifest_url: String = _resolve_manifest_url(GENERAL_MANIFEST_URL)
-	if general_manifest_url.is_empty():
-		push_warning('[Core] Не удалось разрешить URL общего манифеста. Удалённая сверка пропущена.')
-		_start_protection_without_remote()
-		return
-	
-	## Результат загрузки общего манифеста
-	var general_response: Dictionary = await _download_manifest(general_manifest_url)
-	if not general_response.get('transport_ok', false):
-		push_warning('[Core] Общий манифест недоступен. Удалённая сверка пропущена.')
-		_start_protection_without_remote()
-		return
-	if general_response.get('malformed', false):
-		_reject_remote_manifest('[Core] Общий манифест превышает допустимый размер.')
-		return
-	
-	## Тело общего манифеста
-	var general_body: PackedByteArray = general_response.get('body', PackedByteArray())
-	## Распарсенный общий манифест
-	var general_manifest: Variant = JSON.parse_string(general_body.get_string_from_utf8())
-	if not general_manifest is Dictionary:
-		_reject_remote_manifest(
-			'[Core] Загруженный общий манифест повреждён или не является JSON-объектом.'
-		)
-		return
-	
-	## Ссылка на манифест текущей игры
-	var game_manifest_reference: Variant = general_manifest.get(GAME_MANIFEST_KEY)
-	if not game_manifest_reference is String or game_manifest_reference.is_empty():
-		_reject_remote_manifest(
-			'[Core] В общем манифесте отсутствует корректная ссылка «%s».' % GAME_MANIFEST_KEY
-		)
-		return
-	
-	## Прямой URL манифеста игры
-	var game_manifest_url: String = _resolve_manifest_url(game_manifest_reference)
-	if game_manifest_url.is_empty():
-		_reject_remote_manifest('[Core] Ссылка на манифест игры в общем манифесте некорректна.')
-		return
-	
-	## Результат загрузки манифеста игры
-	var game_response: Dictionary = await _download_manifest(game_manifest_url)
+	var game_response: Dictionary = {'transport_ok': false}
+	var sources: Array[String] = [GAME_MANIFEST_GITHUB_URL, GAME_MANIFEST_GOOGLE_DRIVE_URL]
+	for source: String in sources:
+		if source.strip_edges().is_empty():
+			continue
+		var url: String = _resolve_manifest_url(source)
+		if url.is_empty():
+			continue
+		game_response = await _download_manifest(url)
+		if game_response.get('transport_ok', false):
+			break
+
 	if not game_response.get('transport_ok', false):
 		push_warning('[Core] Манифест игры недоступен. Удалённая сверка пропущена.')
 		_start_protection_without_remote()
@@ -173,17 +141,13 @@ func _fetch_expected_hashes() -> void:
 	if game_response.get('malformed', false):
 		_reject_remote_manifest('[Core] Манифест игры превышает допустимый размер.')
 		return
-	
-	## Тело манифеста игры
+
 	var game_body: PackedByteArray = game_response.get('body', PackedByteArray())
-	## Распарсенный манифест игры
 	var game_manifest: Variant = JSON.parse_string(game_body.get_string_from_utf8())
 	if not game_manifest is Dictionary:
-		_reject_remote_manifest(
-			'[Core] Загруженный манифест игры повреждён или не является JSON-объектом.'
-		)
+		_reject_remote_manifest('[Core] Загруженный манифест игры повреждён или не является JSON-объектом.')
 		return
-	
+
 	# Обязательные хеши релизных файлов
 	## Ожидаемый хеш PCK
 	var pck_hash: Variant = game_manifest.get('pck_cache')
@@ -276,21 +240,27 @@ func _download_manifest(url: String) -> Dictionary:
 	return {'transport_ok': true, 'body': body}
 
 
-## Разрешает ссылку на Google Drive в прямой URL загрузки
+## Преобразует ссылки GitHub и Google Drive в прямые URL загрузки
 func _resolve_manifest_url(value: Variant) -> String:
-	if not value is String or value.is_empty():
+	if not value is String or value.strip_edges().is_empty():
 		return ''
-	
-	## Ответ PythonBridge с прямой ссылкой
-	var response: Dictionary = PythonBridge.call_function('tools', 'drive_direct_url', [value])
-	if not response.get('ok', false):
-		push_warning(
-			'[Core] drive_direct_url не смог разобрать ссылку: %s'
-			% response.get('error', 'unknown error')
-		)
+	var url: String = value.strip_edges()
+	if url.begins_with('https://raw.githubusercontent.com/'):
+		return url
+	if url.begins_with('https://github.com/'):
+		# https://github.com/owner/repo/blob/branch/path -> raw URL
+		var parts: PackedStringArray = url.trim_prefix('https://github.com/').split('/')
+		if parts.size() >= 5 and parts[2] == 'blob':
+			var path: String = '/'.join(parts.slice(3))
+			return 'https://raw.githubusercontent.com/' + parts[0] + '/' + parts[1] + '/' + path
 		return ''
-	
-	return str(response.get('result', ''))
+	if url.begins_with('https://drive.google.com/'):
+		var response: Dictionary = PythonBridge.call_function('tools', 'drive_direct_url', [url])
+		if not response.get('ok', false):
+			push_warning('[Core] Не удалось разрешить ссылку Google Drive.')
+			return ''
+		return str(response.get('result', ''))
+	return ''
 
 
 const PCK_PATH_ENV_VAR: String = 'VOW_PCK_PATH' ## Имя переменной окружения, которую ставит launcher.py

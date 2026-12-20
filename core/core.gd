@@ -186,14 +186,18 @@ func _fetch_expected_hashes() -> void:
 		protector.expected_runtime_dir_hash = runtime_hash
 	protector.enable_anti_tamper = true
 	
-	# --- ВРЕМЕННАЯ ДИАГНОСТИКА: сравниваем путь/хеш PCK на момент проверки
-	# с тем, что было на старте, чтобы понять, меняется ли что-то между
-	# стартовым логом и этим моментом. Удалить после выяснения причины.
-	print('[DIAG] protector.pck_path = ', protector.pck_path)
-	print('[DIAG] expected_pck_hash  = ', protector.expected_pck_hash)
-	print('[DIAG] актуальный хеш PCK = ', protector.compute_sha256(protector.pck_path))
-	print('[DIAG] FileAccess.file_exists(pck_path) = ', FileAccess.file_exists(protector.pck_path))
-	# --- конец диагностики
+	# Диагностика: ожидаемые хеши из манифеста и фактические хеши файлов
+	print('========== СВЕРКА SHA-256 ==========')
+	_print_hash_comparison('PCK', protector.pck_path, pck_hash, protector.compute_sha256(protector.pck_path))
+	_print_hash_comparison('EXE', OS.get_executable_path(), exe_hash, protector.compute_sha256(OS.get_executable_path()))
+	var library_path: String = protector.get_own_module_path()
+	_print_hash_comparison('RuntimeProtector', library_path, library_hash, protector.compute_sha256(library_path))
+	if not runtime_hash.is_empty():
+		var runtime_path: String = OS.get_executable_path().get_base_dir().path_join('python_runtime')
+		_print_hash_comparison('Python Runtime', runtime_path, runtime_hash, protector.compute_directory_sha256(runtime_path))
+	else:
+		print('[Python Runtime] Хеш в манифесте не указан')
+	print('===================================')
 	
 	# Проверяем файлы до запуска фонового потока, чтобы не допустить старта игры
 	if not protector.verify_pck_now():
@@ -214,6 +218,15 @@ func _fetch_expected_hashes() -> void:
 		return
 	
 	protector.start_protection()
+
+
+## Выводит ожидаемый и фактический SHA-256 без изменения результата проверки
+func _print_hash_comparison(label: String, path: String, expected: String, actual: String) -> void:
+	print('[%s]' % label)
+	print('Путь: %s' % path)
+	print('Манифест: %s' % expected)
+	print('Фактически: %s' % (actual if not actual.is_empty() else 'Не удалось вычислить'))
+	print('Совпадение: %s' % ('Да' if actual == expected else 'Нет'))
 
 
 ## Загружает один манифест; транспортная ошибка отделена от некорректного содержимого

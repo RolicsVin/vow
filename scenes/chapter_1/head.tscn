@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://bcct7w3och70v"]
+
+[ext_resource type="Script" uid="uid://da34lofxqr2h8" path="res://scenes/chapter_1/chapter1title.gd" id="1_disu6"]
+[ext_resource type="Shader" uid="uid://c6nhox0aph6" path="res://assets/shaders/text_anigilation.gdshader" id="1_h52r2"]
+[ext_resource type="LabelSettings" uid="uid://bx5vwxhqo21ac" path="res://assets/label_settings/standart_text.tres" id="1_n3asa"]
+[ext_resource type="Script" uid="uid://cpsqcnxlbbk31" path="res://core/classes/ui/paralax.gd" id="2_0arxc"]
+[ext_resource type="Shader" uid="uid://dl5cu3mv7iot6" path="res://assets/shaders/bloom_like_directional_streaks.gdshader" id="2_disu6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y80kt"]
+shader = ExtResource("1_h52r2")
+shader_parameter/progress = 0.0
+shader_parameter/particle_size = 2.0
+shader_parameter/randomness = 0.6
+shader_parameter/fade_width = 0.15
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_0arxc"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0arxc"]
+shader = ExtResource("2_disu6")
+shader_parameter/threshold = 0.8
+shader_parameter/intensity = 0.0
+shader_parameter/streak_length = 0.0130000006175
+shader_parameter/angle = 240.0000114
+shader_parameter/samples = 20
+shader_parameter/texture_alpha = 0.0
+shader_parameter/streak_alpha = 1.0
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_7d41g"]
+viewport_path = NodePath("SubViewport2")
+
+[sub_resource type="Animation" id="Animation_y80kt"]
+resource_name = "ready"
+length = 5.0
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"dissolve"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../TextureRect:material:shader_parameter/texture_alpha")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../TextureRect:material:shader_parameter/intensity")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 2.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../TextureRect:material:shader_parameter/angle")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [240.0000114, 360.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_disu6"]
+_data = {
+&"ready": SubResource("Animation_y80kt")
+}
+
+[node name="Head" type="Control" unique_id=1325466607]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_disu6")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=311767609]
+transparent_bg = true
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="Control" type="Control" parent="SubViewport" unique_id=305280981]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_0arxc")
+
+[node name="Label" type="Label" parent="SubViewport/Control" unique_id=1411480393]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Глава 1 \"Обет\""
+label_settings = ExtResource("1_n3asa")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SubViewport2" type="SubViewport" parent="." unique_id=1153929986]
+transparent_bg = true
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="TextureRect" type="TextureRect" parent="SubViewport2" unique_id=181655875]
+material = SubResource("ShaderMaterial_y80kt")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("ViewportTexture_0arxc")
+expand_mode = 1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1714443167]
+material = SubResource("ShaderMaterial_0arxc")
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = SubResource("ViewportTexture_7d41g")
+expand_mode = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1756935588]
+root_node = NodePath("../SubViewport")
+libraries/ = SubResource("AnimationLibrary_disu6")
+autoplay = &"ready"

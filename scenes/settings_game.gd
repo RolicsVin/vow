@@ -64,7 +64,7 @@ func _on_gt_button_pressed() -> void:
 func _on_settings_pressed() -> void:
 	$Control3/LinearVisible.linear_hide()
 	await get_tree().create_timer(1).timeout
-	get_tree().change_scene_to_file('res://scenes/chapter_1/chapter1.tscn')
+	Core.scene_tools.change_scene('res://scenes/chapter_1/chapter1.tscn')
 
 
 func _process(_delta: float) -> void:

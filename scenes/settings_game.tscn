@@ -20,8 +20,8 @@ shader_parameter/intensity = 0.0
 shader_parameter/streak_length = 0.0
 shader_parameter/angle = 0.0
 shader_parameter/samples = 20
-shader_parameter/alpha = 0.0
-shader_parameter/use_alpha_corrector = false
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [sub_resource type="Animation" id="Animation_q4fuj"]
 resource_name = "hovered"
@@ -138,8 +138,8 @@ shader_parameter/intensity = 0.0
 shader_parameter/streak_length = 0.0
 shader_parameter/angle = 0.0
 shader_parameter/samples = 5
-shader_parameter/alpha = 0.0
-shader_parameter/use_alpha_corrector = false
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1xejx"]
 shader = ExtResource("4_srloy")
@@ -148,8 +148,8 @@ shader_parameter/intensity = 0.0
 shader_parameter/streak_length = 0.0
 shader_parameter/angle = 0.0
 shader_parameter/samples = 5
-shader_parameter/alpha = 0.0
-shader_parameter/use_alpha_corrector = false
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_m7v8e"]
 _data = {

@@ -4,8 +4,8 @@
 extends Node
 
 ## Ссылки на манифест текущей игры. GitHub имеет приоритет.
-const GAME_MANIFEST_GITHUB_URL: String = ''
-const GAME_MANIFEST_GOOGLE_DRIVE_URL: String = ''
+const GAME_MANIFEST_GITHUB_URL: String = 'https://github.com/The-Iris-Studio/products/blob/main/vow/vow_manifest.json'
+const GAME_MANIFEST_GOOGLE_DRIVE_URL: String = 'https://drive.google.com/file/d/1rBon3ZXUOrx-MqoFc83EIfPSdUhpINSi/view?usp=drive_link'
 const MAX_MANIFEST_SIZE: int = 1024 * 1024 ## Максимальный размер одного JSON-манифеста
 
 const SAVE_PATH: String = 'user://'

@@ -3,13 +3,10 @@
 ## Защищает игру. 
 extends Node
 
-## Прямая ссылка на общий манифест (список манифестов всех ваших игр).
-const GENERAL_MANIFEST_URL: String = (
-	'https://drive.google.com/file/d/19GdjIRYv0pmPzWMF26nqgsgplxF79k3T/'
-	+ 'view?usp=drive_link'
-)
+## Прямая ссылка на общий манифест (список манифестов всех ваших игр)
+const GENERAL_MANIFEST_URL: String = 'https://drive.google.com/file/d/19GdjIRYv0pmPzWMF26nqgsgplxF79k3T/view?usp=drive_link'
 
-const GAME_MANIFEST_KEY: String = 'vow_manifest' ## Ключ этой игры в общем манифесте.
+const GAME_MANIFEST_KEY: String = 'vow_manifest' ## Ключ этой игры в общем манифесте
 const MAX_MANIFEST_SIZE: int = 1024 * 1024 ## Максимальный размер одного JSON-манифеста
 
 const SAVE_PATH: String = 'user://'

@@ -1039,5 +1039,5 @@ libraries/ = SubResource("AnimationLibrary_wu84c")
 autoplay = &"logo"
 
 [connection signal="pressed" from="Control/Continio" to="ScrollContainer" method="start"]
-[connection signal="pressed" from="Control/Back" to="ScrollContainer" method="end"]
 [connection signal="pressed" from="Control/Back" to="ScrollContainer" method="_on_back_pressed"]
+[connection signal="pressed" from="Control/Back" to="ScrollContainer" method="end"]

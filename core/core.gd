@@ -216,7 +216,17 @@ func _download_manifest(url: String) -> Dictionary:
 	add_child(http)
 	
 	## Код ошибки запуска HTTP-запроса
-	var request_error: int = http.request(url)
+	## Уникальный параметр для обхода кеша CDN
+	var cache_buster: int = Time.get_ticks_usec()
+	var separator: String = '&' if url.contains('?') else '?'
+	var request_url: String = '%s%sv=%s' % [url, separator, cache_buster]
+	
+	## Заголовки для обхода кеширования
+	var headers: PackedStringArray = [
+		'Cache-Control: no-cache, no-store, max-age=0',
+		'Pragma: no-cache'
+	]
+	var request_error: int = http.request(request_url, headers)
 	if request_error != OK:
 		http.queue_free()
 		return {'transport_ok': false}

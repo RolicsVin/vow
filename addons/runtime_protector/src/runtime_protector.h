@@ -75,6 +75,13 @@ public:
     String compute_directory_sha256(const String &p_path);
     bool self_test_sha256();
 
+    // Reliable, self-resolved path to this very .dll/.so on disk (same
+    // path verify_library_now()/hash_own_module() already use
+    // internally, via GetModuleHandleExW / dladdr - not a GDScript-side
+    // guess through ConfigFile + globalize_path). Exposed so GDScript
+    // can log/display the real path instead of reconstructing it.
+    String get_own_module_path();
+
     void set_check_interval_ms(int p_ms);
     int get_check_interval_ms() const;
 

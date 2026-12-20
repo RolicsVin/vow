@@ -5,7 +5,7 @@ extends Node
 
 ## Ссылки на манифест текущей игры. GitHub имеет приоритет.
 const GAME_MANIFEST_GITHUB_URL: String = 'https://github.com/The-Iris-Studio/products/blob/main/vow/vow_manifest.json'
-const GAME_MANIFEST_GOOGLE_DRIVE_URL: String = 'https://drive.google.com/file/d/1rBon3ZXUOrx-MqoFc83EIfPSdUhpINSi/view?usp=drive_link'
+const GAME_MANIFEST_GOOGLE_DRIVE_URL: String = ''
 const MAX_MANIFEST_SIZE: int = 1024 * 1024 ## Максимальный размер одного JSON-манифеста
 
 const SAVE_PATH: String = 'user://'
@@ -186,6 +186,15 @@ func _fetch_expected_hashes() -> void:
 		protector.expected_runtime_dir_hash = runtime_hash
 	protector.enable_anti_tamper = true
 	
+	# --- ВРЕМЕННАЯ ДИАГНОСТИКА: сравниваем путь/хеш PCK на момент проверки
+	# с тем, что было на старте, чтобы понять, меняется ли что-то между
+	# стартовым логом и этим моментом. Удалить после выяснения причины.
+	print('[DIAG] protector.pck_path = ', protector.pck_path)
+	print('[DIAG] expected_pck_hash  = ', protector.expected_pck_hash)
+	print('[DIAG] актуальный хеш PCK = ', protector.compute_sha256(protector.pck_path))
+	print('[DIAG] FileAccess.file_exists(pck_path) = ', FileAccess.file_exists(protector.pck_path))
+	# --- конец диагностики
+	
 	# Проверяем файлы до запуска фонового потока, чтобы не допустить старта игры
 	if not protector.verify_pck_now():
 		_reject_remote_manifest('[Core] SHA-256 PCK не совпадает с удалённым манифестом.')
@@ -343,8 +352,12 @@ func _print_startup_file_hashes() -> void:
 	var pck_path: String = _resolve_actual_pck_path()
 	_print_file_hash('PCK', pck_path)
 
-	## Путь к библиотеке расширения RuntimeProtector
-	var library_path: String = _get_runtime_protector_library_path()
+	## Путь к библиотеке расширения RuntimeProtector.
+	## Берём путь от самого протектора (он находит себя через системный
+	## API по адресу своей же функции), а не угадываем его через
+	## ConfigFile/globalize_path - так путь всегда верный, независимо от
+	## того, куда реально легла dll при экспорте, и от кириллицы в пути.
+	var library_path: String = protector.get_own_module_path()
 	_print_file_hash('RuntimeProtector', library_path)
 
 	## Путь к каталогу Python Runtime
@@ -390,41 +403,6 @@ func _print_directory_file_hashes(directory_path: String) -> void:
 		return
 
 	print('SHA-256 каталога: %s' % directory_hash)
-
-## Определяет путь к библиотеке RuntimeProtector из конфигурации GDExtension
-func _get_runtime_protector_library_path() -> String:
-	## Конфигурация подключаемой библиотеки
-	var extension_config: ConfigFile = ConfigFile.new()
-	var config_path: String = 'res://addons/runtime_protector/runtime_protector.gdextension'
-
-	if extension_config.load(config_path) != OK:
-		push_warning('[Core] Не удалось прочитать конфигурацию RuntimeProtector')
-		return ''
-
-	## Название платформы и типа сборки
-	var platform_name: String = OS.get_name().to_lower()
-	var build_type: String = 'debug' if OS.is_debug_build() else 'release'
-
-	## Ищем библиотеку, соответствующую текущей платформе и сборке
-	for library_key: String in extension_config.get_section_keys('libraries'):
-		if not library_key.begins_with(platform_name + '.'):
-			continue
-		if not library_key.contains('.' + build_type) and not library_key.ends_with('.' + build_type):
-			continue
-
-		## Путь к библиотеке в формате res://
-		var library_resource_path: String = extension_config.get_value(
-			'libraries',
-			library_key,
-			''
-		)
-		if library_resource_path.is_empty():
-			continue
-
-		return ProjectSettings.globalize_path(library_resource_path)
-
-	push_warning('[Core] Библиотека RuntimeProtector для текущей платформы не найдена')
-	return ''
 
 
 func save_data() -> String:

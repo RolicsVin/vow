@@ -98,8 +98,16 @@ std::string AntiTamper::hash_own_module() {
 std::string AntiTamper::hash_directory(const std::string &dir_path) {
     namespace fs = std::filesystem;
 
+    // dir_path arrives as UTF-8 (Godot's String::utf8()). On Windows,
+    // fs::path(const std::string&) assumes the current ANSI codepage,
+    // not UTF-8, so a path containing e.g. Cyrillic characters would be
+    // silently misinterpreted and fs::exists() below would report it as
+    // missing. fs::u8path() tells the standard library the bytes are
+    // UTF-8 and converts them to the native (wide, on Windows)
+    // representation correctly - matching what SHA256::hash_file()
+    // already does for individual files.
     std::error_code ec;
-    fs::path root(dir_path);
+    fs::path root = fs::u8path(dir_path);
     if (!fs::exists(root, ec) || ec || !fs::is_directory(root, ec) || ec) {
         return std::string();
     }
@@ -120,7 +128,13 @@ std::string AntiTamper::hash_directory(const std::string &dir_path) {
             return std::string();
         }
 
-        std::string file_hash = SHA256::hash_file(it->path().string());
+        // Pass the fs::path straight through (no narrow-string round
+        // trip): it->path() is already a correctly-encoded native path
+        // from the iterator. Converting it with .string() would encode
+        // it using the system ANSI codepage, which SHA256::hash_file()
+        // would then mis-interpret as UTF-8 via u8path() - garbling any
+        // non-ASCII (e.g. Cyrillic) path segment all over again.
+        std::string file_hash = SHA256::hash_file(it->path());
         if (file_hash.empty()) {
             // Unreadable file inside the tree - treat the whole
             // directory as unverifiable rather than silently skipping it.

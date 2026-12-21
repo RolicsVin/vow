@@ -1,0 +1,14 @@
+{
+  "version": "v3.4.3",
+  "godotCppVersion": "v4.2.0",
+  "serverUrl": "https://ziva.sh",
+  "branch": "main",
+  "commit": "9150a43",
+  "runtime": {
+    "windows-x64": {
+      "asset": "ziva-runtime-v3.4.3-windows-x64.tar.zst",
+      "sha256": "4e25c9b52a062f23e0335a2bcdb64ff6a3cd95f345828455879566eb81b6ab08",
+      "size": 202020652
+    }
+  }
+}

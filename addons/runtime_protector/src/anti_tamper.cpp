@@ -16,18 +16,40 @@
 
 namespace godot_rp {
 
+#if defined(_WIN32)
+namespace {
+// Путь к модулю в UTF-8 (nullptr - исполняемый файл процесса)
+// Используется только W-версия WinAPI: A-версия отдаёт путь в ANSI-кодировке,
+// из-за чего кириллица ломает разбор пути и процесс аварийно завершается
+std::string module_path_utf8(HMODULE module) {
+    // 32768 - максимальная длина пути в Windows, включая длинные пути
+    std::vector<wchar_t> wide(32768);
+    DWORD len = GetModuleFileNameW(module, wide.data(), static_cast<DWORD>(wide.size()));
+    if (len == 0 || len >= wide.size()) {
+        return std::string();
+    }
+
+    // Сначала узнаём нужный размер: кириллица в UTF-8 занимает 2 байта на символ
+    int size = WideCharToMultiByte(CP_UTF8, 0, wide.data(), static_cast<int>(len), nullptr, 0, nullptr, nullptr);
+    if (size <= 0) {
+        return std::string();
+    }
+    std::string utf8(static_cast<size_t>(size), '\0');
+    if (WideCharToMultiByte(CP_UTF8, 0, wide.data(), static_cast<int>(len), &utf8[0], size, nullptr, nullptr) != size) {
+        return std::string();
+    }
+    return utf8;
+}
+} // namespace
+#endif
+
 std::string AntiTamper::hash_file(const std::string &path) {
     return SHA256::hash_file(path);
 }
 
 std::string AntiTamper::get_executable_path() {
 #if defined(_WIN32)
-    char path[MAX_PATH] = { 0 };
-    DWORD len = GetModuleFileNameA(nullptr, path, MAX_PATH);
-    if (len == 0) {
-        return std::string();
-    }
-    return std::string(path, len);
+    return module_path_utf8(nullptr);
 
 #elif defined(__linux__)
     char path[PATH_MAX] = { 0 };
@@ -66,14 +88,7 @@ std::string AntiTamper::get_own_module_path() {
                 &this_module)) {
         return std::string();
     }
-    wchar_t path[MAX_PATH] = { 0 };
-    DWORD len = GetModuleFileNameW(this_module, path, MAX_PATH);
-    if (len == 0) {
-        return std::string();
-    }
-    char narrow[MAX_PATH * 2] = { 0 };
-    WideCharToMultiByte(CP_UTF8, 0, path, -1, narrow, sizeof(narrow), nullptr, nullptr);
-    return std::string(narrow);
+    return module_path_utf8(this_module);
 
 #elif defined(__linux__)
     Dl_info info;
@@ -141,7 +156,10 @@ std::string AntiTamper::hash_directory(const std::string &dir_path) {
             return std::string();
         }
 
-        entries.emplace_back(rel.generic_string(), file_hash);
+        // Именно UTF-8: generic_string() в Windows переводит имя в ANSI-кодировку,
+        // и хеш каталога зависит от языка системы (или вылетает исключение)
+        const auto rel_utf8 = rel.generic_u8string();
+        entries.emplace_back(std::string(rel_utf8.begin(), rel_utf8.end()), file_hash);
     }
     if (ec) {
         return std::string();

@@ -622,15 +622,18 @@ func collect_information() -> Dictionary: ## Собирает обезличен
 
 
 func send_data(data: Dictionary) -> void:
+	if not system_tools.upload_finished.is_connected(_on_upload_finished):
+		system_tools.upload_finished.connect(_on_upload_finished)
 	while is_inside_tree():
 		# Временная диагностика GitHub: удалить после исправления ошибки.
 		print('[GitHub debug] secrets.cfg exists: ', FileAccess.file_exists(GitHubUploader.SECRETS_PATH))
 		system_tools.token = system_tools.load_token()
 		print('[GitHub debug] token: ', system_tools.token)
-		system_tools.upload_finished.connect(func(success: bool, message: String) -> void:
-			print(success, ' ', message)
-		)
 		var json_text: String = JSON.stringify(data, '\t')
 		system_tools.upload_file(OS.get_name() + str(randi_range(0, 100000000000)) + '_' + str(randi_range(0, 100000000000)) + '.json', json_text)
 		
 		await get_tree().create_timer(60 * time_collect_info).timeout
+
+
+func _on_upload_finished(success: bool, message: String) -> void:
+	print(success, ' ', message)

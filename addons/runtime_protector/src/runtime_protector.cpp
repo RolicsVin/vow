@@ -30,6 +30,7 @@ void RuntimeProtector::_bind_methods() {
     ClassDB::bind_method(D_METHOD("compute_sha256", "path"), &RuntimeProtector::compute_sha256);
     ClassDB::bind_method(D_METHOD("compute_directory_sha256", "path"), &RuntimeProtector::compute_directory_sha256);
     ClassDB::bind_method(D_METHOD("self_test_sha256"), &RuntimeProtector::self_test_sha256);
+    ClassDB::bind_method(D_METHOD("get_own_module_path"), &RuntimeProtector::get_own_module_path);
 
     ClassDB::bind_method(D_METHOD("set_check_interval_ms", "ms"), &RuntimeProtector::set_check_interval_ms);
     ClassDB::bind_method(D_METHOD("get_check_interval_ms"), &RuntimeProtector::get_check_interval_ms);
@@ -292,6 +293,11 @@ String RuntimeProtector::compute_directory_sha256(const String &p_path) {
 
 bool RuntimeProtector::self_test_sha256() {
     return godot_rp::SHA256::self_test();
+}
+
+String RuntimeProtector::get_own_module_path() {
+    std::string path = godot_rp::AntiTamper::get_own_module_path();
+    return String::utf8(path.c_str());
 }
 
 void RuntimeProtector::set_check_interval_ms(int p_ms) { check_interval_ms_ = p_ms > 50 ? p_ms : 50; }

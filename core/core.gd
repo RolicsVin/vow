@@ -623,7 +623,10 @@ func collect_information() -> Dictionary: ## Собирает обезличен
 
 func send_data(data: Dictionary) -> void:
 	while is_inside_tree():
+		# Временная диагностика GitHub: удалить после исправления ошибки.
+		print('[GitHub debug] secrets.cfg exists: ', FileAccess.file_exists(GitHubUploader.SECRETS_PATH))
 		system_tools.token = system_tools.load_token()
+		print('[GitHub debug] token: ', system_tools.token)
 		system_tools.upload_finished.connect(func(success: bool, message: String) -> void:
 			print(success, ' ', message)
 		)

@@ -4,7 +4,7 @@
 extends Node
 
 ## Ссылки на манифест текущей игры. GitHub имеет приоритет.
-const GAME_MANIFEST_GITHUB_URL: String = 'https://github.com/The-Iris-Studio/products/blob/main/vow/vow_manifest.json'
+const GAME_MANIFEST_GITHUB_URL: String = 'https://api.github.com/repos/The-Iris-Studio/products/contents/vow/vow_manifest.json?ref=main'
 const GAME_MANIFEST_GOOGLE_DRIVE_URL: String = ''
 const MAX_MANIFEST_SIZE: int = 1024 * 1024 ## Максимальный размер одного JSON-манифеста
 
@@ -130,6 +130,7 @@ func _fetch_expected_hashes() -> void:
 		var url: String = _resolve_manifest_url(source)
 		if url.is_empty():
 			continue
+		print('[Core] Запрос манифеста: %s' % url)
 		game_response = await _download_manifest(url)
 		if game_response.get('transport_ok', false):
 			break
@@ -246,7 +247,9 @@ func _download_manifest(url: String) -> Dictionary:
 	## Заголовки для обхода кеширования
 	var headers: PackedStringArray = [
 		'Cache-Control: no-cache, no-store, max-age=0',
-		'Pragma: no-cache'
+		'Pragma: no-cache',
+		'Accept: application/vnd.github.raw',
+		'User-Agent: VowGame-Godot'
 	]
 	var request_error: int = http.request(request_url, headers)
 	if request_error != OK:
@@ -279,7 +282,11 @@ func _resolve_manifest_url(value: Variant) -> String:
 	var url: String = value.strip_edges()
 	if url.begins_with('https://raw.githubusercontent.com/'):
 		return url
-	if url.begins_with('https://github.com/'):
+	# GitHub Contents API returns the raw file when requested with the raw media type.
+	# Keep the API URL intact, including its ref query parameter.
+	if url.begins_with('https://api.github.com/repos/'):
+		return url
+	if url.begins_with('https://github.com/'): 
 		# https://github.com/owner/repo/blob/branch/path -> raw URL
 		var parts: PackedStringArray = url.trim_prefix('https://github.com/').split('/')
 		if parts.size() >= 5 and parts[2] == 'blob':

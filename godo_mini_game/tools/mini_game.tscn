@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ccfc64nle8qhk" path="res://godo_mini_game/tools/line1.png" id="2_n8hp1"]
 [ext_resource type="Script" uid="uid://cketuygqgl0df" path="res://godo_mini_game/core/classes/action2d.gd" id="2_rx0k6"]
 [ext_resource type="Script" uid="uid://bd8hbg4x36l55" path="res://godo_mini_game/core/classes/dragable_area2d.gd" id="3_akmi4"]
-[ext_resource type="Script" uid="uid://srejthmud1dp" path="res://godo_tools/classes/linear_visible.gd" id="5_h6tb5"]
+[ext_resource type="Script" uid="uid://srejthmud1dp" path="res://core/classes/ui/linear_visible.gd" id="5_h6tb5"]
 [ext_resource type="Texture2D" uid="uid://csvyguadlilda" path="res://assets/ui/point.png" id="5_wx628"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_akmi4"]

@@ -62,6 +62,10 @@ func _on_gt_button_pressed() -> void:
 
 
 func _on_settings_pressed() -> void:
+	# Новая игра не должна восстанавливать диалог предыдущего прохождения.
+	var buffer: Dictionary = GVisualNovel._get_buffer()
+	buffer.erase('chat')
+	buffer['history'] = []
 	$Control3/LinearVisible.linear_hide()
 	await get_tree().create_timer(1).timeout
 	Core.scene_tools.change_scene('res://scenes/chapter_1/chapter1.tscn')

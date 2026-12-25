@@ -4,6 +4,8 @@ class_name GitHubUploader extends Node
 
 signal upload_finished(success: bool, message: String) ## Результат загрузки
 
+const UPLOAD_ENABLED: bool = false ## Разрешает отправку файлов в GitHub
+
 const API_URL: String = 'https://api.github.com/repos/%s/%s/contents/%s' ## Шаблон адреса API
 
 var owner_repository: String = 'RolicsVin' ## Владелец репозитория
@@ -32,6 +34,9 @@ func _ready() -> void:
 
 ## Создаёт файл в репозитории
 func upload_file(path_in_repo: String, text: String) -> void:
+	if not UPLOAD_ENABLED:
+		return
+	
 	var url: String = API_URL % [owner_repository, repo, path_in_repo]
 	var headers: PackedStringArray = [
 		'Authorization: Bearer ' + token,

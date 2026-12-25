@@ -18,7 +18,7 @@ var _buffer: Dictionary = {} ## Общий буффер дял всей игры
 var audio_server: AudioServerManager = AudioServerManager.new()
 var protector: RuntimeProtector ## Защита
 
-var is_collect_info: bool = true ## Собирать ли обезличенную техническую информацию
+var is_collect_info: bool = false ## Собирать ли обезличенную техническую информацию
 var time_collect_info: float = 5 ## Как часто собирать информацию (в минутах)
 
 # Инструменты
@@ -101,11 +101,12 @@ func _ready() -> void:
 	print('Протектор настроен.')
 	_end_log()
 	
-	await get_tree().create_timer(5).timeout
-	collect_fps()
-	await get_tree().create_timer(60 * time_collect_info).timeout
-	if is_collect_info:
-		send_data(collect_information())
+	# Автоматический сбор и отправка технических данных отключены
+	# await get_tree().create_timer(5).timeout
+	# collect_fps()
+	# await get_tree().create_timer(60 * time_collect_info).timeout
+	# if is_collect_info:
+	# 	send_data(collect_information())
 
 
 ## Периодически замеряет FPS и обновляет минимум и максимум

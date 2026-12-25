@@ -104,13 +104,22 @@ sound SFX_Wind_Rising
 adaptive_music_name Асмунд
 adaptive_music_action start
 
+Это было настолько далеко, что выглядело просто точкой
+
 Что это там? Птица?
 
-Нет... Слишком большая. И движется слишком быстро!
+Хотя скорость и звук с которым оно разрезало воздух поражали.
+
+Нет это не птица... Слишком большая.
+
+И движется слишком быстро!
+
+И тут я развидел лучше...
 
 На дорогу приземлился мужчина...
 background BG_Chapter1_Asmund_Landing
 sound SFX_God_Landing
+action;start;sound SFX_God_Landing_sub
 //action;start;music Chapter1_Asmund_Theme
 
 На дорогу приземлился мужчина... Я сразу узнал его...

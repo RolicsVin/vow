@@ -133,7 +133,7 @@ sound Я даю обет
 Я поднялся и быстро пошёл домой
 background BG_Chapter1_Street
 
-Зайдя в дом, я стал собиратся.
+Зайдя в дом, я стал собираться.
 background BG_Chapter1_House_Preparation
 action;start;effects Rain off
 sound SFX_Packing_Bag

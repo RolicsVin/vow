@@ -50,37 +50,26 @@
 [ext_resource type="AudioStream" uid="uid://b2wxqetgl5au2" path="res://assets/music/Обет.mp3" id="39_tcloy"]
 [ext_resource type="AudioStream" uid="uid://ciuv1mok4am63" path="res://assets/music/Осознание.mp3" id="40_10oq8"]
 [ext_resource type="AudioStream" uid="uid://cxnx4wofyay3b" path="res://assets/music/Асмунд start.ogg" id="40_kco2d"]
-[ext_resource type="AudioStream" uid="uid://rhg8lxsbypr5" path="res://scenes/chapter_1/voice/Оставь его слышишь2.mp3" id="43_rhlj0"]
-[ext_resource type="AudioStream" uid="uid://c7pi7tsgyld8k" path="res://scenes/chapter_1/voice/ты ты убил его.mp3" id="44_wk6np"]
-[ext_resource type="AudioStream" uid="uid://b1xxiwf2oxrj4" path="res://scenes/chapter_1/voice/Я убью тебя.ogg" id="45_vyb5i"]
 [ext_resource type="Script" uid="uid://c8blwov574jpo" path="res://godo_mini_game/core/classes/mini_game.gd" id="46_pmsba"]
-[ext_resource type="AudioStream" uid="uid://cqwhd8s8elv00" path="res://scenes/chapter_1/voice/Нет отец.mp3" id="46_rhlj0"]
 [ext_resource type="Texture2D" uid="uid://d3b6y20qmwo27" path="res://assets/ui/button.png" id="47_02uep"]
-[ext_resource type="AudioStream" uid="uid://bg3ff1y0ubtcj" path="res://scenes/chapter_1/voice/Крик.ogg" id="47_la7h5"]
+[ext_resource type="AudioStream" uid="uid://00u7x3ajpjki" path="res://assets/sounds/wood/14743ba3aeef79c.mp3" id="47_gcq6c"]
+[ext_resource type="AudioStream" uid="uid://b4n3uxfh8r0o3" path="res://assets/sounds/animals/deer-call.ogg" id="48_0rbdi"]
 [ext_resource type="Texture2D" uid="uid://crqkoul6h07im" path="res://assets/ui/button_pressed.png" id="48_53yr3"]
-[ext_resource type="AudioStream" uid="uid://dhg1cy5s4775f" path="res://scenes/chapter_1/voice/Вопль.ogg" id="48_gcq6c"]
-[ext_resource type="AudioStream" uid="uid://df8hhnwd2nynq" path="res://scenes/chapter_1/voice/Отец отец держись.ogg" id="49_0rbdi"]
+[ext_resource type="AudioStream" uid="uid://c4qjwm3p6nloo" path="res://assets/sounds/air/wind.mp3" id="49_qh5eb"]
 [ext_resource type="Script" uid="uid://cmytwfxwlw06u" path="res://godo_mini_game/core/classes/button_action.gd" id="49_ssxcs"]
-[ext_resource type="AudioStream" uid="uid://cn45m4nj1plm5" path="res://scenes/chapter_1/voice/Пожуйста только не умирай я прошу тебя.ogg" id="50_qh5eb"]
+[ext_resource type="AudioStream" uid="uid://bxv6hcwlehnht" path="res://assets/sounds/1c7227d9b23f914.mp3" id="50_eaidk"]
 [ext_resource type="FontFile" uid="uid://ciwa77kfjl6la" path="res://assets/fonts/Constantine.ttf" id="50_wk6np"]
 [ext_resource type="Script" uid="uid://chgaalpu8xq5k" path="res://assets/scripts/shader_quality.gd" id="51_02uep"]
+[ext_resource type="AudioStream" uid="uid://bfi8ymbb8yocd" path="res://assets/sounds/wood/breaking-furniture-wood-blows-chips-fly.mp3" id="51_6tj6m"]
 [ext_resource type="Shader" uid="uid://dl5cu3mv7iot6" path="res://assets/shaders/bloom_like_directional_streaks.gdshader" id="51_53yr3"]
-[ext_resource type="AudioStream" uid="uid://d30pqwvrqn628" path="res://scenes/chapter_1/voice/Нет не говори так слышишь.ogg" id="51_eaidk"]
-[ext_resource type="AudioStream" uid="uid://q0y2odfdkdyp" path="res://scenes/chapter_1/voice/Нет не закрывай глаза отец прошу.ogg" id="52_j7fnb"]
+[ext_resource type="AudioStream" uid="uid://lsqnb0a0cvw8" path="res://assets/sounds/combat/body-hit-the-concrete-floor-the-sound-of-life.mp3" id="51_cy1x8"]
+[ext_resource type="AudioStream" uid="uid://8vtwf7o8duhp" path="res://assets/sounds/fabric/bed-sheet-movement_fytz-wvu.mp3" id="51_j7fnb"]
 [ext_resource type="AudioStream" uid="uid://cu6yn6jr86pde" path="res://assets/sounds/trees/hitting_tree1.ogg" id="53_2lhvg"]
-[ext_resource type="AudioStream" uid="uid://bs6i2v4j6gu3c" path="res://scenes/chapter_1/voice/Ну почему ты нас оставил.ogg" id="53_6tj6m"]
-[ext_resource type="AudioStream" uid="uid://b4seh3emh632h" path="res://scenes/chapter_1/voice/Я покорю Баустхен.ogg" id="54_suxek"]
+[ext_resource type="AudioStream" uid="uid://c2yt6jxqbuuqu" path="res://assets/sounds/combat/punch-body-meaty-flesh_zkremhn_.mp3" id="53_suxek"]
+[ext_resource type="AudioStream" uid="uid://jv0oi3w20h1n" path="res://assets/sounds/combat/seriya-udarov--draka.mp3" id="54_hlvt0"]
 [ext_resource type="AudioStream" uid="uid://ib63o8ntxlj1" path="res://assets/sounds/trees/hitting_tree3.ogg" id="54_vyb5i"]
-[ext_resource type="AudioStream" uid="uid://domcu7il1kike" path="res://scenes/chapter_1/voice/И убью всех богов.ogg" id="55_hlvt0"]
+[ext_resource type="AudioStream" uid="uid://bha5rl5qy82qw" path="res://assets/sounds/combat/shovel-impact-hard-thud_g145bon_.mp3" id="55_eochx"]
 [ext_resource type="AudioStream" uid="uid://qukuuu1u3ob5" path="res://assets/sounds/trees/hitting_tree4.ogg" id="55_rhlj0"]
-[ext_resource type="AudioStream" uid="uid://betw2jdsqllrm" path="res://scenes/chapter_1/voice/Я даю обет.ogg" id="56_eochx"]
-[ext_resource type="AudioStream" uid="uid://dqsgrf87hvxf1" path="res://scenes/chapter_1/voice/Мама прости я должен идти.ogg" id="59_10oq8"]
-[ext_resource type="AudioStream" uid="uid://bl56mfe047qly" path="res://scenes/chapter_1/voice/Когда всё закончится я вернусь.ogg" id="60_0lue2"]
-[ext_resource type="AudioStream" uid="uid://c3t4wvo8qm642" path="res://scenes/chapter_1/voice/Мне 17 и я знаю что вы хочите меня остановить но я не передумаю.ogg" id="61_7y367"]
-[ext_resource type="AudioStream" uid="uid://btio4a6cxynio" path="res://scenes/chapter_1/voice/Но я не передумаю.ogg" id="62_sa0u7"]
-[ext_resource type="AudioStream" uid="uid://dt1xg8gstwu6i" path="res://scenes/chapter_1/voice/И однажды ты ответишь за всё.ogg" id="63_sa0u7"]
-[ext_resource type="AudioStream" uid="uid://e8g6s2hms2cm" path="res://scenes/chapter_1/voice/Я иду за тобой Асмунд.ogg" id="64_2qc88"]
-[ext_resource type="AudioStream" uid="uid://ssrn3ac41n3s" path="res://scenes/chapter_1/voice/Баустхен обитель богов и великих героев.ogg" id="65_sblfn"]
 [ext_resource type="Shader" uid="uid://d0ls0mifxww24" path="res://assets/shaders/screen_post_fdgdf.gdshader" id="81_kco2d"]
 
 [sub_resource type="Resource" id="Resource_cgoi1"]
@@ -983,92 +972,120 @@ stream = ExtResource("34_6wk5c")
 stream = ExtResource("35_drfyj")
 
 [node name="Оставь его слышишь" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="6" unique_id=753429637]
-stream = ExtResource("43_rhlj0")
 bus = &"Voice"
 
 [node name="Ты ты убил его" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="7" unique_id=1766517586]
-stream = ExtResource("44_wk6np")
 bus = &"Voice"
 
 [node name="Я убью тебя" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="8" unique_id=1025360608]
-stream = ExtResource("45_vyb5i")
 bus = &"Voice"
 
 [node name="Нет отец" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="9" unique_id=1008313733]
-stream = ExtResource("46_rhlj0")
 bus = &"Voice"
 
 [node name="Получай ублюдок" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="10" unique_id=2031573583]
-stream = ExtResource("46_rhlj0")
 bus = &"Voice"
 
 [node name="Крик" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="11" unique_id=465000269]
-stream = ExtResource("47_la7h5")
 bus = &"Voice"
 
 [node name="Вопль" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="12" unique_id=946174739]
-stream = ExtResource("48_gcq6c")
 bus = &"Voice"
 
 [node name="Отец отец держись" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="13" unique_id=753538306]
-stream = ExtResource("49_0rbdi")
 bus = &"Voice"
 
 [node name="Пожуйста только не умирай я прошу тебя" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="14" unique_id=2038109912]
-stream = ExtResource("50_qh5eb")
 bus = &"Voice"
 
 [node name="Нет не говори так слышишь" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="15" unique_id=1638992611]
-stream = ExtResource("51_eaidk")
 bus = &"Voice"
 
 [node name="Нет не закрывай глаза отец прошу" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="16" unique_id=1059101979]
-stream = ExtResource("52_j7fnb")
 bus = &"Voice"
 
 [node name="Ну почему ты нас оставил" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="17" unique_id=1902911013]
-stream = ExtResource("53_6tj6m")
 bus = &"Voice"
 
 [node name="Я покорю Баустхен" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="18" unique_id=1017610413]
-stream = ExtResource("54_suxek")
 bus = &"Voice"
 
 [node name="И убью всех богов" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="19" unique_id=539496413]
-stream = ExtResource("55_hlvt0")
 bus = &"Voice"
 
 [node name="Я даю обет" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="20" unique_id=1923473333]
-stream = ExtResource("56_eochx")
 bus = &"Voice"
 
 [node name="Мама прости я должен идти" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="21" unique_id=246326713]
-stream = ExtResource("59_10oq8")
 bus = &"Voice"
 
 [node name="Когда всё закончится я вернусь" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="22" unique_id=1611483809]
-stream = ExtResource("60_0lue2")
 bus = &"Voice"
 
 [node name="Мне 17 и я знаю что вы хочите меня остановить но я не передумаю" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="23" unique_id=119354514]
-stream = ExtResource("61_7y367")
 bus = &"Voice"
 
 [node name="Но я не передумаю" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="24" unique_id=1004299068]
-stream = ExtResource("62_sa0u7")
 bus = &"Voice"
 
 [node name="И однажды ты ответишь за всё" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="25" unique_id=585984352]
-stream = ExtResource("63_sa0u7")
 bus = &"Voice"
 
 [node name="Я иду за тобой Асмунд" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="26" unique_id=700892028]
-stream = ExtResource("64_2qc88")
 bus = &"Voice"
 
 [node name="Баустхен обитель богов и великих героев" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="27" unique_id=121237416]
-stream = ExtResource("65_sblfn")
 bus = &"Voice"
+
+[node name="SFX_Wood_Falling" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="28" unique_id=378305456]
+stream = ExtResource("47_gcq6c")
+bus = &"SFX"
+
+[node name="SFX_Deer_Steps" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="29" unique_id=1998692466]
+stream = ExtResource("48_0rbdi")
+pitch_scale = 1.5
+bus = &"SFX"
+
+[node name="SFX_Wind_Rising" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="30" unique_id=40613254]
+stream = ExtResource("49_qh5eb")
+pitch_scale = 1.5
+bus = &"SFX"
+
+[node name="SFX_God_Landing" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="31" unique_id=1562482955]
+stream = ExtResource("50_eaidk")
+volume_db = 10.0
+pitch_scale = 0.8
+bus = &"SFX"
+
+[node name="SFX_God_Landing_sub" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="32" unique_id=1479525168]
+stream = ExtResource("51_cy1x8")
+volume_db = 10.0
+bus = &"SFX"
+
+[node name="SFX_Fence_Breaking" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="33" unique_id=1322072387]
+stream = ExtResource("51_6tj6m")
+bus = &"SFX"
+
+[node name="SFX_Hiding_Objects" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="34" unique_id=210151085]
+stream = ExtResource("51_j7fnb")
+bus = &"SFX"
+
+[node name="SFX_Packing_Bag" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="35" unique_id=1168488866]
+stream = ExtResource("51_j7fnb")
+bus = &"SFX"
+
+[node name="SFX_Punch_Heavy" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="36" unique_id=192987864]
+stream = ExtResource("53_suxek")
+bus = &"SFX"
+
+[node name="SFX_Fight_Village" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="37" unique_id=1315999081]
+stream = ExtResource("54_hlvt0")
+pitch_scale = 0.7
+bus = &"SFX"
+
+[node name="SFX_Shovel_Strike" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="38" unique_id=532796739]
+stream = ExtResource("55_eochx")
+bus = &"SFX"
 
 [node name="Chat" parent="ChatRoot" parent_id_path=PackedInt32Array(765098785) index="1" unique_id=1260149037]
 linear_dialog_play_ready = "1"

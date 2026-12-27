@@ -69,6 +69,7 @@
 [ext_resource type="AudioStream" uid="uid://ib63o8ntxlj1" path="res://assets/sounds/trees/hitting_tree3.ogg" id="54_vyb5i"]
 [ext_resource type="AudioStream" uid="uid://bha5rl5qy82qw" path="res://assets/sounds/combat/shovel-impact-hard-thud_g145bon_.mp3" id="55_eochx"]
 [ext_resource type="AudioStream" uid="uid://qukuuu1u3ob5" path="res://assets/sounds/trees/hitting_tree4.ogg" id="55_rhlj0"]
+[ext_resource type="Shader" uid="uid://dl5cu3mv7iot6" path="res://assets/shaders/bloom_like_directional_streaks.gdshader" id="69_cy1x8"]
 [ext_resource type="Shader" uid="uid://d0ls0mifxww24" path="res://assets/shaders/screen_post_fdgdf.gdshader" id="81_kco2d"]
 
 [sub_resource type="Resource" id="Resource_cgoi1"]
@@ -115,7 +116,6 @@ extends SubViewport
 
 func _process(delta: float) -> void:
 	size = get_parent().size
-	$\"../LabelTextureRect\".texture = get_texture()
 "
 
 [sub_resource type="LabelSettings" id="LabelSettings_ssxcs"]
@@ -195,6 +195,16 @@ tracks/4/keys = {
 _data = {
 &"credits": SubResource("Animation_53yr3")
 }
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cy1x8"]
+shader = ExtResource("69_cy1x8")
+shader_parameter/threshold = 0.8
+shader_parameter/intensity = 2.7370001300075
+shader_parameter/streak_length = 0.0
+shader_parameter/angle = 0.0
+shader_parameter/samples = 20
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_cy1x8"]
 viewport_path = NodePath("Illustrations/CanvasLayer")
@@ -1312,6 +1322,7 @@ libraries/ = SubResource("AnimationLibrary_ssxcs")
 autoplay = &"credits"
 
 [node name="LabelTextureRect" type="TextureRect" parent="Illustrations" parent_id_path=PackedInt32Array(1857523900) index="1" unique_id=2118774801]
+material = SubResource("ShaderMaterial_cy1x8")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

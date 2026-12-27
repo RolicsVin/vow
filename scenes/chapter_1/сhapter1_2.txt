@@ -94,6 +94,8 @@ emotion Грустно
 background BG_Chapter1_Mather
 
 :
+adaptive_music_name Расстование
+adaptive_music_action stop
 
 // Там лес на фоне(BG_Chapter1_Village_Fight)
 Вдруг я почувстовал...

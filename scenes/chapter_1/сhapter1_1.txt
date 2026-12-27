@@ -115,6 +115,7 @@ adaptive_music_action start
 И движется слишком быстро!
 
 И тут я развидел лучше...
+action;start;sound SFX_Wind_Rising off
 
 На дорогу приземлился мужчина...
 background BG_Chapter1_Asmund_Landing

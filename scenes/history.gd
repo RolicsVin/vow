@@ -26,9 +26,11 @@ func on():
 	for i in container.get_children():
 		i.queue_free()
 	
+	var text_res = load("res://assets/fonts/Constantine.ttf")
+	
 	for i in GVisualNovel._get_buffer()['history']:
 		var text: Label = Label.new()
-		text.add_theme_font_override("font", load("res://assets/fonts/Constantine.ttf"))
+		text.add_theme_font_override("font", text_res)
 		text.size.x = container.size.x
 		text.size.y = 40
 		text.text = i

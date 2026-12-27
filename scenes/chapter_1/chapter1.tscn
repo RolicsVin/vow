@@ -61,7 +61,6 @@
 [ext_resource type="FontFile" uid="uid://ciwa77kfjl6la" path="res://assets/fonts/Constantine.ttf" id="50_wk6np"]
 [ext_resource type="Script" uid="uid://chgaalpu8xq5k" path="res://assets/scripts/shader_quality.gd" id="51_02uep"]
 [ext_resource type="AudioStream" uid="uid://bfi8ymbb8yocd" path="res://assets/sounds/wood/breaking-furniture-wood-blows-chips-fly.mp3" id="51_6tj6m"]
-[ext_resource type="Shader" uid="uid://dl5cu3mv7iot6" path="res://assets/shaders/bloom_like_directional_streaks.gdshader" id="51_53yr3"]
 [ext_resource type="AudioStream" uid="uid://lsqnb0a0cvw8" path="res://assets/sounds/combat/body-hit-the-concrete-floor-the-sound-of-life.mp3" id="51_cy1x8"]
 [ext_resource type="AudioStream" uid="uid://8vtwf7o8duhp" path="res://assets/sounds/fabric/bed-sheet-movement_fytz-wvu.mp3" id="51_j7fnb"]
 [ext_resource type="AudioStream" uid="uid://cu6yn6jr86pde" path="res://assets/sounds/trees/hitting_tree1.ogg" id="53_2lhvg"]
@@ -70,6 +69,7 @@
 [ext_resource type="AudioStream" uid="uid://ib63o8ntxlj1" path="res://assets/sounds/trees/hitting_tree3.ogg" id="54_vyb5i"]
 [ext_resource type="AudioStream" uid="uid://bha5rl5qy82qw" path="res://assets/sounds/combat/shovel-impact-hard-thud_g145bon_.mp3" id="55_eochx"]
 [ext_resource type="AudioStream" uid="uid://qukuuu1u3ob5" path="res://assets/sounds/trees/hitting_tree4.ogg" id="55_rhlj0"]
+[ext_resource type="Shader" uid="uid://dl5cu3mv7iot6" path="res://assets/shaders/bloom_like_directional_streaks.gdshader" id="69_cy1x8"]
 [ext_resource type="Shader" uid="uid://d0ls0mifxww24" path="res://assets/shaders/screen_post_fdgdf.gdshader" id="81_kco2d"]
 
 [sub_resource type="Resource" id="Resource_cgoi1"]
@@ -108,15 +108,16 @@ stream_1/stream = ExtResource("35_drfyj")
 stream_2/stream = ExtResource("54_vyb5i")
 stream_3/stream = ExtResource("55_rhlj0")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_02uep"]
-shader = ExtResource("51_53yr3")
-shader_parameter/threshold = 0.8
-shader_parameter/intensity = 2.0
-shader_parameter/streak_length = 0.0070000003325
-shader_parameter/angle = 0.0
-shader_parameter/samples = 20
-shader_parameter/texture_alpha = 0.0
-shader_parameter/streak_alpha = 0.0
+[sub_resource type="GDScript" id="GDScript_eochx"]
+resource_name = "sub_viewport"
+script/source = "@tool
+extends SubViewport
+
+
+func _process(delta: float) -> void:
+	size = get_parent().size
+	$\"../TextureRect\".texture = get_texture()
+"
 
 [sub_resource type="LabelSettings" id="LabelSettings_ssxcs"]
 font = ExtResource("50_wk6np")
@@ -132,10 +133,11 @@ tracks/0/path = NodePath(".:text")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 5, 10, 13.2),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 5, 10, 11.4, 12.233334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
 "values": ["Игровой продюсер
+Овечкин Ратмир", "Игровой продюсер
 Овечкин Ратмир", "Игровой продюсер
 Овечкин Ратмир", "Игровой продюсер
 Овечкин Ратмир", "₊˚⊹ Музыкальный продюсер 𝄞
@@ -144,44 +146,69 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath(".:material:shader_parameter/texture_alpha")
+tracks/1/path = NodePath(".:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(4, 5, 10, 11, 14, 15, 20, 21),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 1.165246, 2.1049604, 4, 5, 10, 11, 12.647176, 14, 15, 20, 21),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0]
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath(".:material:shader_parameter/streak_alpha")
+tracks/2/path = NodePath("../../TextureRect:material:shader_parameter/intensity")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(4, 5, 10, 11, 14, 15, 20, 21),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(5.4666667, 16.5, 19.533333),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0]
+"values": [2.7370001300075, 2.7370001300075, 2.7370001300075]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("..:visible")
+tracks/3/path = NodePath("../../TextureRect:material:shader_parameter/streak_length")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.58892494, 21),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
+"times": PackedFloat32Array(4.4666667, 5.4666667, 9, 10.5, 12.8, 16.5, 19.533333, 20.733334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0030000001425, 0.0030000001425, 0.0, 0.0, 0.0030000001425, 0.0030000001425, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../../TextureRect:material:shader_parameter/streak_alpha")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(5.4666667, 16.5, 19.533333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 1.0, 1.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ssxcs"]
 _data = {
 &"credits": SubResource("Animation_53yr3")
 }
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eochx"]
+shader = ExtResource("69_cy1x8")
+shader_parameter/threshold = 0.8
+shader_parameter/intensity = 2.7370001300075
+shader_parameter/streak_length = 0.0
+shader_parameter/angle = 0.0
+shader_parameter/samples = 10
+shader_parameter/texture_alpha = 1.0
+shader_parameter/streak_alpha = 1.0
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_eochx"]
+viewport_path = NodePath("Illustrations/CanvasLayer")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jcuhr"]
 shader = ExtResource("81_kco2d")
@@ -862,7 +889,7 @@ metadata/_custom_type_script = "uid://srejthmud1dp"
 
 [node name="Пасмурное утро" type="Node" parent="Music" parent_id_path=PackedInt32Array(441022584) index="0" unique_id=799210078 node_paths=PackedStringArray("loops", "linear_sound")]
 script = ExtResource("32_dticy")
-loops = [NodePath("Пасмурное утро"), NodePath("Расстование")]
+loops = [NodePath("Пасмурное утро"), null]
 linear_sound = NodePath("LinearSound")
 metadata/_custom_type_script = "uid://daoai8ai5cj78"
 
@@ -886,29 +913,43 @@ bus = &"Music"
 stream = ExtResource("36_5g3do")
 bus = &"Music"
 
-[node name="Расстование" type="Node" parent="Music/Пасмурное утро" index="1" unique_id=2000780390 node_paths=PackedStringArray("loop", "linear_sound")]
+[node name="LinearSound" type="Node" parent="Music/Пасмурное утро" index="1" unique_id=2089653647]
+script = ExtResource("33_v5ybm")
+metadata/_custom_type_script = "uid://dlreye3jsma6y"
+
+[node name="Расстование" type="Node" parent="Music" parent_id_path=PackedInt32Array(441022584) index="1" unique_id=1184879454 node_paths=PackedStringArray("loops", "linear_sound")]
+script = ExtResource("32_dticy")
+loops = [NodePath("Расстование")]
+linear_sound = NodePath("LinearSound")
+metadata/_custom_type_script = "uid://daoai8ai5cj78"
+
+[node name="Расстование" type="Node" parent="Music/Расстование" index="0" unique_id=1451701515 node_paths=PackedStringArray("loop", "start", "linear_sound")]
 script = ExtResource("33_jqfe7")
 loop = NodePath("Loop")
+start = NodePath("Start")
+time_looping_space = 1.0
 linear_sound = NodePath("LinearSound")
 metadata/_custom_type_script = "uid://bihaythcpyv5t"
 
-[node name="Loop" type="AudioStreamPlayer" parent="Music/Пасмурное утро/Расстование" index="0" unique_id=1854001156]
+[node name="Loop" type="AudioStreamPlayer" parent="Music/Расстование/Расстование" index="0" unique_id=1270826543]
 stream = ExtResource("37_f1sdv")
+volume_db = 10.0
 bus = &"Music"
 
-[node name="Start" type="AudioStreamPlayer" parent="Music/Пасмурное утро/Расстование" index="1" unique_id=2075316079]
+[node name="Start" type="AudioStreamPlayer" parent="Music/Расстование/Расстование" index="1" unique_id=457193558]
 stream = ExtResource("38_4ymct")
+volume_db = 10.0
 bus = &"Music"
 
-[node name="LinearSound" type="Node" parent="Music/Пасмурное утро/Расстование" index="2" unique_id=957414573]
+[node name="LinearSound" type="Node" parent="Music/Расстование/Расстование" index="2" unique_id=378603504]
 script = ExtResource("33_v5ybm")
 metadata/_custom_type_script = "uid://dlreye3jsma6y"
 
-[node name="LinearSound" type="Node" parent="Music/Пасмурное утро" index="2" unique_id=2089653647]
+[node name="LinearSound" type="Node" parent="Music/Расстование" index="1" unique_id=840047280]
 script = ExtResource("33_v5ybm")
 metadata/_custom_type_script = "uid://dlreye3jsma6y"
 
-[node name="Асмунд" type="Node" parent="Music" parent_id_path=PackedInt32Array(441022584) index="1" unique_id=1644923659 node_paths=PackedStringArray("loops", "linear_sound")]
+[node name="Асмунд" type="Node" parent="Music" parent_id_path=PackedInt32Array(441022584) index="2" unique_id=1644923659 node_paths=PackedStringArray("loops", "linear_sound")]
 script = ExtResource("32_dticy")
 loops = [NodePath("АсмундLoop")]
 linear_sound = NodePath("LinearSound")
@@ -937,12 +978,12 @@ bus = &"Music"
 script = ExtResource("33_v5ybm")
 metadata/_custom_type_script = "uid://dlreye3jsma6y"
 
-[node name="Обет" type="AudioStreamPlayer" parent="Music" parent_id_path=PackedInt32Array(441022584) index="2" unique_id=651671355]
+[node name="Обет" type="AudioStreamPlayer" parent="Music" parent_id_path=PackedInt32Array(441022584) index="3" unique_id=651671355]
 stream = ExtResource("39_tcloy")
 volume_db = 10.0
 bus = &"Music"
 
-[node name="Осознание" type="AudioStreamPlayer" parent="Music" parent_id_path=PackedInt32Array(441022584) index="3" unique_id=2079553030]
+[node name="Осознание" type="AudioStreamPlayer" parent="Music" parent_id_path=PackedInt32Array(441022584) index="4" unique_id=2079553030]
 stream = ExtResource("40_10oq8")
 bus = &"SFX"
 
@@ -1048,8 +1089,9 @@ bus = &"SFX"
 
 [node name="SFX_Wind_Rising" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="30" unique_id=40613254]
 stream = ExtResource("49_qh5eb")
+volume_db = 10.0
 pitch_scale = 1.5
-bus = &"SFX"
+bus = &"Ambient"
 
 [node name="SFX_God_Landing" type="AudioStreamPlayer" parent="Sounds" parent_id_path=PackedInt32Array(319922436) index="31" unique_id=1562482955]
 stream = ExtResource("50_eaidk")
@@ -1090,12 +1132,6 @@ bus = &"SFX"
 [node name="Chat" parent="ChatRoot" parent_id_path=PackedInt32Array(765098785) index="1" unique_id=1260149037]
 linear_dialog_play_ready = "1"
 dialog_tree = Array[ExtResource("2_o3h8a")]([SubResource("Resource_cgoi1"), SubResource("Resource_pmsba"), SubResource("Resource_02uep")])
-
-[node name="History" parent="ChatRoot/Control/HBoxContainer" parent_id_path=PackedInt32Array(1358434576) index="1" unique_id=824046209 node_paths=PackedStringArray("nodes")]
-nodes = {
-NodePath("../../../../EffectsShaders"): false,
-null: false
-}
 
 [node name="Menu" parent="ChatRoot/Control/HBoxContainer" parent_id_path=PackedInt32Array(1358434576) index="2" unique_id=961365472 node_paths=PackedStringArray("nodes")]
 nodes = {
@@ -1198,7 +1234,7 @@ end_element = NodePath("ButtonAction")
 victory_count = 1
 metadata/_custom_type_script = "uid://c8blwov574jpo"
 
-[node name="ButtonAction" type="TextureButton" parent="MiniGamesRoot/Fight" index="0" unique_id=1776302075 node_paths=PackedStringArray("texture_button")]
+[node name="ButtonAction" type="TextureButton" parent="MiniGamesRoot/Fight" index="0" unique_id=1776302075 node_paths=PackedStringArray("sound", "texture_button")]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 1
 anchors_preset = 8
@@ -1222,6 +1258,7 @@ script = ExtResource("49_ssxcs")
 action = "E"
 counter = 10
 time = 15.0
+sound = NodePath("AudioStreamPlayer")
 texture_button = NodePath("TextureRect")
 metadata/_custom_type_script = "uid://cmytwfxwlw06u"
 
@@ -1249,13 +1286,22 @@ text = "E"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="MiniGamesRoot/Fight/ButtonAction" index="2" unique_id=2044201819]
+stream = ExtResource("53_suxek")
+volume_db = 10.0
+bus = &"SFX"
+
 [node name="LinearVisible" type="Node" parent="MiniGamesRoot/Fight" index="1" unique_id=110946716]
 script = ExtResource("3_sunk7")
 metadata/_custom_type_script = "uid://srejthmud1dp"
 
-[node name="Label" type="Label" parent="Illustrations" parent_id_path=PackedInt32Array(1857523900) index="0" unique_id=13213953]
-material = SubResource("ShaderMaterial_02uep")
-layout_mode = 1
+[node name="CanvasLayer" type="SubViewport" parent="Illustrations" parent_id_path=PackedInt32Array(1857523900) index="0" unique_id=1127704802]
+transparent_bg = true
+size = Vector2i(1920, 1080)
+script = SubResource("GDScript_eochx")
+
+[node name="Label" type="Label" parent="Illustrations/CanvasLayer" index="0" unique_id=13213953]
+modulate = Color(1, 1, 1, 0)
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
@@ -1267,15 +1313,25 @@ offset_right = -22.0
 offset_bottom = -20.0
 grow_horizontal = 0
 grow_vertical = 0
-text = "₊˚⊹ Музыкальный продюсер 𝄞
+text = "Игровой продюсер
 Овечкин Ратмир"
 label_settings = SubResource("LabelSettings_ssxcs")
 horizontal_alignment = 1
-script = ExtResource("51_02uep")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Illustrations/Label" index="0" unique_id=2063214860]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Illustrations/CanvasLayer/Label" index="0" unique_id=2063214860]
 libraries/ = SubResource("AnimationLibrary_ssxcs")
 autoplay = &"credits"
+
+[node name="TextureRect" type="TextureRect" parent="Illustrations" parent_id_path=PackedInt32Array(1857523900) index="1" unique_id=2118774801]
+material = SubResource("ShaderMaterial_eochx")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("ViewportTexture_eochx")
 
 [node name="Rain" parent="EffectsShaders" parent_id_path=PackedInt32Array(1403411988) index="0" unique_id=936819688]
 visible = true
@@ -1283,7 +1339,8 @@ script = ExtResource("51_02uep")
 
 [node name="Back" parent="History" parent_id_path=PackedInt32Array(525592460) index="4" unique_id=2146543999 node_paths=PackedStringArray("nodes")]
 nodes = {
-NodePath(".."): false
+NodePath(".."): false,
+NodePath("../../EffectsShaders"): true
 }
 
 [node name="Continio" parent="Menu" parent_id_path=PackedInt32Array(506455870) index="1" unique_id=185243247 node_paths=PackedStringArray("nodes")]

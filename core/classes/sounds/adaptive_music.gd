@@ -35,7 +35,8 @@ func set_loop(state: int, transition_type: TransitionTypes = 999) -> void: ## У
 	
 	for loop in loops:
 		if loops.find(loop) != state:
-			loop.stop()
+			if loop:
+				loop.stop()
 	
 	loops[current_state].play()
 
@@ -44,4 +45,5 @@ func stop(): ## останавливает музыку
 	is_started = false
 	
 	for loop in loops:
-		loop.stop()
+		if loop:
+			loop.stop()
